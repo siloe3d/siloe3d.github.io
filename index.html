@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siloé 3D</title>
+<meta name="claude:search" content="Página da Siloé 3D aberta pelo QR Code do expositor, no estilo Linktree. Dois vídeos em tela larga no topo e uma pergunta por vez: qual animal, o nome, o estilo e o que levar junto. As respostas escrevem a mensagem e o botão fixo chama no WhatsApp. Fundo branco com blocos das cores da pintura do cachorro.">
+<meta name="description" content="Você manda a foto. A gente imprime em 3D e pinta à mão.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/icone.png"><link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;800&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--marrom:#3f241a;--verde:#2f7d24;--mata:#1f5a1d;--laranja:#f28a24;--ceramica:#a5432b;--pele:#f6bd6c;--zap:#25d366}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--marrom);font:400 17px/1.4 Gabarito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}a{color:inherit}
+:focus-visible{outline:3px solid var(--marrom);outline-offset:3px}h2:focus{outline:none}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+/* digitando o nome: o vídeo recolhe para o teclado não cobrir o campo */
+@media(max-width:899px){.digita .filme{height:0;overflow:hidden}.digita .abre{display:none}.digita .passo{padding-top:4px}}
+.marca{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;font-weight:600;font-size:18px}.marca svg{width:27px}
+.filme{position:relative;background:var(--marrom)}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.trilho::-webkit-scrollbar{display:none}
+.trilho video{flex:0 0 100%;width:100%;aspect-ratio:16/9;display:block;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always}
+.seta{position:absolute;top:50%;right:8px;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:#fffffff0;display:grid;place-items:center;padding:0}.seta.volta{right:auto;left:8px;transform:scaleX(-1)}
+.seta svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.abre{padding:15px 18px 0}h1{font-size:clamp(25px,7.5vw,38px);line-height:1.02}.abre p{margin-top:6px}
+</style>
+<div class="pagina"><header>
+<p class="marca"><svg viewBox="0 0 400 388" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M380.5 388L360 387.5 359 385.5 358 365.5 357 364.5 357 354.5 356 353.5 356 343.5 355 342.5 354 324.5 353 323.5 352 318.5 348.5 314 347.5 314 326.5 294 325.5 294 318.5 287 317.5 287 306.5 276 301.5 273 188.5 273 186.5 274 183 278.5 183 283.5 182 284.5 182 288.5 181 289.5 180 300.5 179 301.5 179 305.5 178 306.5 178 311.5 177 312.5 177 317.5 176 318.5 176 322.5 175 323.5 175 328.5 174 329.5 174 334.5 173 335.5 173 340.5 172 341.5 172 346.5 171 347.5 171 352.5 170 353.5 170 358.5 169 359.5 169 364.5 168 365.5 168 370.5 167 371.5 167 376.5 166 377.5 165 384.5 161.5 388 142 387.5 141 385.5 141 363.5 140 362.5 140 343.5 139 342.5 139 322.5 138 321.5 138 303.5 137 302.5 137 293.5 131.5 287 130.5 287 90 248.5 67 225.5 65 221.5 65 218.5 64 217.5 64 146.5 65 145.5 65 110.5 63.5 108 61.5 108 60.5 107 58.5 107 57.5 108 56.5 107 54.5 108 19.5 108 18.5 107 15.5 107 8.5 103 4 98.5 2 95.5 2 93.5 0 89.5 0 79.5 4 71.5 35 37.5 35 36.5 42 29.5 42 28.5 49 21.5 49 20.5 56 13.5 56 12.5 65.5 3 73.5 0 111.5 0 119.5 4 129.5 17 131.5 18 158.5 19 159.5 20 162.5 20 168.5 23 192 41.5 192 42.5 187.5 46 169.5 56 140 56.5 140 58.5 143 62.5 169 114.5 173.5 119 326.5 119 331.5 121 334.5 124 335.5 124 350.5 137 351.5 137 390.5 169 391.5 169 398 175.5 399 180.5 400 181.5 400 215.5 397.5 217 385.5 217 385 213.5 384 212.5 384 207.5 383 206.5 382 201.5 370.5 191 369.5 191 366.5 188 364 187.5 364 262.5 368 270.5 384 289.5 388 297.5 387 374.5 386 375.5 386 382.5 385 384.5 380.5 388ZM115.5 388L94.5 388 91 383.5 90 356.5 89 355.5 89 339.5 88 338.5 87 309.5 86 308.5 86 293.5 85 292.5 85 277.5 84 276.5 84.5 271 115 300.5 115 302.5 116 303.5 116 306.5 115 307.5 115 326.5 116 327.5 115.5 388ZM320.5 388L296.5 388 295 386.5 295 384.5 294 383.5 294 369.5 293 368.5 293 353.5 292 352.5 292 335.5 291 334.5 291 325.5 290 324.5 290 322.5 286.5 318 285.5 318 275.5 308 274.5 308 262.5 296 261.5 296 260 294.5 260.5 294 296.5 294 324 320.5 325 322.5 325 381.5 324 382.5 324 384.5 320.5 388Z"/></svg> Siloé 3D</p>
+<div class="filme"><div class="trilho" id="trilho" tabindex="0" role="region" aria-label="Vídeos da miniatura, arraste para o lado">
+<video src="encontro.mp4" poster="img/encontro.jpg" muted playsinline autoplay preload="auto" aria-label="Um cachorro de verdade conhece uma miniatura pintada em blocos de cor"></video>
+<video src="ambientes.mp4" poster="img/ambientes.jpg" muted playsinline preload="none" aria-label="A miniatura em vários ambientes da casa"></video></div>
+<button class="seta volta" id="ante" aria-label="Vídeo anterior" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="seta" id="prox" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="abre"><h1>Eternize quem você ama</h1><p>Da sua foto para uma miniatura pintada à mão.</p></div></header>
+<style>
+.passo{padding:14px 18px 20px}
+.cab{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:8px}h2{font-size:22px;line-height:1.1;flex:1}
+.voltar{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#f4e9df;font-weight:600;font-size:16px}
+@media(max-width:389px){.abre p{font-size:15.5px}}
+/* os blocos se encaixam como a pintura do Bolinha */
+.manchas{position:relative;height:clamp(156px,46vw,230px)}
+.manchas button{position:absolute;inset:0;border:0;padding:0;background:var(--c);color:var(--t);clip-path:var(--f);transition:filter .15s}
+.manchas button:active,.manchas button[aria-pressed=true]{filter:brightness(1.18)}
+.manchas button:focus-visible{outline:none}.manchas button:focus-visible span{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+.manchas span{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font-weight:600;font-size:clamp(18px,5vw,23px)}
+.manchas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#fff;stroke-width:5}
+.nome{display:flex;gap:8px}.nome input{flex:1;height:62px;padding:0 16px;border:3px solid var(--marrom);border-radius:14px;background:#fff;font-size:22px;font-weight:600}.nome input:focus{outline:none;border-color:var(--verde)}.nome input::placeholder{color:#8a7468;font-weight:400}
+.ok{flex:none;height:62px;padding:0 20px;border:0;border-radius:14px;background:var(--marrom);color:#fff;font-weight:600;font-size:19px}
+.pular{margin-top:6px;min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.par button{display:flex;flex-direction:column;padding:0;border:3px solid #ecdccd;border-radius:16px;overflow:hidden;background:#fff;text-align:left}
+.par img{display:block;width:100%;height:auto}
+.par b{display:flex;align-items:center;min-height:50px;padding:6px 12px;font-weight:600;font-size:18px;line-height:1.1;width:100%;margin-top:auto;background:var(--c);color:var(--t)}
+.par [aria-pressed=true]{border-color:var(--verde)}
+.foto{position:relative;width:100%;aspect-ratio:4/3}.foto img,.foto svg{position:absolute;inset:0;width:100%;height:100%}
+.foto text{font-family:Montserrat,Gabarito,sans-serif;font-weight:700;fill:#f3ece0;filter:drop-shadow(2px 5px 3px #4a1c0ca0)}
+.seguir{width:100%;height:58px;margin-top:12px}
+.entra{animation:entra .28s ease-out}@keyframes entra{from{opacity:0;transform:translateX(26px)}}
+.fim{font-size:19px}.kit{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:4px 0 14px}
+.kit div.peca{border-radius:14px;overflow:hidden;border:3px solid #ecdccd;background:#fff;display:flex;flex-direction:column}
+.kit .foto{aspect-ratio:1/1}.kit .foto img,.kit .foto svg{object-fit:cover}.kit b{padding:8px 9px;margin-top:auto;font-weight:600;font-size:16px;line-height:1.15;background:var(--verde);color:#fff;flex:1}
+.kit .so{max-width:230px}
+</style>
+<main id="passo"></main>
+</div>
+<style>
+footer{margin-top:20px;background:var(--marrom);color:#fff;text-align:center;padding-bottom:calc(var(--barra,104px) + 26px)}
+footer .corte{display:block;width:100%;height:58px}
+footer>.cordeiro svg{width:74px;color:#fff;margin-top:26px}
+footer h2{font-size:30px;line-height:1.05;margin-top:12px;padding:0 24px}
+footer .verso{margin-top:12px;font-size:20px;color:var(--pele);font-weight:600}
+#redes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px;padding:0 18px}
+footer a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 15px;border-radius:14px;background:#fff;color:var(--marrom);font-weight:600;font-size:18px;text-decoration:none}footer a svg{width:26px}
+@media(min-width:900px){footer{margin-top:60px;padding-bottom:60px}footer h2{font-size:46px}}
+</style>
+<footer><svg class="corte" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 0H100V100H0z"/><path fill="var(--verde)" d="M0 30L22 0V74L0 100z"/><path fill="var(--laranja)" d="M22 0L46 34L40 100L22 74z"/><path fill="var(--pele)" d="M46 34L68 8L74 82L40 100z"/><path fill="var(--ceramica)" d="M68 8L100 40V100L74 82z"/><path fill="var(--marrom)" d="M0 100L22 74L40 100L74 82L100 100z"/></svg>
+<div class="cordeiro"><svg viewBox="0 0 400 388" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M380.5 388L360 387.5 359 385.5 358 365.5 357 364.5 357 354.5 356 353.5 356 343.5 355 342.5 354 324.5 353 323.5 352 318.5 348.5 314 347.5 314 326.5 294 325.5 294 318.5 287 317.5 287 306.5 276 301.5 273 188.5 273 186.5 274 183 278.5 183 283.5 182 284.5 182 288.5 181 289.5 180 300.5 179 301.5 179 305.5 178 306.5 178 311.5 177 312.5 177 317.5 176 318.5 176 322.5 175 323.5 175 328.5 174 329.5 174 334.5 173 335.5 173 340.5 172 341.5 172 346.5 171 347.5 171 352.5 170 353.5 170 358.5 169 359.5 169 364.5 168 365.5 168 370.5 167 371.5 167 376.5 166 377.5 165 384.5 161.5 388 142 387.5 141 385.5 141 363.5 140 362.5 140 343.5 139 342.5 139 322.5 138 321.5 138 303.5 137 302.5 137 293.5 131.5 287 130.5 287 90 248.5 67 225.5 65 221.5 65 218.5 64 217.5 64 146.5 65 145.5 65 110.5 63.5 108 61.5 108 60.5 107 58.5 107 57.5 108 56.5 107 54.5 108 19.5 108 18.5 107 15.5 107 8.5 103 4 98.5 2 95.5 2 93.5 0 89.5 0 79.5 4 71.5 35 37.5 35 36.5 42 29.5 42 28.5 49 21.5 49 20.5 56 13.5 56 12.5 65.5 3 73.5 0 111.5 0 119.5 4 129.5 17 131.5 18 158.5 19 159.5 20 162.5 20 168.5 23 192 41.5 192 42.5 187.5 46 169.5 56 140 56.5 140 58.5 143 62.5 169 114.5 173.5 119 326.5 119 331.5 121 334.5 124 335.5 124 350.5 137 351.5 137 390.5 169 391.5 169 398 175.5 399 180.5 400 181.5 400 215.5 397.5 217 385.5 217 385 213.5 384 212.5 384 207.5 383 206.5 382 201.5 370.5 191 369.5 191 366.5 188 364 187.5 364 262.5 368 270.5 384 289.5 388 297.5 387 374.5 386 375.5 386 382.5 385 384.5 380.5 388ZM115.5 388L94.5 388 91 383.5 90 356.5 89 355.5 89 339.5 88 338.5 87 309.5 86 308.5 86 293.5 85 292.5 85 277.5 84 276.5 84.5 271 115 300.5 115 302.5 116 303.5 116 306.5 115 307.5 115 326.5 116 327.5 115.5 388ZM320.5 388L296.5 388 295 386.5 295 384.5 294 383.5 294 369.5 293 368.5 293 353.5 292 352.5 292 335.5 291 334.5 291 325.5 290 324.5 290 322.5 286.5 318 285.5 318 275.5 308 274.5 308 262.5 296 261.5 296 260 294.5 260.5 294 296.5 294 324 320.5 325 322.5 325 381.5 324 382.5 324 384.5 320.5 388Z"/></svg></div><h2>Feito em Gaspar por dois irmãos</h2><p class="verso">1 Timóteo 1,17</p><div id="redes"></div></footer>
+<style>
+.barra{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid #ecdccd}
+.fala{margin:0 0 9px;padding:9px 13px;border-radius:14px 14px 3px 14px;background:#d9fdd3;color:#10251a;font-size:16px;line-height:1.3}
+.fala mark{background:#8ee6a6;color:inherit;animation:seca 1.5s .4s forwards}@keyframes seca{to{background:transparent}}
+.zap{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:62px;border-radius:16px;background:var(--zap);color:#04270f;font-weight:800;font-size:21px;text-decoration:none}.zap svg{width:30px;flex:none}
+.zap.pronto{animation:chama 1s 3}@keyframes chama{40%{transform:scale(1.035)}}
+.aviso{position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 32px));height:max-content;max-height:90vh;padding:22px;border:0;border-radius:20px;color:var(--marrom);background:#fff}.aviso::backdrop{background:#3f241acc}
+.aviso .fala{margin:14px 0}.aviso .ok{width:100%}.aviso .pular{display:block;margin:8px auto 0}
+@media(min-width:900px){
+.pagina{max-width:1320px;margin:auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:56px;align-content:start}
+.marca{padding:0;height:72px}.abre{padding:22px 0 0}h1{font-size:54px}.abre p{font-size:20px}
+main{padding:72px 0 210px;grid-column:2}.passo{padding:0}h2{font-size:30px}.manchas{height:280px}.barra{left:auto;right:max(40px,calc(50vw - 620px));width:calc((min(100vw,1320px) - 136px)*.4);border:0;padding:10px 0 28px;background:none}}
+</style>
+<div class="barra" id="barra"><p class="fala" id="fala" aria-live="polite" hidden></p><a class="zap" id="zap" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.3a8.7 8.7 0 1 1 3.2 3z"/><path fill="currentColor" d="M9.2 7.5c-.8.3-1.4 1.2-1.2 2.3.5 3 3.3 5.8 6.3 6.2 1.1.1 2-.5 2.2-1.4l-2.2-1.3-1 1c-1.3-.6-2.3-1.6-2.9-2.9l1-1z"/></svg>Chamar no WhatsApp</a></div>
+<dialog class="aviso" id="aviso"><h2>Nosso WhatsApp está sendo trocado</h2><p class="fala" id="falaAviso"></p><button class="ok" id="copiar">Copiar e abrir o Instagram</button><p id="erroCopia" hidden>Não deu para copiar. Segure o dedo na mensagem e copie. <a id="abreInsta" href="#">Abrir o Instagram</a></p><button class="pular" id="fechar">Voltar</button></dialog>
+<script>{
+/* ====== EDITE AQUI ====== */
+const LINKS = {
+  whatsapp:  '554784626652',// só números com 55 e DDD, ex.: '5547999999999'
+  instagram: 'siloe3d',   // sem o @
+  tiktok:    '',          // sem o @. Vazio não aparece
+  shopee:    'https://shopee.com.br/siloe3d' // link completo. Vazio não aparece
+};
+// QR de cada expositor: siloe3d.github.io/#1, /#2 ... O lugar entra na mensagem
+const LUGARES = { '1':'expositor 1', '2':'expositor 2' };
+const BICHOS = [   // [botão, como entra na mensagem]
+  ['Cachorro','do meu cachorro'], ['Gato','do meu gato'], ['Coelho','do meu coelho'],
+  ['Cavalo','do meu cavalo'], ['Tartaruga','da minha tartaruga'], ['Outro','do meu pet']
+];
+const ESTILOS = [['Geométrico','geométrico','img/geometrico.jpg'], ['Liso','liso','img/liso.jpg']];
+const JUNTO = [    // letra: onde o nome aparece na foto
+  {nome:'Pote de ração', msg:'o pote de ração', img:'img/pote.jpg', letra:{tam:73, larg:280, giro:'translate(581 477) rotate(-10.9) skewX(-5)'}},
+  {nome:'Chaveiro', msg:'o chaveiro', img:'img/chaveiro.jpg', letra:{tam:91, larg:375, giro:'translate(461 527)'}}
+];
+/* ======================== */
+const $ = i => document.getElementById(i);
+const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const lugar = LUGARES[location.hash.slice(1)];
+const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let r = {passo:0, bicho:-1, nome:'', estilo:-1, junto:[]};
+
+/* a mensagem se escreve com as respostas */
+const pedacos = () => ['Oi! Quero uma miniatura ', BICHOS[r.bicho]?.[1] || 'do meu pet', r.nome ? ', ' + r.nome : '',
+  r.estilo >= 0 ? ', no estilo ' + ESTILOS[r.estilo][1] : '', '.',
+  r.junto.length ? ' Quero junto ' + r.junto.map(i => JUNTO[i].msg).join(' e ') + '.' : '', ' Já vou mandar a foto.', lugar ? ' (Vi no ' + lugar + ')' : ''];
+let antes = pedacos();
+const medir = () => document.documentElement.style.setProperty('--barra', $('barra').offsetHeight + 'px');
+const falar = () => {
+  const p = pedacos(), m = p.join('');
+  $('fala').hidden = r.passo === 0 && r.bicho < 0;
+  $('fala').replaceChildren(...p.map((t, i) => { const e = document.createElement(t && t !== antes[i] ? 'mark' : 'span'); e.textContent = t; return e; }));
+  antes = p; $('falaAviso').textContent = m;
+  if (LINKS.whatsapp) $('zap').href = 'https://wa.me/' + LINKS.whatsapp + '?text=' + encodeURIComponent(m);
+  $('zap').classList.toggle('pronto', r.passo === 4);
+  medir();
+};
+
+/* uma pergunta por vez */
+const V = {a:[0,0],b:[36,0],c:[64,0],d:[100,0],e:[0,54],f:[31,45],g:[70,55],h:[100,45],i:[0,100],j:[39,100],k:[62,100],l:[100,100]};
+const FORMA = ['abfe','bcgf','cdhg','efji','fgkj','ghlk'];
+const COR = [['var(--verde)','#fff'],['var(--laranja)','var(--marrom)'],['var(--ceramica)','#fff'],['var(--pele)','var(--marrom)'],['var(--marrom)','#fff'],['var(--mata)','#fff']];
+const LINHA = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 54L31 45L70 55L100 45M36 0L31 45L39 100M64 0L70 55L62 100"/></svg>';
+const cab = t => '<div class="cab">' + (r.passo ? `<button class="voltar" data-ir="${r.passo - 1}">Voltar</button>` : '') + `<h2 tabindex="-1">${t}</h2></div>`;
+const mancha = ([n], i) => { const q = [...FORMA[i]].map(k => V[k]), meio = e => q.reduce((s, p) => s + p[e], 0) / 4;
+  return `<button data-bicho="${i}" aria-pressed="${r.bicho === i}" style="--c:${COR[i][0]};--t:${COR[i][1]};--f:polygon(${q.map(p => p[0] + '% ' + p[1] + '%').join(',')});--x:${meio(0)}%;--y:${meio(1)}%"><span>${n}</span></button>`; };
+const foto = o => `<div class="foto"><img src="${o.img}" alt=""><svg viewBox="0 0 900 675" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="${o.letra.giro}"><text data-l="${o.letra.larg}" data-t="${o.letra.tam}" text-anchor="middle">${esc((r.nome || 'Bolinha').toUpperCase())}</text></g></svg></div>`;
+const kit = () => { const e = ESTILOS[r.estilo] || ESTILOS[0];
+  return `<div class="kit"><div class="peca${r.junto.length ? '' : ' so'}"><div class="foto"><img src="${e[2]}" alt=""></div><b>Miniatura${r.estilo >= 0 ? ' ' + (r.estilo ? 'lisa' : 'geométrica') : ''}</b></div>` + r.junto.map(i => `<div class="peca">${foto(JUNTO[i])}<b>${JUNTO[i].nome}</b></div>`).join('') + '</div>'; };
+const TELA = [
+  () => cab('Quem vai virar miniatura?') + `<div class="manchas">${BICHOS.map(mancha).join('')}${LINHA}</div>`,
+  () => cab('Como é o nome?') + `<form class="nome"><input id="nome" maxlength="12" autocomplete="off" enterkeyhint="next" aria-label="Nome do pet" placeholder="Ex.: Bolinha" value="${esc(r.nome)}"><button class="ok">Seguir</button></form><button class="pular" data-ir="2">Pular</button>`,
+  () => cab('Qual estilo você prefere?') + '<div class="par">' + ESTILOS.map(([n, , f], i) => `<button data-estilo="${i}" aria-pressed="${r.estilo === i}" style="--c:${COR[i][0]};--t:${COR[i][1]}"><img src="${f}" alt="" width="1000" height="1000"><b>${n}</b></button>`).join('') + '</div><button class="pular" data-ir="3">Ainda não sei</button>',
+  () => cab('Quer levar junto?') + '<div class="par">' + JUNTO.map((o, i) => { const on = r.junto.includes(i);
+    return `<button data-junto="${i}" aria-pressed="${on}" style="--c:${on ? 'var(--verde)' : 'var(--pele)'};--t:${on ? '#fff' : 'var(--marrom)'}">${foto(o)}<b>${o.nome}${on ? ': adicionado' : ''}</b></button>`; }).join('') +
+    `</div><button class="ok seguir" data-ir="4">${r.junto.length ? 'Seguir' : 'Só a miniatura'}</button>`,
+  () => cab(r.nome ? 'O pedido de ' + esc(r.nome) + ' está pronto' : 'Seu pedido está pronto') + kit() +
+    '<p class="fim">Toque em <strong>Chamar no WhatsApp</strong>, envie a mensagem e mande a foto. A gente responde com valor e prazo.</p><button class="pular" data-novo="1">Fazer de outro pet</button>'
+];
+const letras = () => document.querySelectorAll('.foto text').forEach(t => { t.setAttribute('font-size', t.dataset.t); const w = t.getComputedTextLength(); if (w > t.dataset.l) t.setAttribute('font-size', t.dataset.t * t.dataset.l / w); });
+const mostrar = (novo) => {
+  $('passo').innerHTML = `<section class="passo${novo ? ' entra' : ''}">${TELA[r.passo]()}</section>`;
+  document.body.classList.toggle('digita', r.passo === 1);
+  letras(); falar();
+  if (!novo) return;
+  (r.passo === 1 ? $('nome') : $('passo').querySelector('h2')).focus({preventScroll:true});
+  if (r.passo === 1 && innerWidth < 900) { scrollTo(0, 0); return; }
+  const b = $('passo').getBoundingClientRect(), fim = innerHeight - $('barra').offsetHeight;
+  if (innerWidth < 900 && (b.bottom > fim || b.top < 0 || scrollY > 0)) scrollTo({top:Math.max(0, scrollY + Math.min(b.top - 4, b.bottom - fim)), behavior:calmo ? 'auto' : 'smooth'});
+};
+const ir = n => { r.passo = n; mostrar(true); };
+$('passo').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.novo) { r = {passo:0, bicho:-1, nome:'', estilo:-1, junto:[]}; ir(0); }
+  else if (d.ir) ir(+d.ir);
+  else if (d.bicho) { r.bicho = +d.bicho; ir(1); }
+  else if (d.estilo) { r.estilo = +d.estilo; ir(3); }
+  else if (d.junto) { const i = +d.junto; r.junto = r.junto.includes(i) ? r.junto.filter(x => x !== i) : [...r.junto, i].sort(); mostrar(); document.querySelector(`[data-junto="${i}"]`).focus({preventScroll:true}); }
+});
+$('passo').addEventListener('input', e => { if (e.target.id === 'nome') { r.nome = e.target.value.trim(); falar(); } });
+$('passo').addEventListener('submit', e => { e.preventDefault(); ir(2); });
+
+/* sem número novo, o botão oferece o Instagram */
+$('zap').addEventListener('click', e => { if (!LINKS.whatsapp) { e.preventDefault(); $('aviso').showModal(); } });
+$('fechar').onclick = () => $('aviso').close();
+$('abreInsta').href = 'https://ig.me/m/' + LINKS.instagram;
+$('copiar').onclick = async () => { try { await navigator.clipboard.writeText(pedacos().join('')); location.href = $('abreInsta').href; } catch { $('erroCopia').hidden = false; } };
+const LOGO = {   // ícones: Simple Icons
+  Instagram:['#d62976','M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077'],
+  Shopee:['#ee4d2d','M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554zM11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z'],
+  TikTok:['#000','M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z']
+};
+$('redes').innerHTML = [['Instagram', LINKS.instagram && 'https://www.instagram.com/' + LINKS.instagram], ['Shopee', LINKS.shopee], ['TikTok', LINKS.tiktok && 'https://www.tiktok.com/@' + LINKS.tiktok]].filter(x => x[1]).map(([n, u]) => `<a href="${u}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${LOGO[n][0]}" d="${LOGO[n][1]}"/></svg>${n}</a>`).join('');
+
+/* vídeos: um termina, o outro entra */
+const tr = $('trilho'), vs = [...tr.children]; let at = -1, espera;
+const tocar = n => { if (n === at) { if (vs[n].ended && !calmo) vs[n].play().catch(() => {}); return; } at = n; vs.forEach((v, i) => { if (i === n) { v.currentTime = 0; if (!calmo) v.play().catch(() => {}); } else v.pause(); }); $('ante').hidden = n === 0; $('prox').hidden = n === vs.length - 1; };
+const rolar = n => tr.scrollTo({left:n * tr.clientWidth, behavior:calmo ? 'auto' : 'smooth'});
+tr.addEventListener('scroll', () => { clearTimeout(espera); espera = setTimeout(() => tocar(Math.round(tr.scrollLeft / (tr.clientWidth || 1))), 90); }, {passive:true});
+tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); rolar(e.key === 'ArrowRight' ? 1 : 0); } });
+vs.forEach((v, i) => v.addEventListener('ended', () => rolar((i + 1) % vs.length)));
+vs[0].addEventListener('playing', () => { vs[1].preload = 'auto'; }, {once:true});
+$('prox').onclick = () => rolar(1); $('ante').onclick = () => rolar(0);
+if (calmo) vs[0].removeAttribute('autoplay');
+tocar(0);
+addEventListener('resize', () => { tr.scrollLeft = at * tr.clientWidth; medir(); });
+
+/* mantém as respostas quando a página é atualizada */
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => r);
+const volta = d => { if (d && 'passo' in d) r = d; mostrar(); document.fonts?.ready.then(letras); };
+hot?.ready ? hot.ready(volta) : volta();
+}</script>
+</body></html>
