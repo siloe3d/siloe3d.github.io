@@ -78,9 +78,6 @@ button:active,.zap:active,.redes a:active,summary:active,.toque{filter:brightnes
 .previa [data-prov]::after{content:attr(data-prov);position:absolute;z-index:2;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:3px 9px;border-radius:8px;background:#fff2a8;color:#3f241a;font-size:13px;font-weight:600;line-height:1.25}
 .previa .filme::after{bottom:auto;top:8px}
 .previa mark{background:#fff2a8;color:#3f241a;border-radius:5px;padding:0 5px;font-weight:600}
-/* só na prévia: tira a cor da peça antiga até chegar a foto da branca */
-.previa .palco img,.previa .trilho video,.previa .b.video video{filter:grayscale(1) brightness(1.25) contrast(.85)}
-.previa .palco img{filter:grayscale(1) brightness(1.75) contrast(.62) drop-shadow(0 12px 12px #0006)}
 .prova{background:var(--marrom);color:#fff;padding-block:44px}.prova h2,.gente h2{font-size:clamp(28px,8vw,40px);line-height:1.04}
 .fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.fotos figure{margin:0}.fotos .q{aspect-ratio:1;border-radius:14px;overflow:hidden}.fotos img{width:100%;height:100%;object-fit:cover;display:block}.fotos figcaption{margin-top:6px;font-size:16px}
 .nota{margin-top:22px}.nota+.nota{margin-top:8px}
@@ -186,7 +183,7 @@ const BICHOS = [   // [botão, como entra na mensagem]
   ['Cachorro','do meu cachorro'], ['Gato','do meu gato'], ['Coelho','do meu coelho'],
   ['Cavalo','do meu cavalo'], ['Tartaruga','da minha tartaruga'], ['Outro bicho','do meu pet']
 ];
-const ESTILOS = [['Geométrico','geométrico','img/geo.webp'], ['Liso','liso','img/liso.webp']];
+const ESTILOS = [['Geométrico','geométrico','img/geo-branco.webp'], ['Liso','liso','img/liso-branco.webp']];
 const JUNTO = [    // letra: onde o nome aparece na foto. pronto:false só aparece na prévia
   {nome:'Tag de coleira', msg:'a tag de coleira', dor:'Se ele fugir, quem achar sabe para quem ligar.', pronto:false},
   {nome:'Suporte para o pote', msg:'o suporte para o pote', dor:'O pote no lugar certo, com o nome dele na frente. A tigela não acompanha.', pronto:false, img:'img/pote.webp', letra:{tam:73, larg:280, giro:'translate(581 477) rotate(-10.9) skewX(-5)'}},
