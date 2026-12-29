@@ -103,7 +103,7 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 .par .palco,.vai .palco{background:radial-gradient(circle at 36% 26%,#ffe9cb,#e2ad78 88%)}.par .palco img{filter:drop-shadow(0 10px 9px #3f241a40)}
 .cores{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 2px}.cores button{display:flex;flex-direction:column;align-items:center;gap:5px;width:66px;padding:6px 0;border:0;border-radius:14px;background:none;color:var(--marrom);font-weight:600;font-size:14px;line-height:1.1}
 .cores i{width:42px;height:42px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #3f241a45,0 4px 9px #3f241a2e}.cores [aria-pressed=true] i{box-shadow:0 0 0 3px var(--verde)}.cores [aria-pressed=true]{color:var(--mata);font-weight:800}
-.foto{position:relative;display:block;width:100%;aspect-ratio:4/3}.foto img,.foto svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.foto text{font-family:Montserrat,Gabarito,sans-serif;font-weight:700;filter:drop-shadow(1px 3px 2px #0007)}
+.foto{position:relative;display:block;width:100%;aspect-ratio:4/3}.foto img,.foto svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.foto text{font-family:Montserrat,Gabarito,sans-serif;font-weight:700;filter:drop-shadow(1px 2px 1px #0005)}
 /* conversa: só ela na tela, até a mensagem ficar pronta */
 .sair{margin-left:auto;min-height:44px;padding:0 14px;border:2px solid #3f241a2e;border-radius:22px;background:#fff;font-size:15px;font-weight:600}
 .lado{display:none}.foco :is(.topo,.prova,.como,.duv,.mais,footer),.fim .topo{display:none}
@@ -131,7 +131,7 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 <video class="topo-v" src="encontro.mp4" poster="img/encontro.webp" muted playsinline autoplay preload="metadata" aria-label="Um cachorro de verdade chega perto da escultura, que muda de cor, e senta ao lado dela"></video>
 <video src="ambientes.mp4" poster="img/ambientes.webp" muted playsinline preload="none" aria-label="A escultura em vários cantos da casa"></video>
 <video src="cores.mp4" poster="img/cores.webp" muted playsinline preload="none" aria-label="A mesma escultura passa do branco para o preto"></video>
-<video src="outras-cores.mp4" poster="img/outras-cores.webp" muted playsinline preload="none" aria-label="A mesma escultura em verde, verde-água e bege"></video></div>
+<video src="outras-cores.mp4" poster="img/outras-cores.webp" muted playsinline preload="none" aria-label="A mesma escultura em bege, azul-bebê e verde"></video></div>
 <button class="carga" id="carga" hidden></button><button class="seta volta" id="ante" aria-label="Vídeo anterior" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <button class="seta" id="prox" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="abre lar"><h1>Eternize quem você ama</h1><p>Das suas fotos, uma escultura do seu pet.</p><p class="medida">Cerca de 14 cm · Feita em Gaspar</p></div></header>
@@ -174,14 +174,14 @@ const BICHOS = [   // [botão, como entra na mensagem]
 const ESTILOS = [['Geométrico','geométrico','geo'], ['Liso','liso','liso']];
 // Cor nova: uma linha aqui e as imagens img/geo-<final>.webp e img/liso-<final>.webp (operacao/produtos/site-qr/tingir.py)
 const CORES = [   // [botão, como entra na mensagem, bolinha, final do arquivo]. A primeira é a que já vem marcada
-  ['Branco','branca','#f7f3ec','branco'], ['Preto','preta','#1c1b1a','preto'], ['Verde','verde','#2f8a4c','verde'],
-  ['Verde-água','verde-água','#6fc4b6','verdeagua'], ['Bege','bege','#d6bb93','bege']
+  ['Bege','bege','#f4e5ce','bege'], ['Azul-bebê','azul-bebê','#a9dcee','azulbebe'], ['Branco','branca','#fbfaf7','branco'],
+  ['Preto','preta','#1c1b1a','preto'], ['Verde','verde','#27b573','verde']
 ];
 // Para levar junto, no máximo 4. Vazio tira o passo da conversa. letra: onde o nome aparece na foto (900x675)
 const JUNTO = [
-  {nome:'Suporte para o pote', msg:'o suporte para o pote', dor:'Só o suporte: serve para o pote que você já tem.', img:'img/suporte.webp', letra:{tam:58, larg:226, cor:'#fff6e6', giro:'translate(450 487)'}},
+  {nome:'Suporte para o pote', msg:'o suporte para o pote', dor:'Só o suporte: serve para o pote que você já tem.', img:'img/suporte.webp', letra:{tam:58, larg:226, cor:'#1c1b1a', giro:'translate(450 487)'}},
   {nome:'Gancho para a guia', msg:'o gancho para a guia', dor:'Guia e coleira sempre no lugar, perto da porta.', img:'img/gancho.webp', letra:{tam:56, larg:350, cor:'#fff', giro:'translate(449 332)'}},
-  {nome:'Porta-saquinho', msg:'o porta-saquinho', dor:'Vai preso na guia. Nunca mais falta no passeio.', img:'img/saquinho.webp', letra:{tam:66, larg:262, cor:'#fff', giro:'translate(449 408)'}},
+  {nome:'Porta-saquinho', msg:'o porta-saquinho', dor:'Vai preso na guia. Nunca mais falta no passeio.', img:'img/saquinho.webp', letra:{tam:66, larg:262, cor:'#1c1b1a', giro:'translate(449 408)'}},
   {nome:'Chaveiro', msg:'o chaveiro', dor:'O nome dele sempre com você.', img:'img/chaveiro.webp', letra:{tam:80, larg:330, cor:'#fff', giro:'translate(450 546)'}}
 ];
 // Vazio não aparece no site. Preencha só com o que está combinado
