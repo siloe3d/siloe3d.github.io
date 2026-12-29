@@ -58,7 +58,7 @@ button:active,.zap:active,.redes a:active,summary:active,.toque{filter:brightnes
 .manchas button:focus-visible{outline:none}.manchas button:focus-visible span{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
 .manchas span{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font-weight:600;font-size:clamp(18px,5vw,24px)}
 .manchas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--papo);stroke-width:5}
-.campo{display:flex;gap:8px}.campo input{flex:1;height:62px;padding:0 16px;border:3px solid var(--marrom);border-radius:16px;background:#fff;font-size:22px;font-weight:600}.campo input:focus{outline:none;border-color:var(--verde)}.campo input::placeholder{color:#8a7468;font-weight:400}
+.campo{display:flex;gap:8px}.campo input{flex:1;height:62px;padding:0 16px;border:3px solid var(--marrom);border-radius:16px;background:#fff;font-size:22px;font-weight:600}.campo input:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 5px #2f7d2433}.barra{transition:visibility 0s .4s}body:has(.campo input:focus) .barra{visibility:hidden;transition:none}.campo input::placeholder{font-size:19px;color:#7a5f50;font-weight:400}
 .ok{min-height:60px;padding:0 20px;border:0;border-radius:16px;background:var(--marrom);color:#fff;font-weight:600;font-size:19px}.cheio{width:100%}
 .pular{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:10px}.par button{display:flex;flex-direction:column;padding:0;border:4px solid #fff;border-radius:18px;overflow:hidden;background:#fff;text-align:left}
@@ -230,10 +230,10 @@ const visiveis = () => oferecidos.filter((i, n) => todos || n < 2 || r.junto.inc
 const nomeOu = o => r.nome ? '<strong>' + esc(r.nome) + '</strong>' : o;
 const ET = [
   {fala:() => ['?Oi! Quem vai virar miniatura?'], op:bichos, eu:() => BICHOS[r.bicho][0]},
-  {fala:() => ['Que legal!', '?Como é o nome?'], op:() => campo('nome', 'Nome do pet', 'Ex.: Bolinha', r.nome, 'off'), eu:() => r.nome || 'Depois eu conto'},
+  {fala:() => ['Que legal!', '?Como é o nome?'], op:() => campo('nome', 'Nome do pet', 'Escreva o nome dele', r.nome, 'off'), eu:() => r.nome || 'Depois eu conto'},
   {fala:() => [r.nome ? nomeOu() + '! Adorei o nome.' : 'Sem problema!', '?Qual estilo combina mais?'], op:() => `<div class="par op">${ESTILOS.map(([n, , f], i) => `<button data-estilo="${i}" aria-pressed="${i === Math.max(r.estilo, 0)}" ${cor(i)}><span class="palco esq" data-prov="Provisória"><img src="${f}" alt=""></span><b>${n}${i === Math.max(r.estilo, 0) ? '<span class="marca2">✓</span>' : ''}</b></button>`).join('')}</div><button class="ok cheio op" data-estilo="${Math.max(r.estilo, 0)}">Seguir com ${ESTILOS[Math.max(r.estilo, 0)][0]}</button>`, eu:() => ESTILOS[r.estilo][0]},
   {fala:() => ['Boa escolha. Olha como ela fica pela casa:', '#', '?E que tal ' + (r.nome ? 'o nome ' + nomeOu() : 'o nome dele') + ' em mais lugares?'], op:() => `<div class="par op">${JUNTO.map((o, i) => !visiveis().includes(i) ? '' : `<button data-junto="${i}" aria-pressed="${r.junto.includes(i)}" ${cor(r.junto.includes(i) ? 0 : 3)}>${foto(o)}<b>${o.nome}</b><span class="dor">${o.dor}</span></button>`).join('')}</div><button class="ok cheio op" data-segue="4">${r.junto.length ? 'Quero junto' : '✓ Só a miniatura'}</button>${visiveis().length < oferecidos.length ? '<button class="pular op" data-todos="1">Ver mais ' + (oferecidos.length - visiveis().length) + '</button>' : ''}`, eu:() => r.junto.length ? 'Quero ' + lista(r.junto.map(i => JUNTO[i].msg)) : 'Só a miniatura'},
-  {fala:() => ['Vai ficar incrível.', '?E você, como se chama?'], op:() => campo('pessoa', 'Seu nome', 'Seu nome', r.pessoa, 'given-name'), eu:() => r.pessoa || 'Falo lá no WhatsApp'},
+  {fala:() => ['Vai ficar incrível.', '?E você, como se chama?'], op:() => campo('pessoa', 'Seu nome', 'Escreva seu nome', r.pessoa, 'given-name'), eu:() => r.pessoa || 'Falo lá no WhatsApp'},
   {fala:() => [(r.pessoa ? 'Prazer, <strong>' + esc(r.pessoa) + '</strong>! ' : 'Combinado! ') + 'Ficou assim:', '%', 'E esta é a sua mensagem:', '=', '?Agora é só tocar no botão verde e mandar as fotos ' + (r.nome ? 'de ' + nomeOu() : 'dele') + '.'], op:() => '<p class="depois op">O WhatsApp abre com essa mensagem escrita. Ela só vai quando você apertar enviar lá.</p><button class="pular op" data-novo="1">Fazer de outro bichinho</button>'}
 ];
 const oferta = () => `<div class="oferta novo"><span class="palco esq" data-prov="Provisória: entra a foto real"><img src="${ESTILOS[Math.max(r.estilo, 0)][2]}" alt=""></span><div class="corpo"><h3>A escultura de ${r.nome ? esc(r.nome) : 'quem você ama'}</h3><ul><li>Estilo ${ESTILOS[Math.max(r.estilo, 0)][1]}, branca e brilhosa</li><li>Cerca de 14 cm, com base${r.nome ? ' e o nome ' + esc(r.nome) : ' e nome'}</li><li>Prévia para você aprovar antes de imprimir</li>${r.junto.map(i => `<li>Junto: ${JUNTO[i].nome.toLowerCase()}</li>`).join('')}<li data-se="prazo">Pronta em média <span data-c="prazo"></span> depois da prévia</li></ul><p class="valor">O valor vem com a prévia.</p></div></div>`;
@@ -250,8 +250,17 @@ const abrir = (i, ver) => {
   $('papo').append(e); combinar(e); falar();
   if (ver) mostrar(i);
 };
-const mostrar = i => { const e = $('papo').querySelector(`[data-i="${i}"]`), c = e.querySelector('input'); if (c) c.focus({preventScroll:true});
-  e.scrollIntoView({block:'start', behavior:calmo ? 'auto' : 'smooth'}); };
+/* leva até a pergunta e confere de novo, porque o teclado abrindo ou fechando interrompe a rolagem */
+let solta = () => {};
+const mostrar = i => { solta();
+  const e = $('papo').querySelector(`[data-i="${i}"]`), c = e.querySelector('input'), vv = window.visualViewport;
+  const vai = suave => { if (e.isConnected) e.scrollIntoView({block:'start', behavior:suave ? 'smooth' : 'instant'}); };
+  const confere = () => { if (e.isConnected && Math.abs(e.getBoundingClientRect().top - parseFloat(getComputedStyle(e).scrollMarginTop)) > 6) vai(); };
+  const horas = (c ? [60, 200, 400, 700, 1100] : [700, 1100]).map(t => setTimeout(confere, t)), fim = setTimeout(() => solta(), 1500);
+  if (c) { addEventListener('resize', confere); vv?.addEventListener('resize', confere); }
+  const para = () => solta(); addEventListener('touchmove', para, {passive:true}); addEventListener('wheel', para, {passive:true});
+  solta = () => { horas.forEach(clearTimeout); clearTimeout(fim); removeEventListener('resize', confere); vv?.removeEventListener('resize', confere); removeEventListener('touchmove', para); removeEventListener('wheel', para); solta = () => {}; };
+  vai(!c && !calmo); if (c) c.focus({preventScroll:true}); };
 const fechar = i => { const e = $('papo').querySelector(`[data-i="${i}"]`); e.querySelectorAll('.op').forEach(x => x.remove());
   e.insertAdjacentHTML('beforeend', `<p class="b eu novo">${esc(ET[i].eu())}</p><button class="troca" data-troca="${i}">Trocar</button>`); };
 $('zap').addEventListener('click', () => { const z = $('zapt'); z.textContent = 'Abrindo o WhatsApp…'; setTimeout(falar, 2500); });
