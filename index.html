@@ -45,7 +45,7 @@ button:active,.zap:active,.redes a:active,summary:active,.toque{filter:brightnes
 <div class="abre lar"><h1>Eternize quem você ama</h1><p>Das suas fotos para uma escultura monocromática, branca e brilhosa, com o nome dele na base.</p><p class="medida">Cerca de 14 cm · Feita em Gaspar</p></div></header>
 <style>
 .papo{background:var(--papo);padding-block:8px 34px}
-.et{display:flex;flex-direction:column;gap:10px;padding-top:12px;scroll-margin-top:112px}
+.et{display:flex;flex-direction:column;gap:10px;padding-top:12px;scroll-margin-top:128px}
 .b{position:relative;align-self:flex-start;max-width:86%;margin-left:44px;padding:11px 15px;border-radius:5px 20px 20px 20px;background:#fff}
 .b.eu{align-self:flex-end;margin-left:0;border-radius:20px 5px 20px 20px;background:var(--verde);color:#fff;font-weight:600}
 .b.com::before{content:"";position:absolute;left:-44px;top:0;width:36px;height:36px;border-radius:50%;background:var(--marrom) url("img/icone.webp") center/150%}
@@ -201,7 +201,7 @@ const falar = () => {
   $('zap').classList.toggle('pronto', r.passo > 4);
   document.querySelectorAll('.foto text').forEach(t => { t.textContent = (r.nome || 'Bolinha').toUpperCase(); t.setAttribute('font-size', t.dataset.t); const w = t.getComputedTextLength(); if (w > t.dataset.l) t.setAttribute('font-size', t.dataset.t * t.dataset.l / w); });
   const p = Math.min(r.passo, 5), ok = [r.bicho >= 0 && p > 0 && BICHOS[r.bicho][0], p > 1 && r.nome, p > 2 && ESTILOS[r.estilo][0], p > 3 && (r.junto.length ? 'Mais ' + r.junto.length : 'Só a miniatura')].filter(Boolean);
-  $('onde').textContent = p < 5 ? 'Passo ' + (p + 1) + ' de 5' : 'Mensagem pronta'; $('feito').textContent = ok.map(x => x + ' ✓').join(' · '); $('anda').style.width = p * 20 + '%';
+  $('onde').textContent = p < 5 ? 'Passo ' + (p + 1) + ' de 5' : 'Mensagem pronta'; $('feito').textContent = ok.map(x => x.replace(/ /g, '\u00a0') + '\u00a0✓').join(' · '); $('anda').style.width = p * 20 + '%';
   document.body.style.setProperty('--barra', $('barra').offsetHeight + 'px');
 };
 
