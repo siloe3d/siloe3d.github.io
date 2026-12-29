@@ -6,7 +6,7 @@
 <meta name="description" content="Das suas fotos, uma escultura do seu pet.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/icone.png"><link rel="apple-touch-icon" href="img/icone.png">
-<link rel="preload" as="image" href="img/encontro.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="fontes/gabarito.woff2" crossorigin>
+<link rel="preload" as="image" href="img/ambientes.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="fontes/gabarito.woff2" crossorigin>
 <style>
 @font-face{font-family:Montserrat;src:url(fontes/montserrat.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Gabarito;src:url(fontes/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -64,7 +64,7 @@ button:active,.zap:active,.redes a:active,summary:active,.toque{filter:brightnes
 .quieto .novo{animation:none}
 .palco{position:relative;display:block;width:100%;aspect-ratio:1;background:radial-gradient(circle at 34% 26%,#8a5a3f,#3f241a 72%)}
 .palco img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 12px 12px #0006)}
-.par .dor{display:block;padding:0 12px 12px;font-size:15.5px;line-height:1.25;background:var(--c);color:var(--t);flex:1}.par:has(.dor) b{margin-top:0}
+.par .dor{display:block;padding:0 12px 12px;font-size:15.5px;line-height:1.25;background:var(--c);color:var(--t);flex:1}.par:has(.dor) b{margin-top:0}.par button:only-child{grid-column:1/-1;max-width:380px}
 .semfoto{display:grid;place-items:center;height:100%;padding:10px;text-align:center;font-size:15px;color:#7a5a45;background:#fbe6cd;border:2px dashed #c79a72}
 [data-prov]{position:relative}
 .previa [data-prov]::after{content:attr(data-prov);position:absolute;z-index:2;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:3px 9px;border-radius:8px;background:#fff2a8;color:#3f241a;font-size:13px;font-weight:600;line-height:1.25}
@@ -127,8 +127,8 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 </style></head><body>
 <div class="marca"><svg viewBox="0 0 400 388" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M380.5 388L360 387.5 359 385.5 358 365.5 357 364.5 357 354.5 356 353.5 356 343.5 355 342.5 354 324.5 353 323.5 352 318.5 348.5 314 347.5 314 326.5 294 325.5 294 318.5 287 317.5 287 306.5 276 301.5 273 188.5 273 186.5 274 183 278.5 183 283.5 182 284.5 182 288.5 181 289.5 180 300.5 179 301.5 179 305.5 178 306.5 178 311.5 177 312.5 177 317.5 176 318.5 176 322.5 175 323.5 175 328.5 174 329.5 174 334.5 173 335.5 173 340.5 172 341.5 172 346.5 171 347.5 171 352.5 170 353.5 170 358.5 169 359.5 169 364.5 168 365.5 168 370.5 167 371.5 167 376.5 166 377.5 165 384.5 161.5 388 142 387.5 141 385.5 141 363.5 140 362.5 140 343.5 139 342.5 139 322.5 138 321.5 138 303.5 137 302.5 137 293.5 131.5 287 130.5 287 90 248.5 67 225.5 65 221.5 65 218.5 64 217.5 64 146.5 65 145.5 65 110.5 63.5 108 61.5 108 60.5 107 58.5 107 57.5 108 56.5 107 54.5 108 19.5 108 18.5 107 15.5 107 8.5 103 4 98.5 2 95.5 2 93.5 0 89.5 0 79.5 4 71.5 35 37.5 35 36.5 42 29.5 42 28.5 49 21.5 49 20.5 56 13.5 56 12.5 65.5 3 73.5 0 111.5 0 119.5 4 129.5 17 131.5 18 158.5 19 159.5 20 162.5 20 168.5 23 192 41.5 192 42.5 187.5 46 169.5 56 140 56.5 140 58.5 143 62.5 169 114.5 173.5 119 326.5 119 331.5 121 334.5 124 335.5 124 350.5 137 351.5 137 390.5 169 391.5 169 398 175.5 399 180.5 400 181.5 400 215.5 397.5 217 385.5 217 385 213.5 384 212.5 384 207.5 383 206.5 382 201.5 370.5 191 369.5 191 366.5 188 364 187.5 364 262.5 368 270.5 384 289.5 388 297.5 387 374.5 386 375.5 386 382.5 385 384.5 380.5 388ZM115.5 388L94.5 388 91 383.5 90 356.5 89 355.5 89 339.5 88 338.5 87 309.5 86 308.5 86 293.5 85 292.5 85 277.5 84 276.5 84.5 271 115 300.5 115 302.5 116 303.5 116 306.5 115 307.5 115 326.5 116 327.5 115.5 388ZM320.5 388L296.5 388 295 386.5 295 384.5 294 383.5 294 369.5 293 368.5 293 353.5 292 352.5 292 335.5 291 334.5 291 325.5 290 324.5 290 322.5 286.5 318 285.5 318 275.5 308 274.5 308 262.5 296 261.5 296 260 294.5 260.5 294 296.5 294 324 320.5 325 322.5 325 381.5 324 382.5 324 384.5 320.5 388Z"/></svg> Siloé 3D<button class="sair" id="sair" hidden>‹ Ver o site</button></div>
 <header class="topo"><div class="filme" data-prov="Vídeo provisório: entra o da peça branca"><div class="trilho" id="trilho" tabindex="0" role="region" aria-label="Vídeos da miniatura, arraste para o lado">
-<video class="topo-v" src="encontro.mp4" poster="img/encontro.webp" muted playsinline autoplay preload="metadata" aria-label="Um cachorro de verdade chega perto da escultura, que muda de cor, e senta ao lado dela"></video>
-<video src="ambientes.mp4" poster="img/ambientes.webp" muted playsinline preload="none" aria-label="A escultura em vários cantos da casa"></video>
+<video class="topo-v" src="ambientes.mp4" poster="img/ambientes.webp" muted playsinline autoplay preload="metadata" aria-label="A escultura em vários cantos da casa"></video>
+<video src="encontro.mp4" poster="img/encontro.webp" muted playsinline preload="none" aria-label="Um cachorro de verdade chega perto da escultura, que muda de cor, e senta ao lado dela"></video>
 <video src="cores.mp4" poster="img/cores.webp" muted playsinline preload="none" aria-label="A mesma escultura passa do branco para o preto"></video>
 <video src="outras-cores.mp4" poster="img/outras-cores.webp" muted playsinline preload="none" aria-label="A mesma escultura em bege, azul-bebê e verde"></video></div>
 <button class="carga" id="carga" hidden></button><button class="seta volta" id="ante" aria-label="Vídeo anterior" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -139,10 +139,10 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 <section class="prova" id="prova" hidden><div class="lar"><h2>Da foto para a sua mão</h2><div class="fotos" id="fotos"></div></div></section>
 <section class="como"><div class="lar"><h2>Como funciona</h2><ol class="passos"><li><h3>Você manda as fotos</h3>Do celular mesmo, do jeito que você já tem.</li><li><h3>Você vê a prévia</h3>A gente modela e te mostra como ele fica. Só imprime depois que você aprovar.</li><li><h3>A gente imprime e dá o acabamento</h3>Camada por camada, com cuidado em cada detalhe.</li><li><h3>Você recebe</h3>Retirada em Gaspar. Para outras cidades, a gente combina na conversa.</li></ol></div></section>
 <section class="duv"><div class="lar"><h2>Ficou com alguma dúvida?</h2>
+<details><summary>Só tenho foto antiga, ou ele já partiu. Dá para fazer?</summary><p>Na maioria das vezes, dá para tentar. Mande as fotos que você tem, no seu tempo, e a gente diz com sinceridade o que consegue fazer.</p></details>
 <details><summary>O que está incluído?</summary><p>A escultura do seu pet, com cerca de 14 cm, e a prévia para você aprovar antes de imprimir.</p></details>
 <details><summary>Fica parecido?</summary><p>A gente trabalha o focinho, as orelhas e a postura a partir das suas fotos. Você confere na prévia, antes de imprimir.</p></details>
 <details><summary>Posso escolher a cor?</summary><p>A peça inteira fica em uma cor só, brilhosa, pensada para decorar a casa. As cores disponíveis a gente te mostra na conversa.</p></details>
-<details><summary>Só tenho foto antiga, ou ele já partiu. Dá para fazer?</summary><p>Na maioria das vezes, dá para tentar. Mande as fotos que você tem, no seu tempo, e a gente diz com sinceridade o que consegue fazer.</p></details>
 <details><summary>As imagens do site são de peças reais?</summary><p>Imagens ilustrativas, feitas com inteligência artificial. A prévia mostra como fica a sua.</p></details>
 <details><summary>Quais fotos ajudam mais?</summary><p>De frente e de lado, com luz boa e ele aparecendo inteiro. Foto de celular serve.</p></details>
 <details><summary>Quanto tempo leva?</summary><p>O prazo a gente confirma na conversa, depois que você aprovar a prévia — assim ninguém promete data que não cumpre.</p></details>
@@ -190,12 +190,12 @@ const CORES = [   // [botão, como entra na mensagem, bolinha, final do arquivo]
   ['Bege','bege','#f4e5ce','bege'], ['Azul-bebê','azul-bebê','#a9dcee','azulbebe'], ['Branco','branca','#fbfaf7','branco'],
   ['Preto','preta','#1c1b1a','preto'], ['Verde','verde','#27b573','verde']
 ];
-// Para levar junto, no máximo 4. Vazio tira o passo da conversa. letra: onde o nome aparece na foto (900x675)
+// Para levar junto, no máximo 4. Vazio tira o passo da conversa. O primeiro aparece logo; os outros, só em "Ver itens para o dia a dia". letra: onde o nome aparece na foto (900x675)
 const JUNTO = [
+  {nome:'Chaveiro', msg:'o chaveiro', dor:'O nome dele sempre com você.', img:'img/chaveiro.webp', letra:{tam:80, larg:330, cor:'#fff', giro:'translate(450 546)'}},
   {nome:'Suporte para o pote', msg:'o suporte para o pote', dor:'Só o suporte: serve para o pote que você já tem.', img:'img/suporte.webp', letra:{tam:58, larg:226, cor:'#1c1b1a', giro:'translate(450 487)'}},
   {nome:'Gancho para a guia', msg:'o gancho para a guia', dor:'Guia e coleira sempre no lugar, perto da porta.', img:'img/gancho.webp', letra:{tam:56, larg:350, cor:'#fff', giro:'translate(449 332)'}},
-  {nome:'Porta-saquinho', msg:'o porta-saquinho', dor:'Vai preso na guia. Nunca mais falta no passeio.', img:'img/saquinho.webp', letra:{tam:66, larg:262, cor:'#b9e9f0', giro:'translate(449 408)'}},
-  {nome:'Chaveiro', msg:'o chaveiro', dor:'O nome dele sempre com você.', img:'img/chaveiro.webp', letra:{tam:80, larg:330, cor:'#fff', giro:'translate(450 546)'}}
+  {nome:'Porta-saquinho', msg:'o porta-saquinho', dor:'Vai preso na guia. Nunca mais falta no passeio.', img:'img/saquinho.webp', letra:{tam:66, larg:262, cor:'#b9e9f0', giro:'translate(449 408)'}}
 ];
 // Só foto real. Vazio não aparece no site
 const PROVA = [['','A foto do Bolinha'], ['','A escultura dele'], ['','Na mão, para ver o tamanho'], ['','Na impressora']];
@@ -209,6 +209,9 @@ const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const vazio = () => ({passo:0, bicho:-1, qual:'', nome:'', estilo:-1, cor:0, junto:[], pessoa:''});
 let r = vazio(), foco = false;   // foco: só a conversa na tela
 const FIM = JUNTO.length ? 5 : 4;
+// as fotos dos extras são de cachorro: os outros bichos pulam o passo 3
+const semExtras = () => JUNTO.length > 0 && r.bicho >= 0 && (r.qual ? emojiDe(r.qual) : BICHOS[r.bicho][2]) !== '🐶';
+const pula = () => { if (semExtras()) { r.junto = []; if (r.passo === 3) r.passo = 4; } };
 const peca = (i, c = r.cor) => `img/${ESTILOS[Math.max(i, 0)][2]}-${CORES[c][3]}.webp`;
 const lista = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a.at(-1);
 
@@ -244,7 +247,7 @@ const falar = () => {
   $('barra').classList.toggle('segue', segue); $('segue').hidden = !segue;
   $('segue').textContent = foco ? (ativo === 2 ? 'Seguir com ' + ESTILOS[Math.max(r.estilo, 0)][1] + ' ' + CORES[r.cor][0].toLowerCase() : !r.junto.length ? 'Seguir só com a escultura' : r.junto.length === 1 ? 'Seguir com ' + JUNTO[r.junto[0]].msg : 'Seguir com ' + r.junto.length + ' extras') : 'Continuar com ' + (r.nome || 'a conversa');
   const p = Math.min(r.passo, FIM), ok = [r.bicho >= 0 && p > 0 && (r.qual || BICHOS[r.bicho][0]), p > 1 && r.nome, p > 2 && ESTILOS[r.estilo][0] + ' ' + CORES[r.cor][0].toLowerCase(), p > 3 && r.junto.length && 'Mais ' + r.junto.length].filter(Boolean);
-  $('onde').textContent = p < FIM ? 'Passo ' + (p + 1) + ' de ' + FIM : 'Mensagem pronta'; $('feito').textContent = ok.map(x => x.replace(/ /g, '\u00a0') + '\u00a0✓').join(' · '); $('anda').style.width = p / FIM * 100 + '%';
+  $('onde').textContent = p < FIM ? 'Passo ' + (p + 1 - (p > 3 && semExtras())) + ' de ' + (FIM - semExtras()) : 'Mensagem pronta'; $('feito').textContent = ok.map(x => x.replace(/ /g, '\u00a0') + '\u00a0✓').join(' · '); $('anda').style.width = p / FIM * 100 + '%';
   document.querySelectorAll('.foto text').forEach(t => { t.textContent = (r.nome || 'Bolinha').toUpperCase(); t.setAttribute('font-size', t.dataset.t); const w = t.getComputedTextLength(); if (w > t.dataset.l) t.setAttribute('font-size', t.dataset.t * t.dataset.l / w); });
   document.body.style.setProperty('--barra', $('barra').offsetHeight + 'px');
 };
@@ -267,13 +270,14 @@ const arruma = v => v.normalize('NFC').replace(/[\s\u200b\u00a0]+/g, ' ').replac
 const dica = (id, cru) => { const v = arruma(cru); return id === 'qual' ? [v ? emojiDe(v) + ' ' + v : 'Pode ser qualquer bicho. Se preferir, toque em Pular.', v ? 1 : 0] : v ? [v === cru ? '✓ ' + v : '✓ Vai na mensagem como ' + v, 1] : cru ? ['Ainda está vazio. Escreva o nome ou toque em Pular.', 0] : ['Escreva do seu jeito. Se preferir, toque em Pular.', 0]; };
 const campo = (id, rot, ex, v, comp) => { const [d, bom] = dica(id, v); return `<form class="campo op" data-campo="${id}" novalidate><input maxlength="30" autocomplete="${comp}" autocapitalize="words" enterkeyhint="send" aria-label="${rot}" aria-describedby="d-${id}" placeholder="${ex}" value="${esc(v)}"><button class="ok">${bom ? 'Enviar' : 'Pular'}</button></form><p class="dica op${bom ? ' bom' : ''}" id="d-${id}" aria-live="polite">${esc(d)}</p>`; };
 const nomeOu = o => r.nome ? '<strong>' + esc(r.nome) + '</strong>' : o;
+const extra = o => { const i = JUNTO.indexOf(o), on = r.junto.includes(i); return `<button data-junto="${i}" aria-pressed="${on}" ${cor(on ? 0 : 3)}>${foto(o)}<b>${o.nome}</b><span class="dor">${o.dor}</span></button>`; };
 const ET = [
-  {fala:() => ['?Oi! Quem vai virar miniatura?'], op:() => `<div class="manchas op">${BICHOS.map(mancha).join('')}${LINHA}</div>`, eu:() => r.qual || BICHOS[r.bicho][0]},
-  {fala:() => ['Que legal!', '?Como é o nome?'], op:() => campo('nome', 'Nome do pet', 'Escreva o nome dele', r.nome, 'off'), eu:() => r.nome || 'Depois eu conto'},
+  {fala:() => ['?Oi! Quem você quer eternizar?'], op:() => `<div class="manchas op">${BICHOS.map(mancha).join('')}${LINHA}</div>`, eu:() => r.qual || BICHOS[r.bicho][0]},
+  {fala:() => ['Vai ser um carinho fazer essa peça.', '?Como é o nome?'], op:() => campo('nome', 'Nome do pet', 'Escreva o nome dele', r.nome, 'off'), eu:() => r.nome || 'Depois eu conto'},
   {fala:() => [r.nome ? nomeOu() + '! Adorei o nome.' : 'Sem problema!', '?Qual estilo combina mais?'], op:() => `<div class="par op">${ESTILOS.map(([n], i) => `<button data-estilo="${i}" aria-pressed="${i === Math.max(r.estilo, 0)}" ${cor(i)}><span class="palco esq" ><img data-est="${i}" src="${peca(i)}" alt=""></span><b>${n}${i === Math.max(r.estilo, 0) ? '<span class="marca2">✓</span>' : ''}</b></button>`).join('')}</div>${cores()}`, eu:() => ESTILOS[r.estilo][0] + ', ' + CORES[r.cor][0].toLowerCase()},
-  ...(JUNTO.length ? [{fala:() => ['Boa escolha!', '?Quer levar algo junto' + (r.nome ? ' para ' + nomeOu() : '') + '?'], op:() => `<div class="par op">${JUNTO.map((o, i) => `<button data-junto="${i}" aria-pressed="${r.junto.includes(i)}" ${cor(r.junto.includes(i) ? 0 : 3)}>${foto(o)}<b>${o.nome}</b><span class="dor">${o.dor}</span></button>`).join('')}</div>`, eu:() => r.junto.length ? 'Quero ' + lista(r.junto.map(i => JUNTO[i].msg)) : 'Só a escultura'}] : []),
-  {fala:() => ['Vai ficar incrível.', '?E você, como se chama?'], op:() => campo('pessoa', 'Seu nome', 'Escreva seu nome', r.pessoa, 'given-name'), eu:() => r.pessoa || 'Falo lá no WhatsApp'},
-  {fala:() => [(r.pessoa ? 'Prazer, <strong>' + esc(r.pessoa) + '</strong>! ' : 'Combinado! ') + 'Sua mensagem está pronta:', '%', '=', '?Falta só enviar. Clique no botão verde.'], op:() => '<button class="pular op" data-novo="1">Fazer de outro bichinho</button><p class="mais-abaixo op">Role para baixo para ver como funciona ↓</p>'}
+  ...(JUNTO.length ? [{fala:() => ['Boa escolha!', '?Quer um chaveiro com o nome também?'], op:() => { const todos = r.junto.some(i => i > 0); return `<div class="par op">${JUNTO.slice(0, todos ? 4 : 1).map(extra).join('')}</div>${todos ? '' : '<button class="pular op" data-tudo="1">Ver itens para o dia a dia</button>'}`; }, eu:() => r.junto.length ? 'Quero ' + lista(r.junto.map(i => JUNTO[i].msg)) : 'Só a escultura'}] : []),
+  {fala:() => ['A gente vai cuidar de cada detalhe.', '?E você, como se chama?'], op:() => campo('pessoa', 'Seu nome', 'Escreva seu nome', r.pessoa, 'given-name'), eu:() => r.pessoa || 'Falo lá no WhatsApp'},
+  {fala:() => [(r.pessoa ? 'Prazer, <strong>' + esc(r.pessoa) + '</strong>! ' : 'Combinado! ') + 'Sua mensagem está pronta:', '%', '=', 'É presente, tem data ou são dois pets? Conte na conversa.', '?Falta só enviar. Clique no botão verde.'], op:() => '<button class="pular op" data-novo="1">Começar de novo</button><p class="mais-abaixo op">Role para baixo para ver como funciona ↓</p>'}
 ];
 const cores = () => `<div class="cores op" role="group" aria-label="Cor da escultura">${CORES.map((c, i) => `<button data-cor="${i}" aria-pressed="${i === r.cor}"><i style="background:${c[2]}"></i>${c[0]}</button>`).join('')}</div>`;
 const foto = o => `<span class="foto esq"><img src="${o.img}" alt="">${o.letra ? `<svg viewBox="0 0 900 675" aria-hidden="true"><g transform="${o.letra.giro}"><text fill="${o.letra.cor}" data-l="${o.letra.larg}" data-t="${o.letra.tam}" text-anchor="middle"></text></g></svg>` : ''}</span>`;
@@ -303,26 +307,27 @@ const fechar = i => { const e = $('papo').querySelector(`[data-i="${i}"]`); e.qu
   e.insertAdjacentHTML('beforeend', `<p class="b eu novo">${esc(ET[i].eu())}</p><button class="troca" data-troca="${i}">Trocar</button>`); };
 $('segue').addEventListener('click', () => { if (!foco) { entrar(); montar(); mostrar(r.passo); return; } const i = edita >= 0 ? edita : r.passo; if (i === 2) r.estilo = Math.max(r.estilo, 0); seguir(i); });
 $('zap').addEventListener('click', () => { const z = $('zapt'); z.textContent = 'Abrindo o WhatsApp…'; setTimeout(falar, 2500); });
-const montar = () => { $('papo').classList.add('quieto'); $('papo').replaceChildren(); for (let i = 0; i <= r.passo; i++) { abrir(i); if (i < r.passo && i !== edita) fechar(i); } falar(); };
+const montar = () => { $('papo').classList.add('quieto'); $('papo').replaceChildren(); for (let i = 0; i <= r.passo; i++) { if (i === 3 && semExtras()) continue; abrir(i); if (i < r.passo && i !== edita) fechar(i); } falar(); };
 /* entra na conversa (o voltar do celular sai dela) e mostra a etapa atual */
 const lado = $('lado'), larga = matchMedia('(min-width:900px)');
 const entrar = () => { if (foco) return; foco = true; history.pushState({papo:1}, ''); if (larga.matches) { lado.src ||= 'ambientes.mp4'; if (!calmo) lado.play().catch(() => {}); } };
 const sairPapo = () => { foco = false; edita = -1; lado.pause(); montar(); scrollTo({top:0, behavior:'instant'}); vs[Math.max(at, 0)].play?.().catch(() => {}); };
 $('sair').onclick = () => history.state?.papo ? history.back() : sairPapo();
 addEventListener('popstate', () => { if (foco) sairPapo(); });
-const seguir = i => { entrar(); edita = -1;
+const seguir = i => { entrar(); edita = -1; if (i < r.passo) pula();
   if (i < r.passo) { montar(); mostrar(r.passo); return; }
   if ($('papo').querySelector('[data-manter]')) montar();
-  $('papo').classList.remove('quieto'); fechar(r.passo); r.passo++; abrir(r.passo, true); };
+  $('papo').classList.remove('quieto'); fechar(r.passo); r.passo++; pula(); abrir(r.passo, true); };
 let antes;
 $('papo').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset, i = +b.closest('.et').dataset.i;
   if (d.bicho) { r.bicho = +d.bicho; if (BICHOS[r.bicho][0] !== 'Outro') { r.qual = ''; seguir(i); return; }
-    entrar(); const m = b.closest('.manchas'); m.insertAdjacentHTML('afterend', '<p class="b per op">Que legal! Qual é o bicho?</p>' + campo('qual', 'Qual é o bicho', 'Ex.: papagaio', r.qual, 'off') + '<button class="pular op" data-bichos="1">Ver as opções</button>'); m.remove(); falar(); mostrar(i); }
+    entrar(); const m = b.closest('.manchas'); m.insertAdjacentHTML('afterend', '<p class="b per op">Conta para a gente: qual é o bicho?</p>' + campo('qual', 'Qual é o bicho', 'Ex.: papagaio', r.qual, 'off') + '<button class="pular op" data-bichos="1">Ver as opções</button>'); m.remove(); falar(); mostrar(i); }
   else if (d.bichos) { r.qual = ''; r.bicho = edita === 0 ? r.bicho : -1; montar(); mostrar(i); }
   else if (d.estilo) { r.estilo = +d.estilo; pintar(); }
   else if (d.cor) { r.cor = +d.cor; pintar(); }
   else if (d.junto) { const j = +d.junto, on = !r.junto.includes(j); r.junto = on ? [...r.junto, j].sort() : r.junto.filter(x => x !== j); b.setAttribute('aria-pressed', on); b.style.cssText = `--c:${COR[on ? 0 : 3][0]};--t:${COR[on ? 0 : 3][1]}`; falar(); }
+  else if (d.tudo) { b.previousElementSibling.insertAdjacentHTML('beforeend', JUNTO.slice(1).map(extra).join('')); b.remove(); falar(); }
   else if (d.novo) { edita = -1; r = {...vazio(), pessoa:r.pessoa}; entrar(); montar(); mostrar(0); }
   else if (d.troca) { antes = JSON.stringify(r); entrar(); edita = +d.troca; montar(); mostrar(edita); }
   else if (d.manter) { r = JSON.parse(antes); edita = -1; montar(); mostrar(r.passo); }
