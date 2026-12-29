@@ -223,7 +223,7 @@ const mensagem = () => {   // *negrito* é a marca do WhatsApp
     'Oi, Siloé 3D! 👋' + (pessoa ? `\nMeu nome é *${pessoa}*.` : '') + (lugar ? `\nVi vocês no ${lugar}.` : ''),
     [`${b?.[2] || '🐾'} Quero a miniatura ${b?.[1] || 'do meu pet'}` + (pedido.length ? ':' : '.'), ...pedido].join('\n'),
     r.junto.length && ['🎁 Quero levar junto:', ...r.junto.map(i => '• ' + JUNTO[i].nome)].join('\n'),
-    '📸 Posso mandar as fotos por aqui?\n💬 Me passa o valor e o prazo, por favor?'
+    '📸 Posso mandar as fotos por aqui?'
   ].filter(Boolean).join('\n\n');
 };
 const falar = () => {
