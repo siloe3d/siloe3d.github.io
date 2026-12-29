@@ -66,10 +66,9 @@ button:active,.zap:active,.redes a:active,summary:active,.toque{filter:brightnes
 .palco img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 12px 12px #0006)}
 .par .dor{display:block;padding:0 12px 12px;font-size:15.5px;line-height:1.25;background:var(--c);color:var(--t);flex:1}.par:has(.dor) b{margin-top:0}
 .semfoto{display:grid;place-items:center;height:100%;padding:10px;text-align:center;font-size:15px;color:#7a5a45;background:#fbe6cd;border:2px dashed #c79a72}
-[data-prov]{position:relative}[data-c]:empty{display:none}
+[data-prov]{position:relative}
 .previa [data-prov]::after{content:attr(data-prov);position:absolute;z-index:2;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:3px 9px;border-radius:8px;background:#fff2a8;color:#3f241a;font-size:13px;font-weight:600;line-height:1.25}
 .previa .filme::after{bottom:auto;top:8px}
-.previa mark{background:#fff2a8;color:#3f241a;border-radius:5px;padding:0 5px;font-weight:600}
 .prova{background:var(--marrom);color:#fff;padding-block:44px}.prova h2,.gente h2{font-size:clamp(28px,8vw,40px);line-height:1.04}
 .fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.fotos figure{margin:0}.fotos .q{aspect-ratio:1;border-radius:14px;overflow:hidden}.fotos img{width:100%;height:100%;object-fit:cover;display:block}.fotos figcaption{margin-top:6px;font-size:16px}
 .nota{margin-top:22px}.nota+.nota{margin-top:8px}
@@ -138,17 +137,17 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 <main class="papo"><div class="lado" aria-hidden="true"><video id="lado" muted loop playsinline preload="none" poster="img/ambientes.webp"></video></div><div><div class="faixa"><div class="lar"><p id="onde">Passo 1 de 5</p><p id="feito" aria-live="polite"></p><div class="trilha"><i id="anda"></i></div></div></div><div class="lar" id="papo">
 <div class="et" aria-hidden="true"><p class="b com esq" style="width:70%;height:50px"></p><div class="esq" style="height:130px;border-radius:14px"></div></div></div></div></main>
 <section class="prova" id="prova" hidden><div class="lar"><h2>Da foto para a sua mão</h2><div class="fotos" id="fotos"></div></div></section>
-<section class="como"><div class="lar"><h2>Como funciona</h2><ol class="passos"><li><h3>Você manda as fotos</h3>Do celular mesmo, do jeito que você já tem.</li><li><h3>Você vê a prévia</h3>A gente modela e te mostra como ele fica. Só imprime depois que você aprovar.</li><li><h3>A gente imprime e dá o acabamento</h3>Camada por camada, com cuidado em cada detalhe.<span data-se="prazo"> Leva em média <span data-c="prazo"></span>.</span></li><li><h3>Você recebe</h3>Retirada em Gaspar<span data-se="entrega"> ou <span data-c="entrega"></span></span>.</li></ol></div></section>
+<section class="como"><div class="lar"><h2>Como funciona</h2><ol class="passos"><li><h3>Você manda as fotos</h3>Do celular mesmo, do jeito que você já tem.</li><li><h3>Você vê a prévia</h3>A gente modela e te mostra como ele fica. Só imprime depois que você aprovar.</li><li><h3>A gente imprime e dá o acabamento</h3>Camada por camada, com cuidado em cada detalhe.</li><li><h3>Você recebe</h3>Retirada em Gaspar. Para outras cidades, a gente combina na conversa.</li></ol></div></section>
 <section class="duv"><div class="lar"><h2>Ficou com alguma dúvida?</h2>
 <details><summary>O que está incluído?</summary><p>A escultura do seu pet, com cerca de 14 cm, e a prévia para você aprovar antes de imprimir.</p></details>
 <details><summary>Fica parecido?</summary><p>A gente trabalha o focinho, as orelhas e a postura a partir das suas fotos. Você confere na prévia, antes de imprimir.</p></details>
-<details><summary>Posso escolher a cor?</summary><p>Pode: <span id="listacores"></span>. A peça inteira fica em uma cor só, brilhosa, pensada para decorar a casa.</p></details>
+<details><summary>Posso escolher a cor?</summary><p>A peça inteira fica em uma cor só, brilhosa, pensada para decorar a casa. As cores disponíveis a gente te mostra na conversa.</p></details>
 <details><summary>Só tenho foto antiga, ou ele já partiu. Dá para fazer?</summary><p>Na maioria das vezes, dá para tentar. Mande as fotos que você tem, no seu tempo, e a gente diz com sinceridade o que consegue fazer.</p></details>
 <details><summary>As imagens do site são de peças reais?</summary><p>Imagens ilustrativas, feitas com inteligência artificial. A prévia mostra como fica a sua.</p></details>
 <details><summary>Quais fotos ajudam mais?</summary><p>De frente e de lado, com luz boa e ele aparecendo inteiro. Foto de celular serve.</p></details>
-<details data-se="prazo"><summary>Quanto tempo leva?</summary><p>Em média <span data-c="prazo"></span> depois da prévia aprovada.</p></details>
+<details><summary>Quanto tempo leva?</summary><p>O prazo a gente confirma na conversa, depois que você aprovar a prévia — assim ninguém promete data que não cumpre.</p></details>
 <details><summary>É presente e tem data. Dá tempo?</summary><p>Conte a data na primeira mensagem. A gente só confirma se der.</p></details>
-<details data-se="entrega"><summary>Entrega fora de Gaspar?</summary><p><span data-c="entrega"></span></p></details>
+<details><summary>Entrega fora de Gaspar?</summary><p>A retirada é em Gaspar. Se você é de outra cidade, chama no WhatsApp que a gente vê a melhor forma de te entregar.</p></details>
 <details><summary>Fazem só cachorro?</summary><p>Não. Também gato, coelho, cavalo, tartaruga e outros bichos.</p></details>
 <details><summary>Qual a diferença entre geométrico e liso?</summary><p>O geométrico tem faces retas, como pedra lapidada. O liso segue as curvas do corpo.</p></details></div></section>
 
@@ -198,11 +197,6 @@ const JUNTO = [
   {nome:'Porta-saquinho', msg:'o porta-saquinho', dor:'Vai preso na guia. Nunca mais falta no passeio.', img:'img/saquinho.webp', letra:{tam:66, larg:262, cor:'#b9e9f0', giro:'translate(449 408)'}},
   {nome:'Chaveiro', msg:'o chaveiro', dor:'O nome dele sempre com você.', img:'img/chaveiro.webp', letra:{tam:80, larg:330, cor:'#fff', giro:'translate(450 546)'}}
 ];
-// Vazio não aparece no site. Preencha só com o que está combinado
-const COMBINADO = {
-  prazo:'',      // ex.: '10 dias'
-  entrega:''     // completa "Retirada em Gaspar ou ..."
-};
 // Só foto real. Vazio não aparece no site
 const PROVA = [['','A foto do Bolinha'], ['','A escultura dele'], ['','Na mão, para ver o tamanho'], ['','Na impressora']];
 const IRMAOS = '';
@@ -217,7 +211,6 @@ let r = vazio(), foco = false;   // foco: só a conversa na tela
 const FIM = JUNTO.length ? 5 : 4;
 const peca = (i, c = r.cor) => `img/${ESTILOS[Math.max(i, 0)][2]}-${CORES[c][3]}.webp`;
 const lista = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a.at(-1);
-$('listacores').textContent = CORES.map(c => c[1]).join(', ').replace(/, ([^,]*)$/, ' ou $1');
 
 /* esqueleto sai quando a imagem chega */
 const chegou = ev => { const e = ev.target.closest?.('.esq'); if (e && ev.target.tagName === 'IMG') { e.classList.remove('esq'); if (ev.type === 'error') e.classList.add('falhou'); } };
@@ -288,14 +281,11 @@ const marca = (q, f) => document.querySelectorAll(q).forEach(f);
 const pintar = () => { marca('img[data-est]', e => { e.src = peca(+e.dataset.est); }); marca('[data-cor]', e => e.setAttribute('aria-pressed', +e.dataset.cor === r.cor)); marca('[data-estilo]', e => e.setAttribute('aria-pressed', +e.dataset.estilo === Math.max(r.estilo, 0))); falar(); };
 const oferta = () => `<div class="vai novo"><span class="palco esq"><img src="${peca(r.estilo)}" alt=""></span><div><h3>Vamos eternizar ${r.nome ? esc(r.nome) : 'o seu pet'}</h3><p>Você vê a prévia e aprova antes de a gente imprimir.</p></div></div>`;
 const bolha = (t, i) => t === '%' ? oferta() : t === '=' ? '<p class="zapmsg novo"></p>' : `<p class="b novo${i ? '' : ' com'}${t[0] === '?' ? ' per' : ''}">${t[0] === '?' ? t.slice(1) : t}</p>`;
-/* o que ainda não foi combinado: some do site e vira aviso na prévia */
-const combinar = raiz => { raiz.querySelectorAll('[data-c]').forEach(e => { const v = COMBINADO[e.dataset.c]; e.innerHTML = v ? esc(v) : PREVIA ? `<mark>${e.dataset.c}: a confirmar</mark>` : ''; });
-  raiz.querySelectorAll('[data-se]').forEach(e => { e.hidden = !COMBINADO[e.dataset.se] && !PREVIA; }); };
 let edita = -1;   // etapa já respondida que está sendo trocada
 const abrir = (i, ver) => {
   const e = document.createElement('section'); e.className = 'et'; e.dataset.i = i;
   e.innerHTML = ET[i].fala().map(bolha).join('') + `<div class="novo" style="display:contents">${ET[i].op()}</div>` + (i === edita ? '<button class="troca" data-manter="1">Deixar como estava</button>' : '');
-  $('papo').append(e); combinar(e); falar();
+  $('papo').append(e); falar();
   if (ver) mostrar(i);
 };
 /* leva até a pergunta e confere de novo, porque o teclado abrindo ou fechando interrompe a rolagem */
@@ -347,7 +337,6 @@ const provas = PROVA.filter(x => x[0] || PREVIA);
 $('prova').hidden = !provas.length;
 $('fotos').innerHTML = provas.map(([f, l]) => `<figure><div class="q">${quadro(f, l)}</div><figcaption>${l}</figcaption></figure>`).join('');
 if (IRMAOS || PREVIA) $('irmaos').innerHTML = `<div class="q">${quadro(IRMAOS, 'Os dois irmãos da Siloé 3D')}</div>`;
-combinar(document);
 
 /* redes. Ícones: Simple Icons */
 const REDES = [
