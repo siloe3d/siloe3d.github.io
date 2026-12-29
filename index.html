@@ -103,7 +103,7 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 .par .palco,.vai .palco{background:radial-gradient(circle at 36% 26%,#ffe9cb,#e2ad78 88%)}.par .palco img{filter:drop-shadow(0 10px 9px #3f241a40)}
 .cores{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 2px}.cores button{display:flex;flex-direction:column;align-items:center;gap:5px;width:66px;padding:6px 0;border:0;border-radius:14px;background:none;color:var(--marrom);font-weight:600;font-size:14px;line-height:1.1}
 .cores i{width:42px;height:42px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #3f241a45,0 4px 9px #3f241a2e}.cores [aria-pressed=true] i{box-shadow:0 0 0 3px var(--verde)}.cores [aria-pressed=true]{color:var(--mata);font-weight:800}
-.foto{position:relative;display:block;width:100%;aspect-ratio:4/3}.foto img,.foto svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.foto text{font-family:Montserrat,Gabarito,sans-serif;font-weight:700;fill:#f3ece0;filter:drop-shadow(2px 5px 3px #4a1c0ca0)}
+.foto{position:relative;display:block;width:100%;aspect-ratio:4/3}.foto img,.foto svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.foto text{font-family:Montserrat,Gabarito,sans-serif;font-weight:700;filter:drop-shadow(1px 3px 2px #0007)}
 /* conversa: só ela na tela, até a mensagem ficar pronta */
 .sair{margin-left:auto;min-height:44px;padding:0 14px;border:2px solid #3f241a2e;border-radius:22px;background:#fff;font-size:15px;font-weight:600}
 .lado{display:none}.foco :is(.topo,.prova,.como,.duv,.mais,footer),.fim .topo{display:none}
@@ -178,7 +178,12 @@ const CORES = [   // [botão, como entra na mensagem, bolinha, final do arquivo]
   ['Verde-água','verde-água','#6fc4b6','verdeagua'], ['Bege','bege','#d6bb93','bege']
 ];
 // Para levar junto, no máximo 4. Vazio tira o passo da conversa. letra: onde o nome aparece na foto (900x675)
-const JUNTO = [];   // {nome:'', msg:'o ...', dor:'', img:'img/....webp', letra:{tam:66, larg:255, giro:'translate(x y)'}}
+const JUNTO = [
+  {nome:'Suporte para o pote', msg:'o suporte para o pote', dor:'Só o suporte: serve para o pote que você já tem.', img:'img/suporte.webp', letra:{tam:58, larg:226, cor:'#fff6e6', giro:'translate(450 487)'}},
+  {nome:'Gancho para a guia', msg:'o gancho para a guia', dor:'Guia e coleira sempre no lugar, perto da porta.', img:'img/gancho.webp', letra:{tam:56, larg:350, cor:'#fff', giro:'translate(449 332)'}},
+  {nome:'Porta-saquinho', msg:'o porta-saquinho', dor:'Vai preso na guia. Nunca mais falta no passeio.', img:'img/saquinho.webp', letra:{tam:66, larg:262, cor:'#fff', giro:'translate(449 408)'}},
+  {nome:'Chaveiro', msg:'o chaveiro', dor:'O nome dele sempre com você.', img:'img/chaveiro.webp', letra:{tam:80, larg:330, cor:'#fff', giro:'translate(450 546)'}}
+];
 // Vazio não aparece no site. Preencha só com o que está combinado
 const COMBINADO = {
   prazo:'',      // ex.: '10 dias'
@@ -258,7 +263,7 @@ const ET = [
   {fala:() => [(r.pessoa ? 'Prazer, <strong>' + esc(r.pessoa) + '</strong>! ' : 'Combinado! ') + 'Sua mensagem está pronta:', '%', '=', '?Falta só enviar. Clique no botão verde.'], op:() => '<button class="pular op" data-novo="1">Fazer de outro bichinho</button><p class="mais-abaixo op">Role para baixo para ver como funciona ↓</p>'}
 ];
 const cores = () => `<div class="cores op" role="group" aria-label="Cor da escultura">${CORES.map((c, i) => `<button data-cor="${i}" aria-pressed="${i === r.cor}"><i style="background:${c[2]}"></i>${c[0]}</button>`).join('')}</div>`;
-const foto = o => `<span class="foto esq"><img src="${o.img}" alt="">${o.letra ? `<svg viewBox="0 0 900 675" aria-hidden="true"><g transform="${o.letra.giro}"><text data-l="${o.letra.larg}" data-t="${o.letra.tam}" text-anchor="middle"></text></g></svg>` : ''}</span>`;
+const foto = o => `<span class="foto esq"><img src="${o.img}" alt="">${o.letra ? `<svg viewBox="0 0 900 675" aria-hidden="true"><g transform="${o.letra.giro}"><text fill="${o.letra.cor}" data-l="${o.letra.larg}" data-t="${o.letra.tam}" text-anchor="middle"></text></g></svg>` : ''}</span>`;
 const marca = (q, f) => document.querySelectorAll(q).forEach(f);
 const pintar = () => { marca('img[data-est]', e => { e.src = peca(+e.dataset.est); }); marca('[data-cor]', e => e.setAttribute('aria-pressed', +e.dataset.cor === r.cor)); marca('[data-estilo]', e => e.setAttribute('aria-pressed', +e.dataset.estilo === Math.max(r.estilo, 0))); falar(); };
 const oferta = () => `<div class="vai novo"><span class="palco esq"><img src="${peca(r.estilo)}" alt=""></span><div><h3>Vamos eternizar ${r.nome ? esc(r.nome) : 'o seu pet'}</h3><p>Você vê a prévia e aprova antes de a gente imprimir.</p></div></div>`;
