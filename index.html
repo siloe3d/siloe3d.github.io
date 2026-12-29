@@ -6,15 +6,21 @@
 <meta name="description" content="Das suas fotos para uma escultura monocromática, branca e brilhosa, com o nome dele na base.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/icone.png"><link rel="apple-touch-icon" href="img/icone.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;800&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/encontro.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="fontes/gabarito.woff2" crossorigin>
 <style>
+@font-face{font-family:Gabarito;src:url(fontes/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fontes/montserrat.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light;--marrom:#3f241a;--verde:#2f7d24;--mata:#1f5a1d;--laranja:#f28a24;--ceramica:#a5432b;--pele:#f6bd6c;--papo:#fdebd3;--zap:#25d366}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--marrom);font:400 18px/1.38 Gabarito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;letter-spacing:-.01em;text-wrap:balance}
 button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}a{color:inherit}
 :focus-visible{outline:3px solid var(--marrom);outline-offset:3px}[hidden]{display:none!important}
+/* esqueleto enquanto carrega e resposta ao toque */
+.esq{background:linear-gradient(100deg,#ead3b8 35%,#f8e8d3 50%,#ead3b8 65%) 0 0/250% 100%!important;animation:esq 1.3s linear infinite}@keyframes esq{from{background-position:120% 0}to{background-position:-30% 0}}
+.esq img{opacity:0}.falhou::after{content:"A imagem não carregou";position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;font-size:15px;color:#7a5a45;background:#fbe6cd}
+button,a,summary{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:active,.zap:active,.redes a:active,summary:active,.toque{filter:brightness(.86)}.ok:active,.zap:active,.par button:active,.seta:active,.redes a:active,.ok.toque,.zap.toque,.par button.toque,.redes a.toque{transform:scale(.97)}
 .lar{max-width:620px;margin-inline:auto;padding-inline:18px}
 .corte{display:block;width:100%;height:54px;margin-bottom:-1px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -26,28 +32,29 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 .trilho video{flex:0 0 100%;width:100%;aspect-ratio:16/9;display:block;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always}
 .seta{position:absolute;top:50%;right:8px;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:#fffffff0;display:grid;place-items:center;padding:0}.seta.volta{right:auto;left:8px;transform:scaleX(-1)}
 .seta svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.carga{position:absolute;right:8px;bottom:8px;z-index:2;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#3f241ae0;color:#fff;font-size:15px;font-weight:600}
 .abre{padding-block:14px 12px}h1{font-size:clamp(26px,7.7vw,46px);line-height:1.03}.abre p{margin-top:6px}.abre .medida{font-weight:600;color:var(--verde)}
 @media(min-width:900px){.topo{display:grid;grid-template-columns:3fr 2fr;align-items:center;max-width:1240px;margin:auto;gap:44px;padding:16px 40px 30px}.topo .filme{border-radius:20px;overflow:hidden}.abre{padding:0;margin:0}h1{font-size:56px}.abre p{font-size:21px;margin-top:14px}}
 </style>
 <p class="marca"><svg viewBox="0 0 400 388" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M380.5 388L360 387.5 359 385.5 358 365.5 357 364.5 357 354.5 356 353.5 356 343.5 355 342.5 354 324.5 353 323.5 352 318.5 348.5 314 347.5 314 326.5 294 325.5 294 318.5 287 317.5 287 306.5 276 301.5 273 188.5 273 186.5 274 183 278.5 183 283.5 182 284.5 182 288.5 181 289.5 180 300.5 179 301.5 179 305.5 178 306.5 178 311.5 177 312.5 177 317.5 176 318.5 176 322.5 175 323.5 175 328.5 174 329.5 174 334.5 173 335.5 173 340.5 172 341.5 172 346.5 171 347.5 171 352.5 170 353.5 170 358.5 169 359.5 169 364.5 168 365.5 168 370.5 167 371.5 167 376.5 166 377.5 165 384.5 161.5 388 142 387.5 141 385.5 141 363.5 140 362.5 140 343.5 139 342.5 139 322.5 138 321.5 138 303.5 137 302.5 137 293.5 131.5 287 130.5 287 90 248.5 67 225.5 65 221.5 65 218.5 64 217.5 64 146.5 65 145.5 65 110.5 63.5 108 61.5 108 60.5 107 58.5 107 57.5 108 56.5 107 54.5 108 19.5 108 18.5 107 15.5 107 8.5 103 4 98.5 2 95.5 2 93.5 0 89.5 0 79.5 4 71.5 35 37.5 35 36.5 42 29.5 42 28.5 49 21.5 49 20.5 56 13.5 56 12.5 65.5 3 73.5 0 111.5 0 119.5 4 129.5 17 131.5 18 158.5 19 159.5 20 162.5 20 168.5 23 192 41.5 192 42.5 187.5 46 169.5 56 140 56.5 140 58.5 143 62.5 169 114.5 173.5 119 326.5 119 331.5 121 334.5 124 335.5 124 350.5 137 351.5 137 390.5 169 391.5 169 398 175.5 399 180.5 400 181.5 400 215.5 397.5 217 385.5 217 385 213.5 384 212.5 384 207.5 383 206.5 382 201.5 370.5 191 369.5 191 366.5 188 364 187.5 364 262.5 368 270.5 384 289.5 388 297.5 387 374.5 386 375.5 386 382.5 385 384.5 380.5 388ZM115.5 388L94.5 388 91 383.5 90 356.5 89 355.5 89 339.5 88 338.5 87 309.5 86 308.5 86 293.5 85 292.5 85 277.5 84 276.5 84.5 271 115 300.5 115 302.5 116 303.5 116 306.5 115 307.5 115 326.5 116 327.5 115.5 388ZM320.5 388L296.5 388 295 386.5 295 384.5 294 383.5 294 369.5 293 368.5 293 353.5 292 352.5 292 335.5 291 334.5 291 325.5 290 324.5 290 322.5 286.5 318 285.5 318 275.5 308 274.5 308 262.5 296 261.5 296 260 294.5 260.5 294 296.5 294 324 320.5 325 322.5 325 381.5 324 382.5 324 384.5 320.5 388Z"/></svg> Siloé 3D</p>
 <header class="topo"><div class="filme" data-prov="Vídeo provisório: entra o da peça branca"><div class="trilho" id="trilho" tabindex="0" role="region" aria-label="Vídeos da miniatura, arraste para o lado">
-<video src="encontro.mp4" poster="img/encontro.jpg" muted playsinline autoplay preload="metadata" aria-label="Um cachorro de verdade chega perto da escultura e senta ao lado dela"></video>
-<video src="ambientes.mp4" poster="img/ambientes.jpg" muted playsinline preload="none" aria-label="A escultura em vários cantos da casa"></video></div>
-<button class="seta volta" id="ante" aria-label="Vídeo anterior" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<video class="topo-v" src="encontro.mp4" poster="img/encontro.webp" muted playsinline autoplay preload="metadata" aria-label="Um cachorro de verdade chega perto da escultura e senta ao lado dela"></video>
+<video src="ambientes.mp4" poster="img/ambientes.webp" muted playsinline preload="none" aria-label="A escultura em vários cantos da casa"></video></div>
+<button class="carga" id="carga" hidden></button><button class="seta volta" id="ante" aria-label="Vídeo anterior" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <button class="seta" id="prox" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="abre lar"><h1>Eternize quem você ama</h1><p>Das suas fotos para uma escultura monocromática, branca e brilhosa, com o nome dele na base.</p><p class="medida">Cerca de 14 cm · Feita em Gaspar</p></div></header>
 <style>
 .papo{background:var(--papo);padding-block:8px 34px}
-.et{display:flex;flex-direction:column;gap:10px;padding-top:12px;scroll-margin-top:44px}
+.et{display:flex;flex-direction:column;gap:10px;padding-top:12px;scroll-margin-top:112px}
 .b{position:relative;align-self:flex-start;max-width:86%;margin-left:44px;padding:11px 15px;border-radius:5px 20px 20px 20px;background:#fff}
 .b.eu{align-self:flex-end;margin-left:0;border-radius:20px 5px 20px 20px;background:var(--verde);color:#fff;font-weight:600}
-.b.com::before{content:"";position:absolute;left:-44px;top:0;width:36px;height:36px;border-radius:50%;background:var(--marrom) url("img/icone.png") center/150%}
+.b.com::before{content:"";position:absolute;left:-44px;top:0;width:36px;height:36px;border-radius:50%;background:var(--marrom) url("img/icone.webp") center/150%}
 .b strong{font-weight:800}.b.per{font-weight:600;font-size:20px;line-height:1.2}
 .troca{align-self:flex-end;min-height:44px;margin:-6px 4px -8px 0;padding:0 4px;border:0;background:none;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 .b.video{padding:5px;width:calc(100% - 44px);max-width:none}.b.video video{display:block;width:100%;aspect-ratio:16/9;border-radius:2px 16px 16px 16px}
 /* os blocos se encaixam */
 .manchas{position:relative;height:clamp(176px,49vw,260px);margin-top:2px}
-.manchas button{position:absolute;inset:0;border:0;padding:0;background:var(--c);color:var(--t);clip-path:var(--f);transition:filter .15s}.manchas button:active{filter:brightness(1.18)}
+.manchas button{position:absolute;inset:0;border:0;padding:0;background:var(--c);color:var(--t);clip-path:var(--f);transition:none}.manchas button:active{filter:brightness(1.18)}
 .manchas button:focus-visible{outline:none}.manchas button:focus-visible span{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
 .manchas span{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font-weight:600;font-size:clamp(18px,5vw,24px)}
 .manchas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--papo);stroke-width:5}
@@ -60,9 +67,14 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 .foto{position:relative;width:100%;aspect-ratio:4/3}.foto img,.foto svg{position:absolute;inset:0;width:100%;height:100%}
 .foto text{font-family:Montserrat,Gabarito,sans-serif;font-weight:700;fill:#f3ece0;filter:drop-shadow(2px 5px 3px #4a1c0ca0)}
 .zapmsg{align-self:stretch;margin-left:44px;padding:13px 16px;border-radius:18px 5px 18px 18px;background:#d9fdd3;color:#10251a}
-.novo{animation:novo .32s ease-out both}.novo:nth-child(2){animation-delay:.18s}.novo:nth-child(3){animation-delay:.36s}.novo:nth-child(4){animation-delay:.5s}@keyframes novo{from{opacity:0;transform:translateY(16px)}}
+.novo{animation:novo .18s ease-out both}@keyframes novo{from{opacity:.35;transform:translateY(8px)}}
 /* cartão, progresso, prévia */
-.passo{align-self:flex-start;margin-left:44px;font-size:15px;font-weight:600;color:#7a5a45}
+.faixa{position:sticky;top:50px;z-index:5;margin-top:-8px;padding:9px 0 0;background:var(--papo)}.faixa .lar{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;font-size:15px;font-weight:600}
+#onde{color:#7a5a45;white-space:nowrap}#feito{grid-column:1/-1;grid-row:3;color:var(--mata);font-size:14px;line-height:1.3}#feito:empty{display:none}
+.trilha{grid-column:1/-1;height:5px;margin-top:5px;border-radius:3px;background:#ecd3b3;overflow:hidden}.trilha i{display:block;height:100%;width:0;border-radius:3px;background:var(--verde);transition:width .25s}
+.dica{margin:-2px 4px 0;font-size:15.5px;color:#6b4c39;min-height:1.4em}.dica.bom{color:var(--mata);font-weight:600}
+.par b .marca2{flex:none;font-size:14px;font-weight:600}.depois{font-size:16px;margin-left:44px;color:#6b4c39}
+.manchas.tres{height:clamp(104px,29vw,150px)}
 .quieto .novo{animation:none}
 .oferta{align-self:stretch;margin-left:44px;border-radius:5px 20px 20px 20px;overflow:hidden;background:#fff}
 .oferta .palco{aspect-ratio:4/3}.oferta .corpo{padding:16px}.oferta h3{font-size:25px;line-height:1.1}
@@ -75,6 +87,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 .semfoto{display:grid;place-items:center;height:100%;padding:10px;text-align:center;font-size:15px;color:#7a5a45;background:#fbe6cd;border:2px dashed #c79a72}
 [data-prov]{position:relative}[data-c]:empty{display:none}
 .previa [data-prov]::after{content:attr(data-prov);position:absolute;z-index:2;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:3px 9px;border-radius:8px;background:#fff2a8;color:#3f241a;font-size:13px;font-weight:600;line-height:1.25}
+.previa .filme::after{bottom:auto;top:8px}
 .previa mark{background:#fff2a8;color:#3f241a;border-radius:5px;padding:0 5px;font-weight:600}
 /* só na prévia: tira a cor da peça antiga até chegar a foto da branca */
 .previa .palco img,.previa .trilho video,.previa .b.video video{filter:grayscale(1) brightness(1.25) contrast(.85)}
@@ -83,7 +96,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 .fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.fotos figure{margin:0}.fotos .q{aspect-ratio:1;border-radius:14px;overflow:hidden}.fotos img{width:100%;height:100%;object-fit:cover;display:block}.fotos figcaption{margin-top:6px;font-size:16px}
 .nota{margin-top:22px}.nota+.nota{margin-top:8px}
 </style>
-<main class="papo"><div class="lar" id="papo"></div></main>
+<main class="papo"><div class="faixa"><div class="lar"><p id="onde">Passo 1 de 5</p><p id="feito" aria-live="polite"></p><div class="trilha"><i id="anda"></i></div></div></div><div class="lar" id="papo">
+<div class="et" aria-hidden="true"><p class="b com esq" style="width:70%;height:50px"></p><div class="esq" style="height:130px;border-radius:14px"></div></div></div></main>
 <style>
 .como{background:#fff;padding-block:46px 50px}.como h2,.duv h2,.mais h2{font-size:clamp(28px,8vw,40px);line-height:1.04}.mais h2{font-size:25px}
 .passos{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
@@ -123,7 +137,7 @@ blockquote{margin:26px auto 0;max-width:23em;font-size:20px;line-height:1.4;colo
 .zap{display:flex;align-items:center;justify-content:center;gap:11px;min-height:56px;border-radius:16px;background:var(--zap);color:#04270f;font-weight:800;font-size:clamp(16px,4.9vw,20px);line-height:1.1;text-decoration:none}.zap svg{width:30px;flex:none}
 .zap.pronto{animation:chama 1s .6s 3}@keyframes chama{40%{transform:scale(1.035)}}
 </style>
-<div class="barra" id="barra"><a class="zap" id="zap" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.3a8.7 8.7 0 1 1 3.2 3z"/><path fill="currentColor" d="M9.2 7.5c-.8.3-1.4 1.2-1.2 2.3.5 3 3.3 5.8 6.3 6.2 1.1.1 2-.5 2.2-1.4l-2.2-1.3-1 1c-1.3-.6-2.3-1.6-2.9-2.9l1-1z"/></svg><span id="zapt">Chamar no WhatsApp</span></a></div>
+<div class="barra" id="barra"><a class="zap" id="zap" href="https://wa.me/554788715264"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.3a8.7 8.7 0 1 1 3.2 3z"/><path fill="currentColor" d="M9.2 7.5c-.8.3-1.4 1.2-1.2 2.3.5 3 3.3 5.8 6.3 6.2 1.1.1 2-.5 2.2-1.4l-2.2-1.3-1 1c-1.3-.6-2.3-1.6-2.9-2.9l1-1z"/></svg><span id="zapt">Chamar no WhatsApp</span></a></div>
 <script>{
 /* ====== EDITE AQUI ====== */
 const LINKS = {
@@ -136,14 +150,14 @@ const LINKS = {
 const LUGARES = { '1':'expositor 1', '2':'expositor 2' };
 const BICHOS = [   // [botão, como entra na mensagem]
   ['Cachorro','do meu cachorro'], ['Gato','do meu gato'], ['Coelho','do meu coelho'],
-  ['Cavalo','do meu cavalo'], ['Tartaruga','da minha tartaruga'], ['Outro','do meu pet']
+  ['Cavalo','do meu cavalo'], ['Tartaruga','da minha tartaruga'], ['Outro bicho','do meu pet']
 ];
 const ESTILOS = [['Geométrico','geométrico','img/geo.webp'], ['Liso','liso','img/liso.webp']];
 const JUNTO = [    // letra: onde o nome aparece na foto. pronto:false só aparece na prévia
   {nome:'Tag de coleira', msg:'a tag de coleira', dor:'Se ele fugir, quem achar sabe para quem ligar.', pronto:false},
-  {nome:'Pote de ração', msg:'o pote de ração', dor:'Tigela de inox que sai para lavar, na base com o nome.', pronto:true, img:'img/pote.jpg', letra:{tam:73, larg:280, giro:'translate(581 477) rotate(-10.9) skewX(-5)'}},
+  {nome:'Pote de ração', msg:'o pote de ração', dor:'Tigela de inox que sai para lavar, na base com o nome.', pronto:true, img:'img/pote.webp', letra:{tam:73, larg:280, giro:'translate(581 477) rotate(-10.9) skewX(-5)'}},
   {nome:'Porta-saquinho', msg:'o porta-saquinho', dor:'Fica na guia e segura o saco usado até a lixeira.', pronto:false},
-  {nome:'Chaveiro', msg:'o chaveiro', dor:'O nome dele sempre com você.', pronto:true, img:'img/chaveiro.jpg', letra:{tam:91, larg:375, giro:'translate(461 527)'}}
+  {nome:'Chaveiro', msg:'o chaveiro', dor:'O nome dele sempre com você.', pronto:true, img:'img/chaveiro.webp', letra:{tam:91, larg:375, giro:'translate(461 527)'}}
 ];
 // Vazio não aparece no site. Preencha só com o que está combinado
 const COMBINADO = {
@@ -166,6 +180,15 @@ const vazio = () => ({passo:0, bicho:-1, nome:'', estilo:-1, junto:[], pessoa:''
 let r = vazio();
 const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a.at(-1) : a[0];
 
+/* esqueleto sai quando a imagem chega */
+const chegou = ev => { const e = ev.target.closest?.('.esq'); if (e && ev.target.tagName === 'IMG') { e.classList.remove('esq'); if (ev.type === 'error') e.classList.add('falhou'); } };
+document.addEventListener('load', chegou, true); document.addEventListener('error', chegou, true);
+/* toque responde na hora, também no iPhone */
+document.addEventListener('pointerdown', ev => { const b = ev.target.closest('button,a,summary'); if (!b) return; b.classList.add('toque'); setTimeout(() => b.classList.remove('toque'), 160); }, {passive:true});
+document.addEventListener('touchstart', () => {}, {passive:true});
+/* adianta as fotos do próximo passo */
+addEventListener('load', () => setTimeout(() => [...ESTILOS.map(e => e[2]), ...JUNTO.map(o => o.img)].filter(Boolean).forEach(u => { new Image().src = u; }), 600));
+
 /* a mensagem se escreve com as respostas */
 const mensagem = () => 'Oi! ' + (lugar ? 'Vi no ' + lugar + '. ' : '') + (r.pessoa ? 'Meu nome é ' + r.pessoa + '. ' : '') + 'Quero a miniatura ' + (BICHOS[r.bicho]?.[1] || 'do meu pet') + (r.nome ? ', ' + r.nome : '') +
   (r.estilo >= 0 ? (r.nome ? ',' : '') + ' no estilo ' + ESTILOS[r.estilo][1] : '') + '.' + (r.junto.length ? ' Quero junto ' + lista(r.junto.map(i => JUNTO[i].msg)) + '.' : '') +
@@ -177,30 +200,45 @@ const falar = () => {
   $('zap').href = 'https://wa.me/' + LINKS.whatsapp + '?text=' + encodeURIComponent(m);
   $('zap').classList.toggle('pronto', r.passo > 4);
   document.querySelectorAll('.foto text').forEach(t => { t.textContent = (r.nome || 'Bolinha').toUpperCase(); t.setAttribute('font-size', t.dataset.t); const w = t.getComputedTextLength(); if (w > t.dataset.l) t.setAttribute('font-size', t.dataset.t * t.dataset.l / w); });
+  const p = Math.min(r.passo, 5), ok = [r.bicho >= 0 && p > 0 && BICHOS[r.bicho][0], p > 1 && r.nome, p > 2 && ESTILOS[r.estilo][0], p > 3 && (r.junto.length ? 'Mais ' + r.junto.length : 'Só a miniatura')].filter(Boolean);
+  $('onde').textContent = p < 5 ? 'Passo ' + (p + 1) + ' de 5' : 'Mensagem pronta'; $('feito').textContent = ok.map(x => x + ' ✓').join(' · '); $('anda').style.width = p * 20 + '%';
   document.body.style.setProperty('--barra', $('barra').offsetHeight + 'px');
 };
 
 /* conversa: cada etapa tem a fala da Siloé, as opções e a resposta */
-const V = {a:[0,0],b:[36,0],c:[64,0],d:[100,0],e:[0,54],f:[31,45],g:[70,55],h:[100,45],i:[0,100],j:[39,100],k:[62,100],l:[100,100]};
-const FORMA = ['abfe','bcgf','cdhg','efji','fgkj','ghlk'];
 const COR = [['var(--verde)','#fff'],['var(--laranja)','var(--marrom)'],['var(--ceramica)','#fff'],['var(--pele)','var(--marrom)'],['var(--marrom)','#fff'],['var(--mata)','#fff']];
-const LINHA = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 54L31 45L70 55L100 45M36 0L31 45L39 100M64 0L70 55L62 100"/></svg>';
-const mancha = ([n], i) => { const q = [...FORMA[i]].map(k => V[k]), meio = e => q.reduce((s, p) => s + p[e], 0) / 4;
-  return `<button data-bicho="${i}" style="--c:${COR[i][0]};--t:${COR[i][1]};--f:polygon(${q.map(p => p[0] + '% ' + p[1] + '%').join(',')});--x:${meio(0)}%;--y:${meio(1)}%"><span>${n}</span></button>`; };
+const LINHA = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M36 0L30 100M64 0L70 100"/></svg>';
+const FORMA3 = [['0% 0%,36% 0%,30% 100%,0% 100%',17], ['36% 0%,64% 0%,70% 100%,30% 100%',50], ['64% 0%,100% 0%,100% 100%,70% 100%',83]];
+const mancha = (n, attr, c, f) => `<button ${attr} style="--c:${COR[c][0]};--t:${COR[c][1]};--f:polygon(${FORMA3[f][0]});--x:${FORMA3[f][1]}%;--y:50%"><span>${n}</span></button>`;
+let mais = false, todos = false;   // o que só aparece quando a pessoa pede
+const bichos = () => mais
+  ? `<div class="manchas tres op">${[2, 3, 4].map((i, f) => mancha(BICHOS[i][0], `data-bicho="${i}"`, i, f)).join('')}${LINHA}</div><button class="pular op" data-bicho="5">É outro bicho</button><button class="pular op" data-mais="0">Voltar</button>`
+  : `<div class="manchas tres op">${mancha(BICHOS[0][0], 'data-bicho="0"', 0, 0)}${mancha(BICHOS[1][0], 'data-bicho="1"', 1, 1)}${mancha('Outro', 'data-mais="1" aria-label="Outro bicho"', 2, 2)}${LINHA}</div>`;
 const cor = i => `style="--c:${COR[i][0]};--t:${COR[i][1]}"`;
-const foto = o => !o.img ? '<div class="foto"><span class="semfoto">Foto depois da primeira impressa</span></div>' : `<div class="foto"><img src="${o.img}" alt=""><svg viewBox="0 0 900 675" aria-hidden="true"><g transform="${o.letra.giro}"><text data-l="${o.letra.larg}" data-t="${o.letra.tam}" text-anchor="middle"></text></g></svg></div>`;
-const campo = (id, rot, ex, v, comp) => `<form class="campo op" data-campo="${id}"><input maxlength="${id === 'nome' ? 12 : 24}" autocomplete="${comp}" autocapitalize="words" enterkeyhint="send" aria-label="${rot}" placeholder="${ex}" value="${esc(v)}"><button class="ok">Enviar</button></form><button class="pular op" data-pula="${id}">Prefiro não dizer</button>`;
+const foto = o => !o.img ? '<div class="foto"><span class="semfoto">Foto depois da primeira impressa</span></div>' : `<div class="foto esq"><img src="${o.img}" alt=""><svg viewBox="0 0 900 675" aria-hidden="true"><g transform="${o.letra.giro}"><text data-l="${o.letra.larg}" data-t="${o.letra.tam}" text-anchor="middle"></text></g></svg></div>`;
+/* aceita do jeito que vier: tira espaços e acerta as maiúsculas de cada palavra */
+const MIUDAS = ['de','da','do','das','dos','e'];
+const arruma = v => v.normalize('NFC').replace(/[\s\u200b\u00a0]+/g, ' ').replace(/^[\s.,;:!?]+|[\s.,;:!?]+$/g, '').split(' ').map((w, i) => {
+  const lo = w.toLocaleLowerCase('pt-BR'), up = w.toLocaleUpperCase('pt-BR');
+  if (i && MIUDAS.includes(lo)) return lo;
+  if (w !== lo && !(w.slice(1) === up.slice(1) && w.length > 2)) return w;   // McQueen, JP: a pessoa escolheu assim
+  return lo.replace(/(^|[-'’])(\p{L})/gu, (_, a, l) => a + l.toLocaleUpperCase('pt-BR')); }).join(' ');
+const dica = (id, cru) => { const v = arruma(cru); return v ? [v === cru ? '✓ ' + v : '✓ Vai na mensagem como ' + v, 1] : cru ? ['Ainda está vazio. Escreva o nome ou toque em Pular.', 0] : ['Escreva do seu jeito. Se preferir, toque em Pular.', 0]; };
+const campo = (id, rot, ex, v, comp) => { const [d, bom] = dica(id, v); return `<form class="campo op" data-campo="${id}" novalidate><input maxlength="30" autocomplete="${comp}" autocapitalize="words" enterkeyhint="send" aria-label="${rot}" aria-describedby="d-${id}" placeholder="${ex}" value="${esc(v)}"><button class="ok">${bom ? 'Enviar' : 'Pular'}</button></form><p class="dica op${bom ? ' bom' : ''}" id="d-${id}" aria-live="polite">${esc(d)}</p>`; };
+const oferecidos = JUNTO.map((o, i) => i).filter(i => JUNTO[i].pronto || PREVIA);
+const visiveis = () => oferecidos.filter((i, n) => todos || n < 2 || r.junto.includes(i));
 const nomeOu = o => r.nome ? '<strong>' + esc(r.nome) + '</strong>' : o;
 const ET = [
-  {fala:() => ['?Oi! Quem vai virar miniatura?'], op:() => `<div class="manchas op">${BICHOS.map(mancha).join('')}${LINHA}</div>`, eu:() => BICHOS[r.bicho][0]},
+  {fala:() => ['?Oi! Quem vai virar miniatura?'], op:bichos, eu:() => BICHOS[r.bicho][0]},
   {fala:() => ['Que legal!', '?Como é o nome?'], op:() => campo('nome', 'Nome do pet', 'Ex.: Bolinha', r.nome, 'off'), eu:() => r.nome || 'Depois eu conto'},
-  {fala:() => [r.nome ? nomeOu() + '! Adorei o nome.' : 'Sem problema!', '?Qual estilo combina mais?'], op:() => `<div class="par op">${ESTILOS.map(([n, , f], i) => `<button data-estilo="${i}" ${cor(i)}><span class="palco" data-prov="Provisória"><img src="${f}" alt=""></span><b>${n}</b></button>`).join('')}</div>`, eu:() => ESTILOS[r.estilo][0]},
-  {fala:() => ['Boa escolha. Olha como ela fica pela casa:', '#', '?E que tal ' + (r.nome ? 'o nome ' + nomeOu() : 'o nome dele') + ' em mais lugares?'], op:() => `<div class="par op">${JUNTO.map((o, i) => !(o.pronto || PREVIA) ? '' : `<button data-junto="${i}" aria-pressed="${r.junto.includes(i)}" ${cor(r.junto.includes(i) ? 0 : 3)}>${foto(o)}<b>${o.nome}</b><span class="dor">${o.dor}</span></button>`).join('')}</div><button class="ok cheio op" data-segue="4">${r.junto.length ? 'Quero junto' : 'Só a miniatura'}</button>`, eu:() => r.junto.length ? 'Quero ' + lista(r.junto.map(i => JUNTO[i].msg)) : 'Só a miniatura'},
+  {fala:() => [r.nome ? nomeOu() + '! Adorei o nome.' : 'Sem problema!', '?Qual estilo combina mais?'], op:() => `<div class="par op">${ESTILOS.map(([n, , f], i) => `<button data-estilo="${i}" aria-pressed="${i === Math.max(r.estilo, 0)}" ${cor(i)}><span class="palco esq" data-prov="Provisória"><img src="${f}" alt=""></span><b>${n}${i === Math.max(r.estilo, 0) ? '<span class="marca2">✓</span>' : ''}</b></button>`).join('')}</div><button class="ok cheio op" data-estilo="${Math.max(r.estilo, 0)}">Seguir com ${ESTILOS[Math.max(r.estilo, 0)][0]}</button>`, eu:() => ESTILOS[r.estilo][0]},
+  {fala:() => ['Boa escolha. Olha como ela fica pela casa:', '#', '?E que tal ' + (r.nome ? 'o nome ' + nomeOu() : 'o nome dele') + ' em mais lugares?'], op:() => `<div class="par op">${JUNTO.map((o, i) => !visiveis().includes(i) ? '' : `<button data-junto="${i}" aria-pressed="${r.junto.includes(i)}" ${cor(r.junto.includes(i) ? 0 : 3)}>${foto(o)}<b>${o.nome}</b><span class="dor">${o.dor}</span></button>`).join('')}</div><button class="ok cheio op" data-segue="4">${r.junto.length ? 'Quero junto' : '✓ Só a miniatura'}</button>${visiveis().length < oferecidos.length ? '<button class="pular op" data-todos="1">Ver mais ' + (oferecidos.length - visiveis().length) + '</button>' : ''}`, eu:() => r.junto.length ? 'Quero ' + lista(r.junto.map(i => JUNTO[i].msg)) : 'Só a miniatura'},
   {fala:() => ['Vai ficar incrível.', '?E você, como se chama?'], op:() => campo('pessoa', 'Seu nome', 'Seu nome', r.pessoa, 'given-name'), eu:() => r.pessoa || 'Falo lá no WhatsApp'},
-  {fala:() => [(r.pessoa ? 'Prazer, <strong>' + esc(r.pessoa) + '</strong>! ' : 'Combinado! ') + 'Ficou assim:', '%', 'E esta é a sua mensagem:', '=', '?Agora é só tocar no botão verde e mandar as fotos ' + (r.nome ? 'de ' + nomeOu() : 'dele') + '.'], op:() => '<button class="pular op" data-novo="1">Fazer de outro bichinho</button>'}
+  {fala:() => [(r.pessoa ? 'Prazer, <strong>' + esc(r.pessoa) + '</strong>! ' : 'Combinado! ') + 'Ficou assim:', '%', 'E esta é a sua mensagem:', '=', '?Agora é só tocar no botão verde e mandar as fotos ' + (r.nome ? 'de ' + nomeOu() : 'dele') + '.'], op:() => '<p class="depois op">O WhatsApp abre com essa mensagem escrita. Ela só vai quando você apertar enviar lá.</p><button class="pular op" data-novo="1">Fazer de outro bichinho</button>'}
 ];
-const oferta = () => `<div class="oferta novo"><span class="palco" data-prov="Provisória: entra a foto real"><img src="${ESTILOS[Math.max(r.estilo, 0)][2]}" alt=""></span><div class="corpo"><h3>A escultura de ${r.nome ? esc(r.nome) : 'quem você ama'}</h3><ul><li>Estilo ${ESTILOS[Math.max(r.estilo, 0)][1]}, branca e brilhosa</li><li>Cerca de 14 cm, com base${r.nome ? ' e o nome ' + esc(r.nome) : ' e nome'}</li><li>Prévia para você aprovar antes de imprimir</li>${r.junto.map(i => `<li>Junto: ${JUNTO[i].nome.toLowerCase()}</li>`).join('')}<li data-se="prazo">Pronta em média <span data-c="prazo"></span> depois da prévia</li></ul><p class="valor">O valor vem com a prévia.</p></div></div>`;
-const bolha = (t, i) => t === '#' ? '<div class="b video novo" data-prov="Vídeo provisório"><video src="ambientes.mp4" poster="img/ambientes.jpg" muted loop playsinline autoplay aria-label="A escultura em vários cantos da casa"></video></div>'
+const oferta = () => `<div class="oferta novo"><span class="palco esq" data-prov="Provisória: entra a foto real"><img src="${ESTILOS[Math.max(r.estilo, 0)][2]}" alt=""></span><div class="corpo"><h3>A escultura de ${r.nome ? esc(r.nome) : 'quem você ama'}</h3><ul><li>Estilo ${ESTILOS[Math.max(r.estilo, 0)][1]}, branca e brilhosa</li><li>Cerca de 14 cm, com base${r.nome ? ' e o nome ' + esc(r.nome) : ' e nome'}</li><li>Prévia para você aprovar antes de imprimir</li>${r.junto.map(i => `<li>Junto: ${JUNTO[i].nome.toLowerCase()}</li>`).join('')}<li data-se="prazo">Pronta em média <span data-c="prazo"></span> depois da prévia</li></ul><p class="valor">O valor vem com a prévia.</p></div></div>`;
+const poupa0 = calmo || navigator.connection?.saveData;
+const bolha = (t, i) => t === '#' ? '<div class="b video novo" data-prov="Vídeo provisório"><video src="ambientes.mp4" poster="img/ambientes.webp" muted loop playsinline preload="metadata" ' + (poupa0 ? 'controls' : 'autoplay') + ' aria-label="A escultura em vários cantos da casa"></video></div>'
   : t === '%' ? oferta() : t === '=' ? '<p class="zapmsg novo"></p>' : `<p class="b novo${i ? '' : ' com'}${t[0] === '?' ? ' per' : ''}">${t[0] === '?' ? t.slice(1) : t}</p>`;
 /* o que ainda não foi combinado: some do site e vira aviso na prévia */
 const combinar = raiz => { raiz.querySelectorAll('[data-c]').forEach(e => { const v = COMBINADO[e.dataset.c]; e.innerHTML = v ? esc(v) : PREVIA ? `<mark>${e.dataset.c}: a confirmar</mark>` : ''; });
@@ -208,7 +246,7 @@ const combinar = raiz => { raiz.querySelectorAll('[data-c]').forEach(e => { cons
 let edita = -1;   // etapa já respondida que está sendo trocada
 const abrir = (i, ver) => {
   const e = document.createElement('section'); e.className = 'et'; e.dataset.i = i;
-  e.innerHTML = (i < 5 ? `<p class="passo">Passo ${i + 1} de 5</p>` : '') + ET[i].fala().map(bolha).join('') + `<div class="novo" style="display:contents">${ET[i].op()}</div>` + (i === edita ? '<button class="troca" data-manter="1">Deixar como estava</button>' : '');
+  e.innerHTML = ET[i].fala().map(bolha).join('') + `<div class="novo" style="display:contents">${ET[i].op()}</div>` + (i === edita ? '<button class="troca" data-manter="1">Deixar como estava</button>' : '');
   $('papo').append(e); combinar(e); falar();
   if (ver) mostrar(i);
 };
@@ -216,29 +254,33 @@ const mostrar = i => { const e = $('papo').querySelector(`[data-i="${i}"]`), c =
   e.scrollIntoView({block:'start', behavior:calmo ? 'auto' : 'smooth'}); };
 const fechar = i => { const e = $('papo').querySelector(`[data-i="${i}"]`); e.querySelectorAll('.op').forEach(x => x.remove());
   e.insertAdjacentHTML('beforeend', `<p class="b eu novo">${esc(ET[i].eu())}</p><button class="troca" data-troca="${i}">Trocar</button>`); };
+$('zap').addEventListener('click', () => { const z = $('zapt'); z.textContent = 'Abrindo o WhatsApp…'; setTimeout(falar, 2500); });
 const montar = () => { $('papo').classList.add('quieto'); $('papo').replaceChildren(); for (let i = 0; i <= r.passo; i++) { abrir(i); if (i < r.passo && i !== edita) fechar(i); } falar(); };
 const seguir = i => { edita = -1;
   if (i < r.passo) { montar(); mostrar(r.passo); return; }
   if ($('papo').querySelector('[data-manter]')) montar();
   $('papo').classList.remove('quieto'); fechar(r.passo); r.passo++; abrir(r.passo, true); };
+const trocarOp = (e, i) => { e.querySelectorAll('.op').forEach(x => x.remove()); e.querySelector('[style="display:contents"]').innerHTML = ET[i].op(); falar(); };
 let antes;
 $('papo').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset, i = +b.closest('.et').dataset.i;
-  if (d.bicho) { r.bicho = +d.bicho; seguir(i); }
+  if (d.bicho) { r.bicho = +d.bicho; mais = false; seguir(i); }
   else if (d.estilo) { r.estilo = +d.estilo; seguir(i); }
   else if (d.junto) { const j = +d.junto, on = !r.junto.includes(j); r.junto = on ? [...r.junto, j].sort() : r.junto.filter(x => x !== j);
-    b.setAttribute('aria-pressed', on); b.style.cssText = `--c:${COR[on ? 0 : 3][0]};--t:${COR[on ? 0 : 3][1]}`; b.closest('.et').querySelector('[data-segue]').textContent = r.junto.length ? 'Quero junto' : 'Só a miniatura'; falar(); }
+    b.setAttribute('aria-pressed', on); b.style.cssText = `--c:${COR[on ? 0 : 3][0]};--t:${COR[on ? 0 : 3][1]}`; b.closest('.et').querySelector('[data-segue]').textContent = r.junto.length ? 'Quero junto' : '✓ Só a miniatura'; falar(); }
   else if (d.segue) seguir(i);
-  else if (d.pula) { r[d.pula] = ''; seguir(i); }
-  else if (d.novo) { edita = -1; r = {...vazio(), pessoa:r.pessoa}; montar(); $('papo').scrollIntoView({behavior:calmo ? 'auto' : 'smooth'}); }
-  else if (d.troca) { antes = JSON.stringify(r); edita = +d.troca; montar(); mostrar(edita); }
+  else if (d.mais) { mais = d.mais === '1'; trocarOp(b.closest('.et'), i); }
+  else if (d.todos) { todos = true; trocarOp(b.closest('.et'), i); }
+  else if (d.novo) { edita = -1; mais = todos = false; r = {...vazio(), pessoa:r.pessoa}; montar(); $('papo').scrollIntoView({behavior:calmo ? 'auto' : 'smooth'}); }
+  else if (d.troca) { antes = JSON.stringify(r); edita = +d.troca; mais = false; montar(); mostrar(edita); }
   else if (d.manter) { r = JSON.parse(antes); edita = -1; montar(); mostrar(r.passo); }
 });
-$('papo').addEventListener('input', ev => { const c = ev.target.closest('[data-campo]')?.dataset.campo; if (c) { r[c] = ev.target.value.trim(); falar(); } });
-$('papo').addEventListener('submit', ev => { ev.preventDefault(); const c = ev.target.querySelector('input'); r[ev.target.dataset.campo] = c.value.trim(); c.blur(); seguir(+ev.target.closest('.et').dataset.i); });
+$('papo').addEventListener('input', ev => { const f = ev.target.closest('[data-campo]'); if (!f) return; const c = f.dataset.campo, [d, bom] = dica(c, ev.target.value);
+  r[c] = arruma(ev.target.value); f.querySelector('.ok').textContent = bom ? 'Enviar' : 'Pular'; const p = $('d-' + c); p.textContent = d; p.classList.toggle('bom', !!bom); falar(); });
+$('papo').addEventListener('submit', ev => { ev.preventDefault(); const c = ev.target.querySelector('input'); r[ev.target.dataset.campo] = arruma(c.value); c.blur(); seguir(+ev.target.closest('.et').dataset.i); });
 
 /* fotos reais */
-const quadro = (f, l) => f ? `<img src="${f}" alt="${l}" loading="lazy">` : '<span class="semfoto">Falta a foto real</span>';
+const quadro = (f, l) => f ? `<span class="esq" style="display:block;height:100%"><img src="${f}" alt="${l}" loading="lazy"></span>` : '<span class="semfoto">Falta a foto real</span>';
 const provas = PROVA.filter(x => x[0] || PREVIA);
 $('prova').hidden = !provas.length;
 $('fotos').innerHTML = provas.map(([f, l]) => `<figure><div class="q">${quadro(f, l)}</div><figcaption>${l}</figcaption></figure>`).join('');
@@ -255,14 +297,25 @@ $('redes').innerHTML = REDES.filter(x => x[1]).map(([n, u, c, t, d]) => `<a href
 
 /* vídeos do topo: um termina, o outro entra */
 const tr = $('trilho'), vs = [...tr.children]; let at = -1, espera;
-const tocar = n => { if (n === at) { if (vs[n].ended && !calmo) vs[n].play().catch(() => {}); return; } at = n; vs.forEach((v, i) => { if (i === n) { v.currentTime = 0; if (!calmo) v.play().catch(() => {}); } else v.pause(); }); $('ante').hidden = n === 0; $('prox').hidden = n === vs.length - 1; };
+const tocar = n => { if (n === at) { if (vs[n].ended && !poupa) vs[n].play().catch(() => {}); return; } at = n; vs.forEach((v, i) => { if (i === n) { if (v.readyState) v.currentTime = 0; if (!poupa) v.play().catch(() => { v.dataset.nao = 1; carga(); }); } else v.pause(); }); carga(); $('ante').hidden = n === 0; $('prox').hidden = n === vs.length - 1; };
 const rolar = n => tr.scrollTo({left:n * tr.clientWidth, behavior:calmo ? 'auto' : 'smooth'});
 tr.addEventListener('scroll', () => { clearTimeout(espera); espera = setTimeout(() => tocar(Math.round(tr.scrollLeft / (tr.clientWidth || 1))), 90); }, {passive:true});
 tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); rolar(e.key === 'ArrowRight' ? 1 : 0); } });
 vs.forEach((v, i) => v.addEventListener('ended', () => rolar((i + 1) % vs.length)));
 vs[0].addEventListener('playing', () => { vs[1].preload = 'auto'; }, {once:true});
+/* carregamento do vídeo: quanto já veio, ou botão de tocar quando o celular não deixa começar sozinho */
+const poupa = calmo || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || '');
+const carga = () => { const v = vs[Math.max(at, 0)], c = $('carga');
+  if (!v.paused && v.readyState > 2 || v.ended) { c.hidden = true; return; }
+  c.hidden = false;
+  if (v.error) c.textContent = 'Vídeo não carregou. Tentar de novo';
+  else if (v.paused && (poupa || v.readyState > 2 || v.dataset.nao)) c.textContent = '▶ Ver vídeo';
+  else { const f = v.duration && v.buffered.length ? Math.round(100 * v.buffered.end(v.buffered.length - 1) / v.duration) : 0; c.textContent = f && f < 100 ? 'Carregando vídeo ' + f + '%' : 'Carregando vídeo…'; } };
+vs.forEach(v => ['playing','waiting','progress','canplay','pause','error','ended','loadedmetadata'].forEach(n => v.addEventListener(n, () => setTimeout(carga))));
+$('carga').onclick = () => { const v = vs[Math.max(at, 0)]; if (v.error) v.load(); v.play().catch(() => { v.dataset.nao = 1; carga(); }); carga(); };
+setTimeout(carga, 300);
 $('prox').onclick = () => rolar(1); $('ante').onclick = () => rolar(0);
-if (calmo) vs[0].removeAttribute('autoplay');
+if (poupa) { vs[0].removeAttribute('autoplay'); vs[0].preload = 'none'; vs[0].pause(); }
 tocar(0);
 addEventListener('resize', () => { tr.scrollLeft = at * tr.clientWidth; falar(); });
 
