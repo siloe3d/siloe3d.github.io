@@ -53,7 +53,7 @@ button:active,.zap:active,.redes a:active,summary:active,.toque{filter:brightnes
 .par{display:grid;grid-template-columns:1fr 1fr;gap:10px}.par button{display:flex;flex-direction:column;padding:0;border:4px solid #fff;border-radius:18px;overflow:hidden;background:#fff;text-align:left}
 .par img{display:block;width:100%;height:auto}.par b{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:6px 12px;font-weight:600;font-size:18px;line-height:1.1;width:100%;margin-top:auto;background:var(--c);color:var(--t)}
 .par [aria-pressed=true]{border-color:var(--verde)}
-.zapmsg{align-self:stretch;margin-left:44px;padding:13px 16px;border-radius:18px 5px 18px 18px;background:#d9fdd3;color:#10251a}
+.zapmsg{white-space:pre-line;align-self:stretch;margin-left:44px;padding:13px 16px;border-radius:18px 5px 18px 18px;background:#d9fdd3;color:#10251a}
 .novo{animation:novo .18s ease-out both}@keyframes novo{from{opacity:.35;transform:translateY(8px)}}
 /* cartão, progresso, prévia */
 .faixa{position:sticky;top:50px;z-index:5;margin-top:-8px;padding:9px 0 0;background:var(--papo)}.faixa .lar{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;font-size:15px;font-weight:600}
@@ -167,9 +167,9 @@ const LINKS = {
 };
 // QR de cada expositor: siloe3d.github.io/1, /2 ... O lugar entra na mensagem
 const LUGARES = { '1':'expositor 1', '2':'expositor 2' };
-const BICHOS = [   // [botão, como entra na mensagem]
-  ['Cachorro','do meu cachorro'], ['Gato','do meu gato'], ['Coelho','do meu coelho'],
-  ['Cavalo','do meu cavalo'], ['Tartaruga','da minha tartaruga'], ['Outro','do meu pet']
+const BICHOS = [   // [botão, como entra na mensagem, emoji]
+  ['Cachorro','do meu cachorro','🐶'], ['Gato','do meu gato','🐱'], ['Coelho','do meu coelho','🐰'],
+  ['Cavalo','do meu cavalo','🐴'], ['Tartaruga','da minha tartaruga','🐢'], ['Outro','do meu pet','🐾']
 ];
 const ESTILOS = [['Geométrico','geométrico','geo'], ['Liso','liso','liso']];
 // Cor nova: uma linha aqui e as imagens img/geo-<final>.webp e img/liso-<final>.webp (operacao/produtos/site-qr/tingir.py)
@@ -216,15 +216,22 @@ document.addEventListener('touchstart', () => {}, {passive:true});
 addEventListener('load', () => setTimeout(() => [...CORES.flatMap((c, j) => ESTILOS.map((e, i) => peca(i, j))), ...JUNTO.map(o => o.img)].forEach(u => { new Image().src = u; }), 600));
 
 /* a mensagem se escreve com as respostas */
-const mensagem = () => 'Oi! ' + (lugar ? 'Vi no ' + lugar + '. ' : '') + (r.pessoa ? 'Meu nome é ' + r.pessoa + '. ' : '') + 'Quero a miniatura ' + (BICHOS[r.bicho]?.[1] || 'do meu pet') + (r.nome ? ', ' + r.nome : '') +
-  (r.estilo >= 0 ? (r.nome ? ',' : '') + ' no estilo ' + ESTILOS[r.estilo][1] + ', na cor ' + CORES[r.cor][1] : '') + '.' + (r.junto.length ? ' Quero junto ' + lista(r.junto.map(i => JUNTO[i].msg)) + '.' : '') +
-  ' Posso mandar as fotos para você?';
+const mensagem = () => {   // *negrito* é a marca do WhatsApp
+  const b = BICHOS[r.bicho], nome = r.nome.replace(/\*/g, ''), pessoa = r.pessoa.replace(/\*/g, '');
+  const pedido = [nome && `🏷️ Nome: *${nome}*`, r.estilo >= 0 && `✨ Estilo: *${ESTILOS[r.estilo][0]}*`, r.estilo >= 0 && `🎨 Cor: *${CORES[r.cor][0]}*`].filter(Boolean);
+  return [
+    'Oi, Siloé 3D! 👋' + (pessoa ? `\nMeu nome é *${pessoa}*.` : '') + (lugar ? `\nVi vocês no ${lugar}.` : ''),
+    [`${b?.[2] || '🐾'} Quero a miniatura ${b?.[1] || 'do meu pet'}` + (pedido.length ? ':' : '.'), ...pedido].join('\n'),
+    r.junto.length && ['🎁 Quero levar junto:', ...r.junto.map(i => '• ' + JUNTO[i].nome)].join('\n'),
+    '📸 Posso mandar as fotos por aqui?\n💬 Me passa o valor e o prazo, por favor?'
+  ].filter(Boolean).join('\n\n');
+};
 const falar = () => {
   const m = mensagem();
   const ativo = edita >= 0 ? edita : r.passo, fim = ativo === FIM, corpo = document.body.classList;
   corpo.toggle('fim', fim && foco); corpo.toggle('foco', !fim && foco); $('sair').hidden = !foco;
   $('zapt').innerHTML = fim ? 'Clique aqui para enviar<small>Sua mensagem já está pronta</small>' : 'Clique aqui e fale no WhatsApp';
-  document.querySelectorAll('.zapmsg').forEach(e => e.textContent = m);
+  document.querySelectorAll('.zapmsg').forEach(e => e.innerHTML = esc(m).replace(/\*([^*\n]+)\*/g, '<b>$1</b>'));
   $('zap').href = 'https://wa.me/' + LINKS.whatsapp + '?text=' + encodeURIComponent(m);
   $('zap').classList.toggle('pronto', fim);
   const escolhe = ativo === 2 || JUNTO.length && ativo === 3, segue = foco ? escolhe : r.passo > 0 && !fim;
