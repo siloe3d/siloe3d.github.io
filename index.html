@@ -165,8 +165,6 @@ const LINKS = {
   tiktok:    '',             // sem o @. Vazio não aparece
   shopee:    'https://shopee.com.br/siloe3d' // vazio não aparece
 };
-// QR de cada expositor: siloe3d.github.io/1, /2 ... O lugar entra na mensagem
-const LUGARES = { '1':'expositor 1', '2':'expositor 2' };
 const BICHOS = [   // [botão, como entra na mensagem, emoji]
   ['Cachorro','do meu cachorro','🐶'], ['Gato','do meu gato','🐱'], ['Coelho','do meu coelho','🐰'],
   ['Cavalo','do meu cavalo','🐴'], ['Tartaruga','da minha tartaruga','🐢'], ['Outro','do meu pet','🐾']
@@ -197,7 +195,6 @@ const PREVIA = false;  // true: mostra avisos amarelos do que falta. Publicar co
 document.body.classList.toggle('previa', PREVIA);
 const $ = i => document.getElementById(i);
 const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const lugar = LUGARES[location.hash.slice(1)];
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const vazio = () => ({passo:0, bicho:-1, nome:'', estilo:-1, cor:0, junto:[], pessoa:''});
 let r = vazio(), foco = false;   // foco: só a conversa na tela
@@ -220,7 +217,7 @@ const mensagem = () => {   // *negrito* é a marca do WhatsApp
   const b = BICHOS[r.bicho], nome = r.nome.replace(/\*/g, ''), pessoa = r.pessoa.replace(/\*/g, '');
   const pedido = [nome && `🏷️ Nome: *${nome}*`, r.estilo >= 0 && `✨ Estilo: *${ESTILOS[r.estilo][0]}*`, r.estilo >= 0 && `🎨 Cor: *${CORES[r.cor][0]}*`].filter(Boolean);
   return [
-    'Oi, Siloé 3D! 👋' + (pessoa ? `\nMeu nome é *${pessoa}*.` : '') + (lugar ? `\nVi vocês no ${lugar}.` : ''),
+    'Oi, Siloé 3D! 👋' + (pessoa ? `\nMeu nome é *${pessoa}*.` : ''),
     [`${b?.[2] || '🐾'} Quero a miniatura ${b?.[1] || 'do meu pet'}` + (pedido.length ? ':' : '.'), ...pedido].join('\n'),
     r.junto.length && ['🎁 Quero levar junto:', ...r.junto.map(i => '• ' + JUNTO[i].nome)].join('\n'),
     '📸 Posso mandar as fotos por aqui?'
