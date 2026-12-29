@@ -193,7 +193,7 @@ const JUNTO = [    // letra: onde o nome aparece na foto. pronto:false só apare
   {nome:'Tag de coleira', msg:'a tag de coleira', dor:'Se ele fugir, quem achar sabe para quem ligar.', pronto:false},
   {nome:'Suporte para o pote', msg:'o suporte para o pote', dor:'O pote no lugar certo, com o nome dele na frente. A tigela não acompanha.', pronto:true, img:'img/suporte.webp', letra:{tam:66, larg:255, giro:'translate(577 475) rotate(-13) skewX(-6)'}},
   {nome:'Porta-saquinho', msg:'o porta-saquinho', dor:'Fica na guia e segura o saco usado até a lixeira.', pronto:false},
-  {nome:'Chaveiro', msg:'o chaveiro', dor:'O nome dele sempre com você.', pronto:false, img:'img/chaveiro.webp', letra:{tam:91, larg:375, giro:'translate(461 527)'}}
+  {nome:'Chaveiro', msg:'o chaveiro', dor:'O nome dele sempre com você.', pronto:true, img:'img/chaveiro.webp', letra:{tam:91, larg:360, giro:'translate(461 527)'}}
 ];
 // Vazio não aparece no site. Preencha só com o que está combinado
 const COMBINADO = {
@@ -378,7 +378,7 @@ addEventListener('resize', () => { tr.scrollLeft = at * tr.clientWidth; falar();
 /* mantém as respostas quando a página é atualizada */
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({v3:1, r}));
-const volta = d => { if (d?.v3 && d.r) r = {...vazio(), ...d.r}; montar(); document.fonts?.ready.then(falar); };
+const volta = d => { if (d?.v3 && d.r) r = {...vazio(), ...d.r}; montar(); document.fonts?.load('700 1em Montserrat').then(falar, falar); };
 hot?.ready ? hot.ready(volta) : volta();
 }</script>
 </body></html>
