@@ -39,7 +39,7 @@ button:active,.zap:active,.redes a:active,summary:active,.toque{filter:brightnes
 .b.eu{align-self:flex-end;margin-left:0;border-radius:20px 5px 20px 20px;background:var(--verde);color:#fff;font-weight:600}
 .b.com::before{content:"";position:absolute;left:-44px;top:0;width:36px;height:36px;border-radius:50%;background:var(--marrom) url("img/icone.webp") center/150%}
 .b strong{font-weight:800}.b.per{font-weight:600;font-size:20px;line-height:1.2}
-.troca{align-self:flex-end;min-height:44px;margin:-6px 4px -8px 0;padding:0 4px;border:0;background:none;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.troca{align-self:flex-end;min-height:48px;margin:-4px 0;padding:0 18px;border:2px solid #3f241a40;border-radius:24px;background:#fff;font-size:17px;font-weight:600}
 .b.video{padding:5px;width:calc(100% - 44px);max-width:none}.b.video video{display:block;width:100%;object-fit:cover;aspect-ratio:2/1;border-radius:2px 16px 16px 16px}
 /* os blocos se encaixam */
 .manchas{position:relative;height:clamp(176px,49vw,260px);margin-top:2px}
@@ -47,24 +47,24 @@ button:active,.zap:active,.redes a:active,summary:active,.toque{filter:brightnes
 .manchas button:focus-visible{outline:none}.manchas button:focus-visible span{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
 .manchas span{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font-weight:600;font-size:clamp(18px,5vw,24px)}
 .manchas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--papo);stroke-width:5}
-.campo{display:flex;gap:8px}.campo input{flex:1;height:62px;padding:0 16px;border:3px solid var(--marrom);border-radius:16px;background:#fff;font-size:22px;font-weight:600}.campo input:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 5px #2f7d2433}.barra{transition:visibility 0s .4s}body:has(.campo input:focus) .barra{visibility:hidden;transition:none}.campo input::placeholder{font-size:19px;color:#7a5f50;font-weight:400}
+.campo{display:flex;gap:8px}.campo input{flex:1;height:62px;padding:0 16px;border:3px solid var(--marrom);border-radius:16px;background:#fff;font-size:22px;font-weight:600}.campo input:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 5px #2f7d2433}.barra{transition:visibility 0s .4s}body:has(#papo input:focus) .barra{visibility:hidden;transition:none}body:has(#papo input:focus) .faixa{position:static}.campo input::placeholder{font-size:19px;color:#7a5f50;font-weight:400}
 .ok{min-height:60px;padding:0 20px;border:0;border-radius:16px;background:var(--marrom);color:#fff;font-weight:600;font-size:19px}.cheio{width:100%}
-.pular{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+.pular{align-self:flex-start;min-height:48px;padding:0 4px;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:10px}.par button{display:flex;flex-direction:column;padding:0;border:4px solid #fff;border-radius:18px;overflow:hidden;background:#fff;text-align:left}
 .par img{display:block;width:100%;height:auto}.par b{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:6px 12px;font-weight:600;font-size:18px;line-height:1.1;width:100%;margin-top:auto;background:var(--c);color:var(--t)}
 .par [aria-pressed=true]{border-color:var(--verde)}
 .zapmsg{white-space:pre-line;align-self:stretch;margin-left:44px;padding:13px 16px;border-radius:18px 5px 18px 18px;background:#d9fdd3;color:#10251a}
 .novo{animation:novo .18s ease-out both}@keyframes novo{from{opacity:.35;transform:translateY(8px)}}
 /* cartão, progresso, prévia */
-.faixa{position:sticky;top:50px;z-index:5;margin-top:-8px;padding:9px 0 0;background:var(--papo)}.faixa .lar{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;font-size:15px;font-weight:600}
-#onde{color:#7a5a45;white-space:nowrap}#feito{grid-column:1/-1;grid-row:3;color:var(--mata);font-size:14px;line-height:1.3}#feito:empty{display:none}
+.faixa{position:sticky;top:50px;z-index:5;margin-top:-8px;padding:9px 0 0;background:var(--papo)}.faixa .lar{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;font-size:17px;font-weight:600}
+#onde{color:#5d4030;white-space:nowrap}.zera{justify-self:end;min-height:44px;margin:-11px 0;padding:0 2px;border:0;background:none;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}#feito{grid-column:1/-1;grid-row:3;color:var(--mata);font-size:16px;line-height:1.3}#feito:empty{display:none}
 .trilha{grid-column:1/-1;height:5px;margin-top:5px;border-radius:3px;background:#ecd3b3;overflow:hidden}.trilha i{display:block;height:100%;width:0;border-radius:3px;background:var(--verde);transition:width .25s}
-.dica{margin:-2px 4px 0;font-size:15.5px;color:#6b4c39;min-height:1.4em}.dica.bom{color:var(--mata);font-weight:600}
-.par b .marca2{flex:none;font-size:14px;font-weight:600}.depois{font-size:16px;margin-left:44px;color:#6b4c39}
+.dica{margin:-2px 4px 0;font-size:17px;color:#5d4030;min-height:1.4em}.dica.bom{color:var(--mata);font-weight:600}
+.depois{font-size:16px;margin-left:44px;color:#6b4c39}
 .quieto .novo{animation:none}
 .palco{position:relative;display:block;width:100%;aspect-ratio:1;background:radial-gradient(circle at 34% 26%,#8a5a3f,#3f241a 72%)}
 .palco img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 12px 12px #0006)}
-.par .dor{display:block;padding:0 12px 12px;font-size:15.5px;line-height:1.25;background:var(--c);color:var(--t);flex:1}.par:has(.dor) b{margin-top:0}.par button:only-child{grid-column:1/-1;max-width:380px}
+.par .dor{display:block;padding:0 12px 12px;font-size:16px;line-height:1.25;background:var(--c);color:var(--t);flex:1}.par:has(.dor) b{margin-top:0}.par button:only-child{grid-column:1/-1;max-width:380px}
 .semfoto{display:grid;place-items:center;height:100%;padding:10px;text-align:center;font-size:15px;color:#7a5a45;background:#fbe6cd;border:2px dashed #c79a72}
 [data-prov]{position:relative}
 .previa [data-prov]::after{content:attr(data-prov);position:absolute;z-index:2;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:3px 9px;border-radius:8px;background:#fff2a8;color:#3f241a;font-size:13px;font-weight:600;line-height:1.25}
@@ -95,29 +95,44 @@ blockquote{margin:26px auto 0;max-width:23em;font-size:20px;line-height:1.4;colo
 .campo input{border-color:var(--verde)}.barra{box-shadow:0 -3px 18px #00000021}
 h1{font-size:clamp(30px,8.8vw,48px)}.abre p{font-size:19px}.abre .medida{font-size:16px}
 button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}button:active,.zap:active,.toque{transition-duration:0s!important}
-.par button{box-shadow:0 5px 16px #3f241a1f}.par [aria-pressed=true]{box-shadow:0 0 0 3px #2f7d2440,0 8px 20px #2f7d2433}.par .marca2{display:none}.par [aria-pressed=true] b::after{content:"✓"}
+.par button{box-shadow:0 5px 16px #3f241a1f}.par [aria-pressed=true]{box-shadow:0 0 0 3px #2f7d2440,0 8px 20px #2f7d2433}.par [aria-pressed=true] b::after{content:"✓"}
 .manchas button.toque,.manchas button:active{transform:none;filter:brightness(1.18)}
 @media(hover:hover){.manchas button:hover{filter:brightness(1.12)}.ok:hover,.zap:hover{filter:brightness(1.07)}.par button:hover,.redes a:hover{transform:translateY(-3px)}}
 /* escolha da cor e produtos */
 .par .palco,.vai .palco{background:radial-gradient(circle at 36% 26%,#ffe9cb,#e2ad78 88%)}.par .palco img{filter:drop-shadow(0 10px 9px #3f241a40)}
-.cores{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 2px}.cores button{display:flex;flex-direction:column;align-items:center;gap:5px;width:66px;padding:6px 0;border:0;border-radius:14px;background:none;color:var(--marrom);font-weight:600;font-size:14px;line-height:1.1}
+.cores{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 2px}.cores button{display:flex;flex-direction:column;align-items:center;gap:5px;width:68px;padding:6px 0;border:0;border-radius:14px;background:none;color:var(--marrom);font-weight:600;font-size:16px;line-height:1.1}
 .cores i{width:42px;height:42px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #3f241a45,0 4px 9px #3f241a2e}.cores [aria-pressed=true] i{box-shadow:0 0 0 3px var(--verde)}.cores [aria-pressed=true]{color:var(--mata);font-weight:800}
 .foto{position:relative;display:block;width:100%;aspect-ratio:4/3}.foto img,.foto svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.foto text{font-family:Montserrat,Gabarito,sans-serif;font-weight:700;filter:drop-shadow(1px 2px 1px #0005)}
 /* conversa: só ela na tela, até a mensagem ficar pronta */
-.sair{margin-left:auto;min-height:44px;padding:0 14px;border:2px solid #3f241a2e;border-radius:22px;background:#fff;font-size:15px;font-weight:600}
+.sair{margin-left:auto;min-height:44px;padding:0 14px;border:2px solid #3f241a2e;border-radius:22px;background:#fff;font-size:16px;font-weight:600}
 .lado{display:none}.foco :is(.topo,.prova,.como,.duv,.mais,footer),.fim .topo{display:none}
 .foco .barra:not(.segue){display:none}.foco .papo,.fim .papo{padding-block:0}.faixa{margin-top:0;padding-block:9px 7px}
 .et{scroll-margin-top:122px}.foco .et:last-child,.fim .et:last-child{min-height:calc(100dvh - 122px);padding-bottom:calc(var(--barra,0px) + 14px)}
-.barra.segue .zap{display:none}.barra .ok{width:100%;min-height:56px;font-size:clamp(17px,4.9vw,20px)}.barra:not(.segue) #segue{display:none}
+.barra.segue .zap{display:none}.barra .ok{width:100%;min-height:50px;font-size:clamp(17px,4.9vw,20px)}.barra:not(.segue) #segue{display:none}
 .vai{align-self:stretch;display:flex;align-items:center;gap:14px;margin-left:44px;padding:8px 16px 8px 8px;border-radius:5px 20px 20px 20px;background:#fff}.vai .palco{flex:0 0 92px;width:92px;border-radius:14px;overflow:hidden}.vai h3{font-size:23px;line-height:1.05}.vai p{margin-top:4px;font-size:16px;line-height:1.25}
-.zap span small{display:block;font-size:14px;font-weight:600}.zap.pronto{min-height:62px;animation:pulsa 1.25s infinite}@keyframes pulsa{0%{box-shadow:0 0 0 0 #25d366b3;transform:scale(1)}45%{transform:scale(1.03)}75%,100%{box-shadow:0 0 0 16px #25d36600;transform:scale(1)}}
-.mais-abaixo{align-self:center;margin-top:auto;padding-top:8px;font-size:15px;color:#6b4c39}
+.zap span small{display:block;font-size:15px;font-weight:600}.zap.pronto{min-height:56px;animation:pulsa 1.25s infinite}@keyframes pulsa{0%{box-shadow:0 0 0 0 #25d366b3;transform:scale(1)}45%{transform:scale(1.03)}75%,100%{box-shadow:0 0 0 16px #25d36600;transform:scale(1)}}
+.mais-abaixo{align-self:center;margin-top:auto;padding-top:8px;font-size:16px;color:#5d4030}
+/* barra mais baixa, recusa sempre à mostra, itens e ficha */
+.barra{padding:6px 12px calc(6px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}.zap{min-height:50px}.barra.segue{display:flex;gap:8px}
+.so{flex:0 0 auto;min-height:50px;padding:0 14px;border:2px solid var(--verde);border-radius:16px;background:#fff;color:var(--mata);font-weight:600;font-size:17px;margin:0!important}.barra .so+.ok:not([hidden]){padding-inline:10px}
+.par button{--c:var(--pele);--t:var(--marrom)}.par [aria-pressed=true]{--c:var(--verde);--t:#fff}
+.manchas [aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}.manchas [aria-pressed=true] span::before{content:"✓ "}
+.item{position:relative;display:block;width:100%;min-height:54px;padding:12px 16px 12px 54px;border:3px solid #fff;border-radius:16px;background:#fff;text-align:left;font-size:17px;line-height:1.3}.item b{display:block;font-weight:600;font-size:19px}.item::before{content:"";position:absolute;left:14px;top:12px;width:26px;height:26px;border:3px solid var(--verde);border-radius:8px;text-align:center;font-weight:800;line-height:20px;color:#fff}.item[aria-pressed=true]{border-color:var(--verde)}.item[aria-pressed=true]::before{content:"✓";background:var(--verde)}
+.ficha{display:grid;gap:12px}.ficha label{font-weight:600}.ficha input{display:block;width:100%;height:54px;margin-top:4px;padding:0 16px;border:3px solid var(--verde);border-radius:16px;background:#fff;font-size:20px;font-weight:600}.ficha input::placeholder{color:#7a5f50;font-weight:400}.ficha input:focus{outline:none;box-shadow:0 0 0 5px #2f7d2433}
+.palco img[src*=amostra]{inset:0;width:100%;height:100%;object-fit:cover;filter:none!important}
+#feito{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:410px){.cores{gap:6px!important}.cores button{width:62px}}
+@media(max-width:360px){.cores{gap:2px!important}.cores button{width:55px;font-size:15px}.cores i{width:38px;height:38px}.barra .so{padding:0 9px;font-size:16px}.barra .so+.ok{font-size:16px}}
+@media(max-height:620px){.par .palco{aspect-ratio:5/4}.et{gap:7px;padding-top:7px}.b{padding-block:8px}.foto{aspect-ratio:3/2}.par b{min-height:42px}}
+.cena{display:block;border-radius:16px;overflow:hidden;background:var(--pele)}.cena img,.cenao{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vestido>:is(.seta,.carga){display:none}[hidden]{display:none!important}
+@media(max-height:620px){.cena img{aspect-ratio:5/2}}
 /* computador: usa a tela toda */
 @media(min-width:900px){
 .marca{padding-inline:40px;height:60px;font-size:22px}.lar{max-width:1320px;padding-inline:40px}
 .topo{max-width:1500px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;padding:20px 40px 28px}.trilho video{aspect-ratio:auto;height:min(40vh,560px)}h1{font-size:clamp(44px,4.3vw,76px)}.abre p{font-size:23px}.abre .medida{font-size:19px}
 .par .palco{aspect-ratio:auto;height:32vh}.papo{padding-block:12px 56px}body:not(.foco,.fim) .barra{left:auto;right:40px;top:6px;bottom:auto;width:340px;padding:0;background:none;box-shadow:none}body:not(.foco,.fim) :is(.zap,.barra .ok){min-height:48px;font-size:18px}.faixa{top:60px}.et{gap:14px;scroll-margin-top:122px}.b{font-size:21px;max-width:680px}.b.per{font-size:27px}.manchas{height:clamp(300px,42vh,460px)}.manchas span{font-size:32px}
-.foco .papo,.fim .papo{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr)}.foco .lado,.fim .lado{display:block;background:var(--pele)}.lado video{position:sticky;top:60px;display:block;width:100%;height:calc(100vh - 60px);object-fit:cover}
+.foco .papo,.fim .papo{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr)}.foco .lado,.fim .lado{display:block;background:var(--pele)}.cena{max-width:480px}.foco .cena{display:none}.cenao{aspect-ratio:auto;height:min(40vh,560px)}.lado :is(video,img){position:sticky;top:60px;display:block;width:100%;height:calc(100vh - 60px);object-fit:cover}
 .foco .lar,.fim .papo .lar{max-width:820px;padding-inline:48px}.foco .et:last-child,.fim .et:last-child{min-height:calc(100vh - 122px);justify-content:center}.foco .manchas{height:340px}
 .foco .barra,.fim .barra{left:46%}.barra>*{max-width:720px}.campo input{height:72px;font-size:26px}.campo .ok{font-size:22px;padding-inline:30px}
 .vai .palco{flex-basis:150px;width:150px}.vai h3{font-size:32px}.vai p,.zapmsg{font-size:20px}
@@ -131,23 +146,28 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 <video src="encontro.mp4" poster="img/encontro.webp" muted playsinline preload="none" aria-label="Um cachorro de verdade chega perto da escultura, que muda de cor, e senta ao lado dela"></video>
 <video src="cores.mp4" poster="img/cores.webp" muted playsinline preload="none" aria-label="A mesma escultura passa do branco para o preto"></video>
 <video src="outras-cores.mp4" poster="img/outras-cores.webp" muted playsinline preload="none" aria-label="A mesma escultura em bege, azul-bebê e verde"></video></div>
-<button class="carga" id="carga" hidden></button><button class="seta volta" id="ante" aria-label="Vídeo anterior" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<img class="cenao" id="cenao" alt="Escultura branca ao lado de um pet de verdade" hidden><button class="carga" id="carga" hidden></button><button class="seta volta" id="ante" aria-label="Vídeo anterior" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <button class="seta" id="prox" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<div class="abre lar"><h1>Eternize quem você ama</h1><p>Das suas fotos, uma escultura do seu pet.</p><p class="medida">Cerca de 14 cm · Feita em Gaspar</p></div></header>
-<main class="papo"><div class="lado" aria-hidden="true"><video id="lado" muted loop playsinline preload="none" poster="img/ambientes.webp"></video></div><div><div class="faixa"><div class="lar"><p id="onde">Passo 1 de 5</p><p id="feito" aria-live="polite"></p><div class="trilha"><i id="anda"></i></div></div></div><div class="lar" id="papo">
+<div class="abre lar"><h1>Eternize quem você ama</h1><p>Das suas fotos, uma escultura <span id="dopet">do seu pet</span>.</p><p class="medida">Cerca de 14 cm · Feita em Gaspar</p></div></header>
+<main class="papo"><div class="lado" aria-hidden="true"><video id="lado" muted loop playsinline preload="none" poster="img/ambientes.webp"></video><img id="ladoi" alt="" hidden></div><div><div class="faixa"><div class="lar"><p id="onde">Passo 1 de 5</p><button class="zera" id="zera" hidden>Começar de novo</button><p id="feito" aria-live="polite"></p><div class="trilha"><i id="anda"></i></div></div></div><div class="lar" id="papo">
 <div class="et" aria-hidden="true"><p class="b com esq" style="width:70%;height:50px"></p><div class="esq" style="height:130px;border-radius:14px"></div></div></div></div></main>
 <section class="prova" id="prova" hidden><div class="lar"><h2>Da foto para a sua mão</h2><div class="fotos" id="fotos"></div></div></section>
-<section class="como"><div class="lar"><h2>Como funciona</h2><ol class="passos"><li><h3>Você manda as fotos</h3>Do celular mesmo, do jeito que você já tem.</li><li><h3>Você vê a prévia</h3>A gente modela e te mostra como ele fica. Só imprime depois que você aprovar.</li><li><h3>A gente imprime e dá o acabamento</h3>Camada por camada, com cuidado em cada detalhe.</li><li><h3>Você recebe</h3>A gente entrega em Gaspar e envia pelos Correios para outras cidades e estados.</li></ol></div></section>
+<section class="como"><div class="lar"><h2>Como funciona</h2><ol class="passos"><li><h3>Você manda as fotos</h3>Do celular mesmo, do jeito que você já tem.</li><li><h3>Você vê a prévia</h3>A gente modela e te mostra como fica. Só imprime depois que você aprovar.</li><li><h3>A gente imprime e dá o acabamento</h3>Camada por camada, com cuidado em cada detalhe.</li><li><h3>Você recebe</h3>A gente entrega em Gaspar e envia pelos Correios para outras cidades e estados.</li></ol></div></section>
 <section class="duv"><div class="lar"><h2>Ficou com alguma dúvida?</h2>
-<details><summary>Só tenho foto antiga, ou ele já partiu. Dá para fazer?</summary><p>Na maioria das vezes, dá para tentar. Mande as fotos que você tem, no seu tempo, e a gente diz com sinceridade o que consegue fazer.</p></details>
-<details><summary>O que está incluído?</summary><p>A escultura do seu pet, com cerca de 14 cm, e a prévia para você aprovar antes de imprimir.</p></details>
-<details><summary>Fica parecido?</summary><p>A gente trabalha o focinho, as orelhas e a postura a partir das suas fotos. Você confere na prévia, antes de imprimir.</p></details>
+<details><summary>Meu pet já partiu, ou só tenho foto antiga. Dá para fazer?</summary><p>Na maioria das vezes, dá para tentar. Mande as fotos que você tem, no seu tempo, e a gente diz com sinceridade o que consegue fazer.</p></details>
+<details><summary>O que está incluído?</summary><p>A escultura do seu pet e a prévia para você aprovar antes de imprimir.</p></details>
+<details><summary>E se não ficar parecido?</summary><p>A gente trabalha o focinho, as orelhas e a postura a partir das suas fotos. Você confere na prévia e diz o que não está parecido. Nada é impresso sem o seu ok.</p></details>
+<details><summary>Como funciona a prévia? Posso pedir ajustes?</summary><p>Você manda as fotos, a gente modela e te mostra na conversa. Aí você diz o que quer ajustar. Quantos ajustes estão incluídos, a gente combina antes de começar.</p></details>
+<details><summary>Como fico sabendo o valor e como pago?</summary><p>O valor vem na conversa, depois da prévia. A forma de pagamento a gente também combina lá. Mandar a mensagem não é compromisso de compra.</p></details>
 <details><summary>Posso escolher a cor?</summary><p>A peça inteira fica em uma cor só, brilhosa, pensada para decorar a casa. As cores disponíveis a gente te mostra na conversa.</p></details>
 <details><summary>As imagens do site são de peças reais?</summary><p>Imagens ilustrativas, feitas com inteligência artificial. A prévia mostra como fica a sua.</p></details>
-<details><summary>Quais fotos ajudam mais?</summary><p>De frente e de lado, com luz boa e ele aparecendo inteiro. Foto de celular serve.</p></details>
+<details><summary>Quais fotos ajudam mais?</summary><p>De frente e de lado, com luz boa e o corpo inteiro. Foto de celular serve.</p></details>
 <details><summary>Quanto tempo leva?</summary><p>O prazo a gente confirma na conversa, depois que você aprovar a prévia — assim ninguém promete data que não cumpre.</p></details>
-<details><summary>É presente e tem data. Dá tempo?</summary><p>Conte a data na primeira mensagem. A gente só confirma se der.</p></details>
+<details><summary>É presente e tem data. Dá tempo?</summary><p>Marque que é presente e diga a data ali na conversa do site. Ela já vai na mensagem, e a gente só confirma se der.</p></details>
 <details><summary>Vocês entregam na minha cidade?</summary><p>Sim. Em Gaspar, a gente entrega. Para outras cidades e estados, a gente envia pelos Correios. É só dizer a sua cidade na conversa.</p></details>
+<details><summary>Qual é o tamanho exato?</summary><p>Cerca de 14 cm. A medida exata muda com a pose e o formato do pet, e a gente te diz na conversa.</p></details>
+<details><summary>De que material é? Como cuidar?</summary><p>É impressa em 3D, em plástico, com acabamento brilhoso. É peça de decoração: deixe longe do calor e do sol forte. Outras dúvidas de cuidado, é só perguntar na conversa.</p></details>
+<details><summary>Tenho dois pets. Dá para fazer juntos?</summary><p>Conte na conversa e mande as fotos dos dois. A gente te diz o que dá para fazer.</p></details>
 <details><summary>Fazem só cachorro?</summary><p>Não. Também gato, coelho, cavalo, tartaruga e outros bichos.</p></details>
 <details><summary>Qual a diferença entre geométrico e liso?</summary><p>O geométrico tem faces retas, como pedra lapidada. O liso segue as curvas do corpo.</p></details></div></section>
 
@@ -155,7 +175,7 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 <div class="lar"><div class="cord"><svg viewBox="0 0 400 388" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M380.5 388L360 387.5 359 385.5 358 365.5 357 364.5 357 354.5 356 353.5 356 343.5 355 342.5 354 324.5 353 323.5 352 318.5 348.5 314 347.5 314 326.5 294 325.5 294 318.5 287 317.5 287 306.5 276 301.5 273 188.5 273 186.5 274 183 278.5 183 283.5 182 284.5 182 288.5 181 289.5 180 300.5 179 301.5 179 305.5 178 306.5 178 311.5 177 312.5 177 317.5 176 318.5 176 322.5 175 323.5 175 328.5 174 329.5 174 334.5 173 335.5 173 340.5 172 341.5 172 346.5 171 347.5 171 352.5 170 353.5 170 358.5 169 359.5 169 364.5 168 365.5 168 370.5 167 371.5 167 376.5 166 377.5 165 384.5 161.5 388 142 387.5 141 385.5 141 363.5 140 362.5 140 343.5 139 342.5 139 322.5 138 321.5 138 303.5 137 302.5 137 293.5 131.5 287 130.5 287 90 248.5 67 225.5 65 221.5 65 218.5 64 217.5 64 146.5 65 145.5 65 110.5 63.5 108 61.5 108 60.5 107 58.5 107 57.5 108 56.5 107 54.5 108 19.5 108 18.5 107 15.5 107 8.5 103 4 98.5 2 95.5 2 93.5 0 89.5 0 79.5 4 71.5 35 37.5 35 36.5 42 29.5 42 28.5 49 21.5 49 20.5 56 13.5 56 12.5 65.5 3 73.5 0 111.5 0 119.5 4 129.5 17 131.5 18 158.5 19 159.5 20 162.5 20 168.5 23 192 41.5 192 42.5 187.5 46 169.5 56 140 56.5 140 58.5 143 62.5 169 114.5 173.5 119 326.5 119 331.5 121 334.5 124 335.5 124 350.5 137 351.5 137 390.5 169 391.5 169 398 175.5 399 180.5 400 181.5 400 215.5 397.5 217 385.5 217 385 213.5 384 212.5 384 207.5 383 206.5 382 201.5 370.5 191 369.5 191 366.5 188 364 187.5 364 262.5 368 270.5 384 289.5 388 297.5 387 374.5 386 375.5 386 382.5 385 384.5 380.5 388ZM115.5 388L94.5 388 91 383.5 90 356.5 89 355.5 89 339.5 88 338.5 87 309.5 86 308.5 86 293.5 85 292.5 85 277.5 84 276.5 84.5 271 115 300.5 115 302.5 116 303.5 116 306.5 115 307.5 115 326.5 116 327.5 115.5 388ZM320.5 388L296.5 388 295 386.5 295 384.5 294 383.5 294 369.5 293 368.5 293 353.5 292 352.5 292 335.5 291 334.5 291 325.5 290 324.5 290 322.5 286.5 318 285.5 318 275.5 308 274.5 308 262.5 296 261.5 296 260 294.5 260.5 294 296.5 294 324 320.5 325 322.5 325 381.5 324 382.5 324 384.5 320.5 388Z"/></svg></div><div id="irmaos"></div><h2>Feito em Gaspar por dois irmãos</h2>
 <blockquote>Ora, ao Rei dos séculos, imortal, invisível, ao único Deus, seja honra e glória para todo o sempre. Amém.<cite>1 Timóteo 1,17</cite></blockquote></div></footer>
 <section class="mais"><div class="lar"><h2>Conheça mais da Siloé</h2><div class="redes" id="redes"></div></div></section>
-<div class="barra" id="barra"><button class="ok" id="segue" hidden></button><a class="zap" id="zap" href="https://wa.me/554788715264"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.3a8.7 8.7 0 1 1 3.2 3z"/><path fill="currentColor" d="M9.2 7.5c-.8.3-1.4 1.2-1.2 2.3.5 3 3.3 5.8 6.3 6.2 1.1.1 2-.5 2.2-1.4l-2.2-1.3-1 1c-1.3-.6-2.3-1.6-2.9-2.9l1-1z"/></svg><span id="zapt">Chamar no WhatsApp</span></a></div>
+<div class="barra" id="barra"><button class="so" id="so" hidden>Só a escultura</button><button class="ok" id="segue" hidden></button><a class="zap" id="zap" href="https://wa.me/554788715264"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.3a8.7 8.7 0 1 1 3.2 3z"/><path fill="currentColor" d="M9.2 7.5c-.8.3-1.4 1.2-1.2 2.3.5 3 3.3 5.8 6.3 6.2 1.1.1 2-.5 2.2-1.4l-2.2-1.3-1 1c-1.3-.6-2.3-1.6-2.9-2.9l1-1z"/></svg><span id="zapt">Chamar no WhatsApp</span></a></div>
 <script>{
 /* ====== EDITE AQUI ====== */
 const LINKS = {
@@ -164,9 +184,9 @@ const LINKS = {
   tiktok:    '',             // sem o @. Vazio não aparece
   shopee:    'https://shopee.com.br/siloe3d' // vazio não aparece
 };
-const BICHOS = [   // [botão, como entra na mensagem, emoji]
-  ['Cachorro','do meu cachorro','🐶'], ['Gato','do meu gato','🐱'], ['Coelho','do meu coelho','🐰'],
-  ['Cavalo','do meu cavalo','🐴'], ['Tartaruga','da minha tartaruga','🐢'], ['Outro','do meu pet','🐾']
+const BICHOS = [   // [botão, como entra na mensagem, emoji, começo do arquivo da foto]
+  ['Cachorro','do meu cachorro','🐶',''], ['Gato','do meu gato','🐱','gato-'], ['Coelho','do meu coelho','🐰','coelho-'],
+  ['Cavalo','do meu cavalo','🐴','cavalo-'], ['Tartaruga','da minha tartaruga','🐢','tartaruga-'], ['Outro','do meu pet','🐾','amostra-']
 ];
 // Quem toca em Outro escreve o bicho, e o emoji sai daqui: vale o primeiro da lista que bater com o começo de uma palavra, sem acento. Sem par: 🐾
 const EMOJIS = [
@@ -190,12 +210,27 @@ const CORES = [   // [botão, como entra na mensagem, bolinha, final do arquivo]
   ['Bege','bege','#f4e5ce','bege'], ['Azul-bebê','azul-bebê','#a9dcee','azulbebe'], ['Branco','branca','#fbfaf7','branco'],
   ['Preto','preta','#1c1b1a','preto'], ['Verde','verde','#27b573','verde']
 ];
-// Para levar junto, no máximo 4. Vazio tira o passo da conversa. O primeiro aparece logo; os outros, só em "Ver itens para o dia a dia". letra: onde o nome aparece na foto (900x675)
+// Para levar junto, no máximo 4 por pet (pet: a posição em BICHOS; sem pet, é do cachorro). Vazio tira o passo da conversa. O primeiro aparece logo; os outros, só em "Ver itens para o dia a dia". letra: onde o nome aparece na foto (900x675)
 const JUNTO = [
-  {nome:'Chaveiro', msg:'o chaveiro', dor:'O nome dele sempre com você.', img:'img/chaveiro.webp', letra:{tam:80, larg:330, cor:'#fff', giro:'translate(450 546)'}},
+  {nome:'Chaveiro', msg:'o chaveiro', dor:'O nome sempre com você.', img:'img/chaveiro.webp', letra:{tam:80, larg:330, cor:'#fff', giro:'translate(450 546)'}},
   {nome:'Suporte para o pote', msg:'o suporte para o pote', dor:'Só o suporte: serve para o pote que você já tem.', img:'img/suporte.webp', letra:{tam:58, larg:226, cor:'#1c1b1a', giro:'translate(450 487)'}},
   {nome:'Gancho para a guia', msg:'o gancho para a guia', dor:'Guia e coleira sempre no lugar, perto da porta.', img:'img/gancho.webp', letra:{tam:56, larg:350, cor:'#fff', giro:'translate(449 332)'}},
-  {nome:'Porta-saquinho', msg:'o porta-saquinho', dor:'Vai preso na guia. Nunca mais falta no passeio.', img:'img/saquinho.webp', letra:{tam:66, larg:262, cor:'#b9e9f0', giro:'translate(449 408)'}}
+  {nome:'Porta-saquinho', msg:'o porta-saquinho', dor:'Vai preso na guia. Nunca mais falta no passeio.', img:'img/saquinho.webp', letra:{tam:66, larg:262, cor:'#3f241a', giro:'translate(449 408)'}},
+  {pet:1, nome:'Chaveiro', msg:'o chaveiro', dor:'O nome sempre com você.', img:'img/gato-chaveiro.webp', letra:{tam:76, larg:300, cor:'#fff', giro:'translate(449 504)'}},
+  {pet:1, nome:'Suporte para o pote', msg:'o suporte para o pote', dor:'Levanta o pote do chão. Serve para o pote que você já tem.', img:'img/gato-suporte.webp', letra:{tam:72, larg:250, cor:'#3f241a', giro:'translate(446 470)'}},
+  {pet:1, nome:'Suporte para a pá', msg:'o suporte para a pá de areia', dor:'A pá da areia guardada em pé, do lado da caixa.', img:'img/gato-pa.webp', letra:{tam:38, larg:112, cor:'#3f241a', giro:'translate(369 502)'}},
+  {pet:1, nome:'Gancho dos brinquedos', msg:'o gancho dos brinquedos', dor:'Varinha e coleira no lugar, fora do meio da sala.', img:'img/gato-gancho.webp', letra:{tam:70, larg:300, cor:'#fff', giro:'translate(449 357)'}},
+  {pet:2, nome:'Chaveiro', msg:'o chaveiro', dor:'O nome sempre com você.', img:'img/coelho-chaveiro.webp', letra:{tam:76, larg:310, cor:'#fff', giro:'translate(449 538)'}},
+  {pet:2, nome:'Porta-feno', msg:'o porta-feno', dor:'O feno fica na grade, e não espalhado pelo chão.', img:'img/coelho-feno.webp', letra:{tam:46, larg:160, cor:'#3f241a', giro:'translate(437 392)'}},
+  {pet:2, nome:'Base para o pote', msg:'a base para o pote', dor:'Base larga, para o pote ficar firme no lugar.', img:'img/coelho-suporte.webp', letra:{tam:48, larg:180, cor:'#3f241a', giro:'translate(449 528)'}},
+  {pet:2, nome:'Plaquinha do cantinho', msg:'a plaquinha do cantinho', dor:'O nome na grade do cantinho.', img:'img/coelho-placa.webp', letra:{tam:110, larg:450, cor:'#fff', giro:'translate(449 460)'}},
+  {pet:3, nome:'Chaveiro', msg:'o chaveiro', dor:'O nome sempre com você.', img:'img/cavalo-chaveiro.webp', letra:{tam:64, larg:270, cor:'#fff', giro:'translate(449 551)'}},
+  {pet:3, nome:'Gancho do cabresto', msg:'o gancho do cabresto', dor:'Cabresto e guia pendurados, sempre à mão.', img:'img/cavalo-gancho.webp', letra:{tam:74, larg:310, cor:'#fff', giro:'translate(449 362)'}},
+  {pet:3, nome:'Placa da baia', msg:'a placa da baia', dor:'O nome na porta da baia.', img:'img/cavalo-placa.webp', letra:{tam:96, larg:350, cor:'#fff', giro:'translate(540 461)'}},
+  {pet:3, nome:'Porta-escovas', msg:'o porta-escovas', dor:'Escova, pente e limpador de casco juntos.', img:'img/cavalo-escovas.webp', letra:{tam:76, larg:290, cor:'#3f241a', giro:'translate(449 484)'}},
+  {pet:4, nome:'Chaveiro', msg:'o chaveiro', dor:'O nome sempre com você.', img:'img/tartaruga-chaveiro.webp', letra:{tam:76, larg:320, cor:'#fff', giro:'translate(449 535)'}},
+  {pet:4, nome:'Base para o prato', msg:'a base para o prato', dor:'Baixinha, para o prato raso não escorregar.', img:'img/tartaruga-suporte.webp', letra:{tam:54, larg:220, cor:'#3f241a', giro:'translate(446 513)'}},
+  {pet:4, nome:'Plaquinha do cantinho', msg:'a plaquinha do cantinho', dor:'O nome no cantinho do quintal.', img:'img/tartaruga-placa.webp', letra:{tam:100, larg:410, cor:'#fff', giro:'translate(446 388)'}}
 ];
 // Só foto real. Vazio não aparece no site
 const PROVA = [['','A foto do Bolinha'], ['','A escultura dele'], ['','Na mão, para ver o tamanho'], ['','Na impressora']];
@@ -206,13 +241,21 @@ document.body.classList.toggle('previa', PREVIA);
 const $ = i => document.getElementById(i);
 const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const vazio = () => ({passo:0, bicho:-1, qual:'', nome:'', estilo:-1, cor:0, junto:[], pessoa:''});
+const vazio = () => ({passo:0, bicho:-1, qual:'', nome:'', estilo:-1, cor:0, junto:[], algo:false, aviso:false, pessoa:'', cidade:'', presente:false, quando:''});
 let r = vazio(), foco = false;   // foco: só a conversa na tela
-const FIM = JUNTO.length ? 5 : 4;
-// as fotos dos extras são de cachorro: os outros bichos pulam o passo 3
-const semExtras = () => JUNTO.length > 0 && r.bicho >= 0 && (r.qual ? emojiDe(r.qual) : BICHOS[r.bicho][2]) !== '🐶';
-const pula = () => { if (semExtras()) { r.junto = []; if (r.passo === 3) r.passo = 4; } };
-const peca = (i, c = r.cor) => `img/${ESTILOS[Math.max(i, 0)][2]}-${CORES[c][3]}.webp`;
+const FIM = 5;
+const bichoDe = () => r.qual ? BICHOS.find(b => b[2] === emojiDe(r.qual)) || BICHOS[5] : BICHOS[r.bicho] || BICHOS[0];
+// cada pet tem os seus itens. Quem não tem ("Outro") pode pedir "um item com o nome" (r.algo)
+const doPet = () => JUNTO.filter(o => BICHOS[o.pet || 0] === bichoDe());
+const escolhidos = () => doPet().filter(o => r.junto.includes(JUNTO.indexOf(o)));
+const semExtras = () => !doPet().length;
+const itens = () => semExtras() ? r.algo ? ['Um item com o nome do pet'] : [] : escolhidos().map(o => o.nome);
+const seuPet = () => bichoDe() === BICHOS[5] || r.bicho < 0 ? 'seu pet' : bichoDe()[1].replace('do meu', 'seu').replace('da minha', 'sua');
+const cena = () => bichoDe() === BICHOS[5] ? '' : bichoDe() === BICHOS[0] ? 'img/encontro.webp' : `img/${bichoDe()[3]}cena.webp`;
+const peca = (i, c = r.cor) => `img/${bichoDe()[3]}${ESTILOS[Math.max(i, 0)][2]}-${CORES[c][3]}.webp`;
+/* guarda as respostas no aparelho por 1 dia, para quem recarrega ou vai na Shopee e volta */
+const guarda = () => { try { if (r.bicho < 0) localStorage.removeItem('siloe'); else localStorage.siloe = JSON.stringify({em:Date.now(), r}); } catch {} };
+const guardado = () => { try { const g = JSON.parse(localStorage.siloe), q = {...vazio(), ...g.r}; return Date.now() - g.em < 864e5 && BICHOS[q.bicho] && CORES[q.cor] && q.passo <= FIM && q.junto.every(i => JUNTO[i]) ? q : null; } catch { return null; } };
 const lista = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a.at(-1);
 
 /* esqueleto sai quando a imagem chega */
@@ -222,33 +265,36 @@ document.addEventListener('load', chegou, true); document.addEventListener('erro
 document.addEventListener('pointerdown', ev => { const b = ev.target.closest('button,a,summary'); if (!b) return; b.classList.add('toque'); setTimeout(() => b.classList.remove('toque'), 160); }, {passive:true});
 document.addEventListener('touchstart', () => {}, {passive:true});
 /* adianta as fotos do próximo passo */
-addEventListener('load', () => setTimeout(() => [...CORES.flatMap((c, j) => ESTILOS.map((e, i) => peca(i, j))), ...JUNTO.map(o => o.img)].forEach(u => { new Image().src = u; }), 600));
+const adianta = () => [...CORES.flatMap((c, j) => ESTILOS.map((e, i) => peca(i, j))), ...doPet().map(o => o.img), cena()].filter(Boolean).forEach(u => { new Image().src = u; });
+addEventListener('load', () => setTimeout(adianta, 600));
 
 /* a mensagem se escreve com as respostas */
 const mensagem = () => {   // *negrito* é a marca do WhatsApp
-  const b = BICHOS[r.bicho], qual = r.qual.replace(/\*/g, '').toLocaleLowerCase('pt-BR'), nome = r.nome.replace(/\*/g, ''), pessoa = r.pessoa.replace(/\*/g, '');
+  const limpo = v => v.replace(/\*/g, ''), qual = limpo(r.qual).toLocaleLowerCase('pt-BR'), nome = limpo(r.nome), pessoa = limpo(r.pessoa), cidade = limpo(r.cidade), quando = limpo(r.quando), junto = itens();
+  const dono = r.presente ? (BICHOS[r.bicho]?.[1] || 'do meu pet').replace('do meu', 'de um').replace('da minha', 'de uma') : BICHOS[r.bicho]?.[1] || 'do meu pet';
   const pedido = [nome && `🏷️ Nome: *${nome}*`, r.estilo >= 0 && `✨ Estilo: *${ESTILOS[r.estilo][0]}*`, r.estilo >= 0 && `🎨 Cor: *${CORES[r.cor][0]}*`].filter(Boolean);
   return [
-    'Oi, Siloé 3D! 👋' + (pessoa ? `\nMeu nome é *${pessoa}*.` : ''),
-    [`${qual ? emojiDe(qual) : b?.[2] || '🐾'} Quero a miniatura ${b?.[1] || 'do meu pet'}${qual && ` (${qual})`}` + (pedido.length ? ':' : '.'), ...pedido].join('\n'),
-    r.junto.length && ['🎁 Quero levar junto:', ...r.junto.map(i => '• ' + JUNTO[i].nome)].join('\n'),
-    '📸 Posso mandar as fotos por aqui?'
+    ['Oi, Siloé 3D! 👋', pessoa && `Meu nome é *${pessoa}*.`, cidade && `📍 Sou de *${cidade}*.`].filter(Boolean).join('\n'),
+    [`${qual ? emojiDe(qual) : BICHOS[r.bicho]?.[2] || '🐾'} Quero a miniatura ${dono}${qual && ` (${qual})`}` + (pedido.length ? ':' : '.'), ...pedido].join('\n'),
+    r.presente && '🎁 É presente' + (quando ? `, para *${quando}*.` : '.'),
+    junto.length && ['💛 Tenho interesse também em:', ...junto.map(n => '• ' + n)].join('\n'),
+    '📸 Vou mandar as fotos por aqui. Pode me mostrar como fica?'
   ].filter(Boolean).join('\n\n');
 };
 const falar = () => {
-  const m = mensagem();
+  const m = mensagem(), junto = itens(); guarda();
   const ativo = edita >= 0 ? edita : r.passo, fim = ativo === FIM, corpo = document.body.classList;
   corpo.toggle('fim', fim && foco); corpo.toggle('foco', !fim && foco); $('sair').hidden = !foco;
   $('zapt').innerHTML = fim ? 'Clique aqui para enviar<small>Sua mensagem já está pronta</small>' : 'Clique aqui e fale no WhatsApp';
   document.querySelectorAll('.zapmsg').forEach(e => e.innerHTML = esc(m).replace(/\*([^*\n]+)\*/g, '<b>$1</b>'));
   $('zap').href = 'https://wa.me/' + LINKS.whatsapp + '?text=' + encodeURIComponent(m);
   $('zap').classList.toggle('pronto', fim);
-  const escolhe = ativo === 2 || JUNTO.length && ativo === 3, segue = foco ? escolhe : r.passo > 0 && !fim;
-  $('barra').classList.toggle('segue', segue); $('segue').hidden = !segue;
-  $('segue').textContent = foco ? (ativo === 2 ? 'Seguir com ' + ESTILOS[Math.max(r.estilo, 0)][1] + ' ' + CORES[r.cor][0].toLowerCase() : !r.junto.length ? 'Seguir só com a escultura' : r.junto.length === 1 ? 'Seguir com ' + JUNTO[r.junto[0]].msg : 'Seguir com ' + r.junto.length + ' extras') : 'Continuar com ' + (r.nome || 'a conversa');
-  const p = Math.min(r.passo, FIM), ok = [r.bicho >= 0 && p > 0 && (r.qual || BICHOS[r.bicho][0]), p > 1 && r.nome, p > 2 && ESTILOS[r.estilo][0] + ' ' + CORES[r.cor][0].toLowerCase(), p > 3 && r.junto.length && 'Mais ' + r.junto.length].filter(Boolean);
-  $('onde').textContent = p < FIM ? 'Passo ' + (p + 1 - (p > 3 && semExtras())) + ' de ' + (FIM - semExtras()) : 'Mensagem pronta'; $('feito').textContent = ok.map(x => x.replace(/ /g, '\u00a0') + '\u00a0✓').join(' · '); $('anda').style.width = p / FIM * 100 + '%';
-  document.querySelectorAll('.foto text').forEach(t => { t.textContent = (r.nome || 'Bolinha').toUpperCase(); t.setAttribute('font-size', t.dataset.t); const w = t.getComputedTextLength(); if (w > t.dataset.l) t.setAttribute('font-size', t.dataset.t * t.dataset.l / w); });
+  const escolhe = ativo === 2 || ativo === 3, segue = foco ? escolhe : r.passo > 0 && !fim;
+  $('barra').classList.toggle('segue', segue); $('segue').hidden = !segue; $('so').hidden = !(foco && ativo === 3 && junto.length); $('zera').hidden = r.bicho < 0;
+  $('segue').textContent = foco ? (ativo === 2 ? 'Seguir com ' + ESTILOS[Math.max(r.estilo, 0)][1] + ' ' + CORES[r.cor][0].toLowerCase() : !junto.length ? 'Seguir só com a escultura' : junto.length === 1 ? 'Seguir com 1 item' : 'Seguir com ' + junto.length + ' itens') : 'Continuar com ' + (r.nome || 'a conversa');
+  const p = Math.min(r.passo, FIM), ok = [r.bicho >= 0 && p > 0 && (r.qual || BICHOS[r.bicho][0]), p > 1 && r.nome, p > 2 && ESTILOS[r.estilo][0] + ' ' + CORES[r.cor][0].toLowerCase(), p > 3 && junto.length && 'Mais ' + junto.length].filter(Boolean);
+  $('onde').textContent = p < FIM ? 'Passo ' + (p + 1) + ' de ' + FIM : 'Mensagem pronta'; $('feito').textContent = ok.map(x => x.replace(/ /g, '\u00a0') + '\u00a0✓').join(' · '); $('anda').style.width = Math.min(p + 1, FIM) / FIM * 100 + '%';
+  document.querySelectorAll('.foto text').forEach(t => { t.textContent = (r.nome || 'Nome do seu pet').toUpperCase(); t.setAttribute('font-size', t.dataset.t); const w = t.getComputedTextLength(); if (w > t.dataset.l) t.setAttribute('font-size', t.dataset.t * t.dataset.l / w); });
   document.body.style.setProperty('--barra', $('barra').offsetHeight + 'px');
 };
 
@@ -258,8 +304,7 @@ const V = {a:[0,0],b:[36,0],c:[64,0],d:[100,0],e:[0,54],f:[31,45],g:[70,55],h:[1
 const FORMA = ['abfe','bcgf','cdhg','efji','fgkj','ghlk'];
 const LINHA = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 54L31 45L70 55L100 45M36 0L31 45L39 100M64 0L70 55L62 100"/></svg>';
 const mancha = ([n], i) => { const q = [...FORMA[i]].map(k => V[k]), meio = e => q.reduce((s, p) => s + p[e], 0) / 4;
-  return `<button data-bicho="${i}" style="--c:${COR[i][0]};--t:${COR[i][1]};--f:polygon(${q.map(p => p[0] + '% ' + p[1] + '%').join(',')});--x:${meio(0)}%;--y:${meio(1)}%"><span>${n}</span></button>`; };
-const cor = i => `style="--c:${COR[i][0]};--t:${COR[i][1]}"`;
+  return `<button data-bicho="${i}" aria-pressed="${i === r.bicho}" style="--c:${COR[i][0]};--t:${COR[i][1]};--f:polygon(${q.map(p => p[0] + '% ' + p[1] + '%').join(',')});--x:${meio(0)}%;--y:${meio(1)}%"><span>${n}</span></button>`; };
 /* aceita do jeito que vier: tira espaços e acerta as maiúsculas de cada palavra */
 const MIUDAS = ['de','da','do','das','dos','e'];
 const arruma = v => v.normalize('NFC').replace(/[\s\u200b\u00a0]+/g, ' ').replace(/^[\s.,;:!?]+|[\s.,;:!?]+$/g, '').split(' ').map((w, i) => {
@@ -270,55 +315,77 @@ const arruma = v => v.normalize('NFC').replace(/[\s\u200b\u00a0]+/g, ' ').replac
 const dica = (id, cru) => { const v = arruma(cru); return id === 'qual' ? [v ? emojiDe(v) + ' ' + v : 'Pode ser qualquer bicho. Se preferir, toque em Pular.', v ? 1 : 0] : v ? [v === cru ? '✓ ' + v : '✓ Vai na mensagem como ' + v, 1] : cru ? ['Ainda está vazio. Escreva o nome ou toque em Pular.', 0] : ['Escreva do seu jeito. Se preferir, toque em Pular.', 0]; };
 const campo = (id, rot, ex, v, comp) => { const [d, bom] = dica(id, v); return `<form class="campo op" data-campo="${id}" novalidate><input maxlength="30" autocomplete="${comp}" autocapitalize="words" enterkeyhint="send" aria-label="${rot}" aria-describedby="d-${id}" placeholder="${ex}" value="${esc(v)}"><button class="ok">${bom ? 'Enviar' : 'Pular'}</button></form><p class="dica op${bom ? ' bom' : ''}" id="d-${id}" aria-live="polite">${esc(d)}</p>`; };
 const nomeOu = o => r.nome ? '<strong>' + esc(r.nome) + '</strong>' : o;
-const extra = o => { const i = JUNTO.indexOf(o), on = r.junto.includes(i); return `<button data-junto="${i}" aria-pressed="${on}" ${cor(on ? 0 : 3)}>${foto(o)}<b>${o.nome}</b><span class="dor">${o.dor}</span></button>`; };
+const extra = o => { const i = JUNTO.indexOf(o), on = r.junto.includes(i); return `<button data-junto="${i}" aria-pressed="${on}">${foto(o)}<b>${o.nome}</b><span class="dor">${o.dor}</span></button>`; };
 const ET = [
-  {fala:() => ['?Oi! Quem você quer eternizar?'], op:() => `<div class="manchas op">${BICHOS.map(mancha).join('')}${LINHA}</div>`, eu:() => r.qual || BICHOS[r.bicho][0]},
-  {fala:() => ['Vai ser um carinho fazer essa peça.', '?Como é o nome?'], op:() => campo('nome', 'Nome do pet', 'Escreva o nome dele', r.nome, 'off'), eu:() => r.nome || 'Depois eu conto'},
-  {fala:() => [r.nome ? nomeOu() + '! Adorei o nome.' : 'Sem problema!', '?Qual estilo combina mais?'], op:() => `<div class="par op">${ESTILOS.map(([n], i) => `<button data-estilo="${i}" aria-pressed="${i === Math.max(r.estilo, 0)}" ${cor(i)}><span class="palco esq" ><img data-est="${i}" src="${peca(i)}" alt=""></span><b>${n}${i === Math.max(r.estilo, 0) ? '<span class="marca2">✓</span>' : ''}</b></button>`).join('')}</div>${cores()}`, eu:() => ESTILOS[r.estilo][0] + ', ' + CORES[r.cor][0].toLowerCase()},
-  ...(JUNTO.length ? [{fala:() => ['Boa escolha!', '?Quer um chaveiro com o nome também?'], op:() => { const todos = r.junto.some(i => i > 0); return `<div class="par op">${JUNTO.slice(0, todos ? 4 : 1).map(extra).join('')}</div>${todos ? '' : '<button class="pular op" data-tudo="1">Ver itens para o dia a dia</button>'}`; }, eu:() => r.junto.length ? 'Quero ' + lista(r.junto.map(i => JUNTO[i].msg)) : 'Só a escultura'}] : []),
-  {fala:() => ['A gente vai cuidar de cada detalhe.', '?E você, como se chama?'], op:() => campo('pessoa', 'Seu nome', 'Escreva seu nome', r.pessoa, 'given-name'), eu:() => r.pessoa || 'Falo lá no WhatsApp'},
-  {fala:() => [(r.pessoa ? 'Prazer, <strong>' + esc(r.pessoa) + '</strong>! ' : 'Combinado! ') + 'Sua mensagem está pronta:', '%', '=', 'É presente, tem data ou são dois pets? Conte na conversa.', '?Falta só enviar. Clique no botão verde.'], op:() => '<button class="pular op" data-novo="1">Começar de novo</button><p class="mais-abaixo op">Role para baixo para ver como funciona ↓</p>'}
+  {fala:() => ['?Oi! Quem você quer eternizar?'], op:() => `<div class="manchas op">${BICHOS.map(mancha).join('')}${LINHA}</div><p class="dica op">Para quem está com você e para quem deixou saudade.</p>`, eu:() => r.qual || BICHOS[r.bicho][0]},
+  {fala:() => ['Vai ser um carinho fazer essa peça.', cena() && '@', '?Como é o nome?'], op:() => campo('nome', 'Nome do pet', 'Escreva o nome', r.nome, 'off'), eu:() => r.nome || 'Depois eu conto'},
+  {fala:() => [r.nome ? nomeOu() + '! Adorei o nome.' : 'Sem problema!', bichoDe() === BICHOS[5] && 'Aqui é uma amostra do acabamento. A sua peça tem a forma do seu pet.', '?Qual estilo combina mais?'], op:() => `<div class="par op">${ESTILOS.map(([n], i) => `<button data-estilo="${i}" aria-pressed="${i === Math.max(r.estilo, 0)}"><span class="palco esq"><img data-est="${i}" src="${peca(i)}" alt=""></span><b>${n}</b></button>`).join('')}</div>${cores()}`, eu:() => ESTILOS[r.estilo][0] + ', ' + CORES[r.cor][0].toLowerCase()},
+  {fala:() => semExtras() ? ['Boa escolha!', '?Quer também um item com o nome?'] : ['Boa escolha!', '?Quer um chaveiro com o nome também?'],
+    op:() => { if (semExtras()) return `<button class="item op" data-algo="1" aria-pressed="${r.algo}"><b>Quero um item com o nome</b>Ainda não temos itens prontos para esse bicho. A gente vê na conversa o que dá para fazer.</button>`;
+      const todos = escolhidos().some(o => o !== doPet()[0]); return `<div class="par op">${doPet().slice(0, todos ? 4 : 1).map(extra).join('')}</div>${todos ? '' : '<button class="pular op" data-tudo="1">Ver itens para o dia a dia</button>'}<p class="dica op">Cores de exemplo. A gente combina na conversa.</p>`; },
+    eu:() => semExtras() ? r.algo ? 'Quero um item com o nome' : 'Só a escultura' : escolhidos().length ? 'Quero ' + lista(escolhidos().map(o => o.msg)) : 'Só a escultura'},
+  {fala:() => ['A gente vai cuidar de cada detalhe.', '?Agora conte um pouco de você.'], op:() => `<form class="ficha op" data-ficha="1" novalidate>
+    <label>Seu nome<input name="pessoa" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(r.pessoa)}"></label>
+    <label>Sua cidade<input name="cidade" maxlength="40" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next" value="${esc(r.cidade)}"></label>
+    <button type="button" class="item" data-presente="1" aria-pressed="${r.presente}"><b>É presente</b></button>
+    <label ${r.presente ? '' : 'hidden'}>Para quando?<input name="quando" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="Ex.: 14 de fevereiro" value="${esc(r.quando)}"></label>
+    <p class="dica">Tudo aqui é opcional.</p><button class="ok cheio">Ver minha mensagem</button></form>`,
+    eu:() => [r.pessoa, r.cidade, r.presente && 'É presente' + (r.quando && ', para ' + r.quando)].filter(Boolean).join(' · ') || 'Falo lá no WhatsApp'},
+  {fala:() => [(r.pessoa ? 'Prazer, <strong>' + esc(r.pessoa) + '</strong>! ' : 'Combinado! ') + 'Sua mensagem está pronta:', '%', '=', 'São dois pets, ou só tem foto antiga? Conte na conversa e mande o que você tem, no seu tempo.', 'O valor vem na conversa, depois da prévia. Mandar a mensagem não é compromisso de compra.', '?Falta só enviar. Clique no botão verde.'], op:() => '<button class="pular op" data-novo="1">Começar de novo</button><p class="mais-abaixo op">Role para baixo para ver como funciona ↓</p>'}
 ];
 const cores = () => `<div class="cores op" role="group" aria-label="Cor da escultura">${CORES.map((c, i) => `<button data-cor="${i}" aria-pressed="${i === r.cor}"><i style="background:${c[2]}"></i>${c[0]}</button>`).join('')}</div>`;
 const foto = o => `<span class="foto esq"><img src="${o.img}" alt="">${o.letra ? `<svg viewBox="0 0 900 675" aria-hidden="true"><g transform="${o.letra.giro}"><text fill="${o.letra.cor}" data-l="${o.letra.larg}" data-t="${o.letra.tam}" text-anchor="middle"></text></g></svg>` : ''}</span>`;
 const marca = (q, f) => document.querySelectorAll(q).forEach(f);
 const pintar = () => { marca('img[data-est]', e => { e.src = peca(+e.dataset.est); }); marca('[data-cor]', e => e.setAttribute('aria-pressed', +e.dataset.cor === r.cor)); marca('[data-estilo]', e => e.setAttribute('aria-pressed', +e.dataset.estilo === Math.max(r.estilo, 0))); falar(); };
-const oferta = () => `<div class="vai novo"><span class="palco esq"><img src="${peca(r.estilo)}" alt=""></span><div><h3>Vamos eternizar ${r.nome ? esc(r.nome) : 'o seu pet'}</h3><p>Você vê a prévia e aprova antes de a gente imprimir.</p></div></div>`;
-const bolha = (t, i) => t === '%' ? oferta() : t === '=' ? '<p class="zapmsg novo"></p>' : `<p class="b novo${i ? '' : ' com'}${t[0] === '?' ? ' per' : ''}">${t[0] === '?' ? t.slice(1) : t}</p>`;
+const oferta = () => `<div class="vai novo"><span class="palco esq"><img src="${peca(r.estilo)}" alt=""></span><div><h3>Vamos eternizar ${r.nome ? esc(r.nome) : (seuPet()[2] === 'a' ? 'a ' : 'o ') + seuPet()}</h3><p>Você vê a prévia e aprova antes de a gente imprimir.</p></div></div>`;
+const bolha = (t, i) => t === '%' ? oferta() : t === '@' ? `<span class="cena novo"><img src="${cena()}" alt="Escultura branca ao lado de um pet de verdade"></span>` : t === '=' ? '<p class="zapmsg novo"></p>' : `<p class="b novo${i ? '' : ' com'}${t[0] === '?' ? ' per' : ''}">${t[0] === '?' ? t.slice(1) : t}</p>`;
 let edita = -1;   // etapa já respondida que está sendo trocada
 const abrir = (i, ver) => {
   const e = document.createElement('section'); e.className = 'et'; e.dataset.i = i;
-  e.innerHTML = ET[i].fala().map(bolha).join('') + `<div class="novo" style="display:contents">${ET[i].op()}</div>` + (i === edita ? '<button class="troca" data-manter="1">Deixar como estava</button>' : '');
+  e.innerHTML = [r.aviso && i === r.passo && 'Agora os itens são para ' + seuPet() + '. O que você tinha marcado fica guardado, se quiser voltar.', ...ET[i].fala()].filter(Boolean).map(bolha).join('') + `<div class="novo" style="display:contents">${ET[i].op()}</div>` + (i === edita ? '<button class="troca" data-manter="1">Deixar como estava</button>' : '');
   $('papo').append(e); falar();
   if (ver) mostrar(i);
 };
 /* leva até a pergunta e confere de novo, porque o teclado abrindo ou fechando interrompe a rolagem */
 let solta = () => {};
 const mostrar = i => { solta();
-  const e = $('papo').querySelector(`[data-i="${i}"]`), c = e.querySelector('input'), vv = window.visualViewport;
+  const e = $('papo').querySelector(`[data-i="${i}"]`), c = e.querySelector('input');
   const vai = suave => { if (e.isConnected) e.scrollIntoView({block:'start', behavior:suave ? 'smooth' : 'instant'}); };
   const confere = () => { if (e.isConnected && Math.abs(e.getBoundingClientRect().top - parseFloat(getComputedStyle(e).scrollMarginTop)) > 6) vai(); };
   const horas = (c ? [60, 200, 400, 700, 1100] : [700, 1100]).map(t => setTimeout(confere, t)), fim = setTimeout(() => solta(), 1500);
-  if (c) { addEventListener('resize', confere); vv?.addEventListener('resize', confere); }
   const para = () => solta(); addEventListener('touchmove', para, {passive:true}); addEventListener('wheel', para, {passive:true});
-  solta = () => { horas.forEach(clearTimeout); clearTimeout(fim); removeEventListener('resize', confere); vv?.removeEventListener('resize', confere); removeEventListener('touchmove', para); removeEventListener('wheel', para); solta = () => {}; };
-  vai(false); if (c) c.focus({preventScroll:true}); };
+  solta = () => { horas.forEach(clearTimeout); clearTimeout(fim); removeEventListener('touchmove', para); removeEventListener('wheel', para); solta = () => {}; };
+  vai(false); };
+/* teclado do celular aberto: deixa o campo e os botões dele no meio do espaço que sobrou */
+const teclado = () => { const c = document.activeElement, v = window.visualViewport; if (!v || !c.matches('#papo input') || !matchMedia('(pointer:coarse)').matches) return;
+  const q = (c.closest('.campo') || c).getBoundingClientRect(); scrollBy({top:q.top - v.offsetTop - Math.max(54, (v.height - q.height) / 2), behavior:'instant'}); };
+$('papo').addEventListener('focusin', ev => { if (ev.target.matches('input')) { solta(); [60, 350, 700].forEach(m => setTimeout(teclado, m)); } });
+window.visualViewport?.addEventListener('resize', teclado);
 const fechar = i => { const e = $('papo').querySelector(`[data-i="${i}"]`); e.querySelectorAll('.op').forEach(x => x.remove());
   e.insertAdjacentHTML('beforeend', `<p class="b eu novo">${esc(ET[i].eu())}</p><button class="troca" data-troca="${i}">Trocar</button>`); };
 $('segue').addEventListener('click', () => { if (!foco) { entrar(); montar(); mostrar(r.passo); return; } const i = edita >= 0 ? edita : r.passo; if (i === 2) r.estilo = Math.max(r.estilo, 0); seguir(i); });
 $('zap').addEventListener('click', () => { const z = $('zapt'); z.textContent = 'Abrindo o WhatsApp…'; setTimeout(falar, 2500); });
-const montar = () => { $('papo').classList.add('quieto'); $('papo').replaceChildren(); for (let i = 0; i <= r.passo; i++) { if (i === 3 && semExtras()) continue; abrir(i); if (i < r.passo && i !== edita) fechar(i); } falar(); };
+const montar = () => { $('papo').classList.add('quieto'); $('papo').replaceChildren(); for (let i = 0; i <= r.passo; i++) { abrir(i); if (i < r.passo && i !== edita) fechar(i); } falar(); };
 /* entra na conversa (o voltar do celular sai dela) e mostra a etapa atual */
 const lado = $('lado'), larga = matchMedia('(min-width:900px)');
+/* o site veste o pet escolhido: foto do topo, foto do lado (computador) e o texto. Cachorro fica com os vídeos */
+const vestir = () => { const c = r.bicho > 0 && bichoDe() !== BICHOS[0] ? cena() : '';
+  [['cenao', tr], ['ladoi', lado]].forEach(([i, v]) => { if (c) $(i).src = c; $(i).hidden = !c; v.hidden = !!c; });
+  $('cenao').parentNode.classList.toggle('vestido', !!c); $('dopet').textContent = (seuPet()[2] === 'a' ? 'da ' : 'do ') + seuPet(); };
 const entrar = () => { if (foco) return; foco = true; history.pushState({papo:1}, ''); if (larga.matches) { lado.src ||= 'ambientes.mp4'; if (!calmo) lado.play().catch(() => {}); } };
-const sairPapo = () => { foco = false; edita = -1; lado.pause(); montar(); scrollTo({top:0, behavior:'instant'}); vs[Math.max(at, 0)].play?.().catch(() => {}); };
+history.scrollRestoration = 'manual';   // a página mesma decide onde parar
+const sairPapo = () => { solta(); foco = false; edita = -1; lado.pause(); montar(); scrollTo({top:0, behavior:'instant'}); vs[Math.max(at, 0)].play?.().catch(() => {}); };
 $('sair').onclick = () => history.state?.papo ? history.back() : sairPapo();
 addEventListener('popstate', () => { if (foco) sairPapo(); });
-const seguir = i => { entrar(); edita = -1; if (i < r.passo) pula();
+const seguir = i => { entrar(); edita = -1;
+  r.aviso = i === 0 && r.junto.length > 0 && r.passo > 3 && r.junto.some(j => !doPet().includes(JUNTO[j])); if (i === 0) { adianta(); vestir(); }
   if (i < r.passo) { montar(); mostrar(r.passo); return; }
   if ($('papo').querySelector('[data-manter]')) montar();
-  $('papo').classList.remove('quieto'); fechar(r.passo); r.passo++; pula(); abrir(r.passo, true); };
+  $('papo').classList.remove('quieto'); fechar(r.passo); r.passo++; abrir(r.passo, true); };
 let antes;
+const zerar = () => { if (!confirm('Apagar as respostas e começar de novo?')) return; edita = -1; r = vazio(); vestir(); entrar(); montar(); mostrar(0); };
+$('zera').onclick = zerar;
+$('so').onclick = () => { r.junto = r.junto.filter(j => !doPet().includes(JUNTO[j])); r.algo = false; seguir(3); };
 $('papo').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset, i = +b.closest('.et').dataset.i;
   if (d.bicho) { r.bicho = +d.bicho; if (BICHOS[r.bicho][0] !== 'Outro') { r.qual = ''; seguir(i); return; }
@@ -326,15 +393,20 @@ $('papo').addEventListener('click', ev => {
   else if (d.bichos) { r.qual = ''; r.bicho = edita === 0 ? r.bicho : -1; montar(); mostrar(i); }
   else if (d.estilo) { r.estilo = +d.estilo; pintar(); }
   else if (d.cor) { r.cor = +d.cor; pintar(); }
-  else if (d.junto) { const j = +d.junto, on = !r.junto.includes(j); r.junto = on ? [...r.junto, j].sort() : r.junto.filter(x => x !== j); b.setAttribute('aria-pressed', on); b.style.cssText = `--c:${COR[on ? 0 : 3][0]};--t:${COR[on ? 0 : 3][1]}`; falar(); }
-  else if (d.tudo) { b.previousElementSibling.insertAdjacentHTML('beforeend', JUNTO.slice(1).map(extra).join('')); b.remove(); falar(); }
-  else if (d.novo) { edita = -1; r = {...vazio(), pessoa:r.pessoa}; entrar(); montar(); mostrar(0); }
+  else if (d.junto) { const j = +d.junto, on = !r.junto.includes(j); r.junto = on ? [...r.junto, j].sort() : r.junto.filter(x => x !== j); b.setAttribute('aria-pressed', on); falar(); }
+  else if (d.algo) { r.algo = !r.algo; b.setAttribute('aria-pressed', r.algo); falar(); }
+  else if (d.presente) { r.presente = !r.presente; b.setAttribute('aria-pressed', r.presente); b.nextElementSibling.hidden = !r.presente; if (!r.presente) r.quando = b.nextElementSibling.querySelector('input').value = ''; falar(); }
+  else if (d.tudo) { b.previousElementSibling.insertAdjacentHTML('beforeend', doPet().slice(1).map(extra).join('')); b.remove(); falar(); }
+  else if (d.novo) zerar();
   else if (d.troca) { antes = JSON.stringify(r); entrar(); edita = +d.troca; montar(); mostrar(edita); }
-  else if (d.manter) { r = JSON.parse(antes); edita = -1; montar(); mostrar(r.passo); }
+  else if (d.manter) { r = JSON.parse(antes); vestir(); edita = -1; montar(); mostrar(r.passo); }
 });
-$('papo').addEventListener('input', ev => { const f = ev.target.closest('[data-campo]'); if (!f) return; const c = f.dataset.campo, [d, bom] = dica(c, ev.target.value);
+$('papo').addEventListener('input', ev => { if (ev.target.name) { r[ev.target.name] = ev.target.name === 'quando' ? ev.target.value.trim() : arruma(ev.target.value); falar(); return; }
+  const f = ev.target.closest('[data-campo]'); if (!f) return; const c = f.dataset.campo, [d, bom] = dica(c, ev.target.value);
   r[c] = arruma(ev.target.value); f.querySelector('.ok').textContent = bom ? 'Enviar' : 'Pular'; const p = $('d-' + c); p.textContent = d; p.classList.toggle('bom', !!bom); falar(); });
-$('papo').addEventListener('submit', ev => { ev.preventDefault(); const c = ev.target.querySelector('input'); r[ev.target.dataset.campo] = arruma(c.value); c.blur(); seguir(+ev.target.closest('.et').dataset.i); });
+/* Enter passa para o próximo campo; no último, segue */
+$('papo').addEventListener('keydown', ev => { if (ev.key !== 'Enter' || !ev.target.name) return; const n = [...ev.target.form.querySelectorAll('input')].filter(c => c.offsetParent), p = n[n.indexOf(ev.target) + 1]; if (p) { ev.preventDefault(); p.focus(); } });
+$('papo').addEventListener('submit', ev => { ev.preventDefault(); const c = document.activeElement; if (ev.target.dataset.campo) r[ev.target.dataset.campo] = arruma(ev.target.querySelector('input').value); c.blur(); seguir(+ev.target.closest('.et').dataset.i); });
 
 /* fotos reais */
 const quadro = (f, l) => f ? `<span class="esq" style="display:block;height:100%"><img src="${f}" alt="${l}" loading="lazy"></span>` : '<span class="semfoto">Falta a foto real</span>';
@@ -378,7 +450,7 @@ addEventListener('resize', () => { tr.scrollLeft = at * tr.clientWidth; falar();
 /* mantém as respostas quando a página é atualizada */
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({v5:1, r}));
-const volta = d => { if (d?.v5 && d.r) r = {...vazio(), ...d.r}; montar(); document.fonts?.load('700 1em Montserrat').then(falar, falar); };
+const volta = d => { r = d?.v5 && d.r ? {...vazio(), ...d.r} : guardado() || r; vestir(); foco = r.passo > 0 && !!history.state?.papo; montar(); if (foco) mostrar(r.passo); document.fonts?.load('700 1em Montserrat').then(falar, falar); };
 hot?.ready ? hot.ready(volta) : volta();
 }</script>
 </body></html>
