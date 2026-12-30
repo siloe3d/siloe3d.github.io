@@ -215,7 +215,7 @@ const CORES = [   // [botão, como entra na mensagem, bolinha, final do arquivo]
   ['Bege','bege','#f4e5ce','bege'], ['Azul-bebê','azul-bebê','#a9dcee','azulbebe'], ['Branco','branca','#fbfaf7','branco'],
   ['Preto','preta','#1c1b1a','preto'], ['Verde','verde','#27b573','verde']
 ];
-// Para levar junto, no máximo 4 por pet (pet: a posição em BICHOS; sem pet, é do cachorro). Vazio tira o passo da conversa. O primeiro aparece logo; os outros, só em "Ver itens para o dia a dia". letra: onde o nome aparece na foto (900x675)
+// Para levar junto, no máximo 4 por pet (pet: a posição em BICHOS; sem pet, é do cachorro). Vazio tira o passo da conversa. Todos aparecem de uma vez (pedido do Davi, 30/12/2026). letra: onde o nome aparece na foto (900x675)
 const JUNTO = [
   {nome:'Chaveiro', msg:'o chaveiro', dor:'O nome sempre com você.', img:'img/chaveiro.webp', letra:{tam:80, larg:330, cor:'#fff', giro:'translate(450 546)'}},
   {nome:'Suporte para o pote', msg:'o suporte para o pote', dor:'Só o suporte: serve para o pote que você já tem.', img:'img/suporte.webp', letra:{tam:58, larg:226, cor:'#1c1b1a', giro:'translate(450 487)'}},
@@ -325,9 +325,9 @@ const ET = [
   {fala:() => ['?Oi! Quem você quer eternizar?'], op:() => `<div class="manchas op">${BICHOS.map(mancha).join('')}${LINHA}</div><p class="dica op">Para quem está com você e para quem deixou saudade.</p>`, eu:() => r.qual || BICHOS[r.bicho][0]},
   {fala:() => ['Vai ser um carinho fazer essa peça.', cena() && '@', '?Como é o nome?'], op:() => campo('nome', 'Nome do pet', 'Escreva o nome', r.nome, 'off'), eu:() => r.nome || 'Depois eu conto'},
   {fala:() => [r.nome ? nomeOu() + '! Adorei o nome.' : 'Sem problema!', bichoDe() === BICHOS[5] && 'Aqui é uma amostra do acabamento. A sua peça tem a forma do seu pet.', '?Qual estilo combina mais?'], op:() => `<div class="par op">${ESTILOS.map(([n], i) => `<button data-estilo="${i}" aria-pressed="${i === Math.max(r.estilo, 0)}"><span class="palco esq"><img data-est="${i}" src="${peca(i)}" alt=""></span><b>${n}</b></button>`).join('')}</div>${cores()}`, eu:() => ESTILOS[r.estilo][0] + ', ' + CORES[r.cor][0].toLowerCase()},
-  {fala:() => semExtras() ? ['Boa escolha!', '?Quer também um item com o nome?'] : ['Boa escolha!', '?Quer um chaveiro com o nome também?'],
+  {fala:() => semExtras() ? ['Boa escolha!', '?Quer também um item com o nome?'] : ['Boa escolha!', '?Quer levar algum destes com o nome também?'],
     op:() => { if (semExtras()) return `<button class="item op" data-algo="1" aria-pressed="${r.algo}"><b>Quero um item com o nome</b>Ainda não temos itens prontos para esse bicho. A gente vê na conversa o que dá para fazer.</button>`;
-      const todos = escolhidos().some(o => o !== doPet()[0]); return `<div class="par op">${doPet().slice(0, todos ? 4 : 1).map(extra).join('')}</div>${todos ? '' : '<button class="pular op" data-tudo="1">Ver itens para o dia a dia</button>'}<p class="dica op">Cores de exemplo. A gente combina na conversa.</p>`; },
+      return `<div class="par op">${doPet().map(extra).join('')}</div><p class="dica op">Cores de exemplo. A gente combina na conversa.</p>`; },
     eu:() => semExtras() ? r.algo ? 'Quero um item com o nome' : 'Só a escultura' : escolhidos().length ? 'Quero ' + lista(escolhidos().map(o => o.msg)) : 'Só a escultura'},
   {fala:() => ['A gente vai cuidar de cada detalhe.', '?Agora conte um pouco de você.'], op:() => `<form class="ficha op" data-ficha="1" novalidate>
     <label>Seu nome<input name="pessoa" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(r.pessoa)}"></label>
@@ -403,7 +403,6 @@ $('papo').addEventListener('click', ev => {
   else if (d.junto) { const j = +d.junto, on = !r.junto.includes(j); r.junto = on ? [...r.junto, j].sort() : r.junto.filter(x => x !== j); b.setAttribute('aria-pressed', on); falar(); }
   else if (d.algo) { r.algo = !r.algo; b.setAttribute('aria-pressed', r.algo); falar(); }
   else if (d.presente) { r.presente = !r.presente; b.setAttribute('aria-pressed', r.presente); b.nextElementSibling.hidden = !r.presente; if (!r.presente) r.quando = b.nextElementSibling.querySelector('input').value = ''; falar(); }
-  else if (d.tudo) { b.previousElementSibling.insertAdjacentHTML('beforeend', doPet().slice(1).map(extra).join('')); b.remove(); falar(); }
   else if (d.novo) zerar();
   else if (d.troca) { antes = JSON.stringify(r); entrar(); edita = +d.troca; montar(); mostrar(edita); }
   else if (d.manter) { r = JSON.parse(antes); vestir(); edita = -1; montar(); mostrar(r.passo); }
