@@ -6,7 +6,7 @@ window.Rastro = (() => {
   document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (loja && a && a.origin === location.origin && !a.search) a.search = '?p=' + loja; }, true);
   const chave = 'siloe_v' + loja; let v, t = 0, espera;
   try { v = JSON.parse(sessionStorage[chave]); } catch {}
-  v ||= {id:Array.from(crypto.getRandomValues(new Uint8Array(10)), b => b.toString(16).padStart(2, '0')).join(''), n:0, seg:0, loja, passo:0, tela:matchMedia('(min-width:900px)').matches ? 'computador' : 'celular'};
+  v = v || {id:Array.from(crypto.getRandomValues(new Uint8Array(10)), b => b.toString(16).padStart(2, '0')).join(''), n:0, seg:0, loja, passo:0, tela:matchMedia('(min-width:900px)').matches ? 'computador' : 'celular'};
   const conta = () => { const a = Date.now(); if (t) v.seg += (a - t) / 1000; t = document.hidden ? 0 : a; };
   const envia = () => { clearTimeout(espera); conta(); v.n++; try { sessionStorage[chave] = JSON.stringify(v); } catch {}
     if (!REGISTRO) return; const d = JSON.stringify({...v, seg:Math.round(v.seg)});

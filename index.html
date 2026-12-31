@@ -184,7 +184,7 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 <dialog id="refaz" aria-labelledby="refazt" aria-describedby="refazd"><div><i aria-hidden="true"></i><h2 id="refazt">Começar de novo?</h2><p id="refazd">O que você já escolheu vai ser apagado.</p><button class="ok" autofocus>Continuar como está</button><button class="troca" id="refazsim">Começar de novo</button></div></dialog>
 <script src="rastro.js"></script>
 <script>{  // se o rastro.js não carregar, o site segue sem ele
-window.Rastro ||= {loja:'', cod:'', anota() {}};
+window.Rastro = window.Rastro || {loja:'', cod:'', anota() {}};
 /* ====== EDITE AQUI ====== */
 const LINKS = {
   whatsapp:  '554788715264', // só números com 55 e DDD
@@ -264,7 +264,7 @@ const peca = (i, c = r.cor) => `img/${bichoDe()[3]}${ESTILOS[Math.max(i, 0)][2]}
 /* guarda as respostas no aparelho por 1 dia, para quem recarrega ou vai na Shopee e volta. Abriu outro link, começa do zero */
 const guarda = () => { try { if (r.bicho < 0) localStorage.removeItem('siloe'); else localStorage.siloe = JSON.stringify({em:Date.now(), p:Rastro.loja, r}); } catch {} };
 const guardado = () => { try { const g = JSON.parse(localStorage.siloe), q = {...vazio(), ...g.r}; return (g.p || '') === Rastro.loja && Date.now() - g.em < 864e5 && BICHOS[q.bicho] && CORES[q.cor] && q.passo <= FIM && q.junto.every(i => JUNTO[i]) ? q : null; } catch { return null; } };
-const lista = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a.at(-1);
+const lista = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
 
 /* esqueleto sai quando a imagem chega */
 const chegou = ev => { const e = ev.target.closest?.('.esq'); if (e && ev.target.tagName === 'IMG') { e.classList.remove('esq'); if (ev.type === 'error') e.classList.add('falhou'); } };
@@ -382,7 +382,7 @@ const lado = $('lado'), larga = matchMedia('(min-width:900px)');
 const vestir = () => { const c = r.bicho > 0 && bichoDe() !== BICHOS[0] ? cena() : '';
   [['cenao', tr], ['ladoi', lado]].forEach(([i, v]) => { if (c) $(i).src = c; $(i).hidden = !c; v.hidden = !!c; });
   $('cenao').parentNode.classList.toggle('vestido', !!c); $('dopet').textContent = (seuPet()[2] === 'a' ? 'da ' : 'do ') + seuPet(); };
-const entrar = () => { if (foco) return; foco = true; history.pushState({papo:1}, ''); if (larga.matches) { lado.src ||= 'ambientes.mp4'; if (!calmo) lado.play().catch(() => {}); } };
+const entrar = () => { if (foco) return; foco = true; history.pushState({papo:1}, ''); if (larga.matches) { lado.src = lado.src || 'ambientes.mp4'; if (!calmo) lado.play().catch(() => {}); } };
 history.scrollRestoration = 'manual';   // a página mesma decide onde parar
 const sairPapo = () => { solta(); foco = false; edita = -1; lado.pause(); montar(); scrollTo({top:0, behavior:'instant'}); vs[Math.max(at, 0)].play?.().catch(() => {}); };
 $('sair').onclick = () => history.state?.papo ? history.back() : sairPapo();
