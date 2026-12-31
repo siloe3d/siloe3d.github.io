@@ -164,6 +164,7 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 <details><summary>Como funciona a prévia? Posso pedir ajustes?</summary><p>Você manda as fotos, a gente modela e te mostra na conversa. Aí você diz o que quer ajustar, e a gente só imprime depois do seu ok.</p></details>
 <details><summary>Como fico sabendo o valor e como pago?</summary><p>O valor vem na conversa, depois da prévia. A forma de pagamento a gente também combina lá. Mandar a mensagem não é compromisso de compra.</p></details>
 <details><summary>Posso escolher a cor?</summary><p>A peça inteira fica em uma cor só, brilhosa, pensada para decorar a casa. As cores disponíveis a gente te mostra na conversa.</p></details>
+<details id="guarda" hidden><summary>O que o site guarda?</summary><p>As respostas da conversa, o tempo na página e o código do QR Code, para melhorar o site. Seu nome e seu WhatsApp, só se você escrever, para a gente continuar o atendimento. Quer apagar? É só pedir na conversa.</p></details>
 <details><summary>As imagens do site são de peças reais?</summary><p>Imagens ilustrativas, feitas com inteligência artificial. A prévia mostra como fica a sua.</p></details>
 <details><summary>Quais fotos ajudam mais?</summary><p>De frente e de lado, com luz boa e o corpo inteiro. Foto de celular serve.</p></details>
 <details><summary>Quanto tempo leva?</summary><p>O prazo a gente confirma na conversa, depois que você aprovar a prévia — assim ninguém promete data que não cumpre.</p></details>
@@ -181,7 +182,9 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 <section class="mais"><div class="lar"><h2>Conheça mais da Siloé</h2><div class="redes" id="redes"></div></div></section>
 <div class="barra" id="barra"><button class="so" id="so" hidden>Só a escultura</button><button class="ok" id="segue" hidden></button><a class="zap" id="zap" href="https://wa.me/554788715264"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.3a8.7 8.7 0 1 1 3.2 3z"/><path fill="currentColor" d="M9.2 7.5c-.8.3-1.4 1.2-1.2 2.3.5 3 3.3 5.8 6.3 6.2 1.1.1 2-.5 2.2-1.4l-2.2-1.3-1 1c-1.3-.6-2.3-1.6-2.9-2.9l1-1z"/></svg><span id="zapt">Chamar no WhatsApp</span></a></div>
 <dialog id="refaz" aria-labelledby="refazt" aria-describedby="refazd"><div><i aria-hidden="true"></i><h2 id="refazt">Começar de novo?</h2><p id="refazd">O que você já escolheu vai ser apagado.</p><button class="ok" autofocus>Continuar como está</button><button class="troca" id="refazsim">Começar de novo</button></div></dialog>
-<script>{
+<script src="rastro.js"></script>
+<script>{  // se o rastro.js não carregar, o site segue sem ele
+window.Rastro ||= {loja:'', cod:'', anota() {}};
 /* ====== EDITE AQUI ====== */
 const LINKS = {
   whatsapp:  '554788715264', // só números com 55 e DDD
@@ -246,7 +249,7 @@ document.body.classList.toggle('previa', PREVIA);
 const $ = i => document.getElementById(i);
 const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const vazio = () => ({passo:0, bicho:-1, qual:'', nome:'', estilo:-1, cor:0, junto:[], algo:false, aviso:false, pessoa:'', cidade:'', presente:false, quando:''});
+const vazio = () => ({passo:0, bicho:-1, qual:'', nome:'', estilo:-1, cor:0, junto:[], algo:false, aviso:false, pessoa:'', fone:'', cidade:'', presente:false, quando:''});
 let r = vazio(), foco = false;   // foco: só a conversa na tela
 const FIM = 5;
 const bichoDe = () => r.qual ? BICHOS.find(b => b[2] === emojiDe(r.qual)) || BICHOS[5] : BICHOS[r.bicho] || BICHOS[0];
@@ -258,9 +261,9 @@ const itens = () => semExtras() ? r.algo ? ['Um item com o nome do pet'] : [] : 
 const seuPet = () => bichoDe() === BICHOS[5] || r.bicho < 0 ? 'seu pet' : bichoDe()[1].replace('do meu', 'seu').replace('da minha', 'sua');
 const cena = () => bichoDe() === BICHOS[5] ? '' : bichoDe() === BICHOS[0] ? 'img/encontro.webp' : `img/${bichoDe()[3]}cena.webp`;
 const peca = (i, c = r.cor) => `img/${bichoDe()[3]}${ESTILOS[Math.max(i, 0)][2]}-${CORES[c][3]}.webp`;
-/* guarda as respostas no aparelho por 1 dia, para quem recarrega ou vai na Shopee e volta */
-const guarda = () => { try { if (r.bicho < 0) localStorage.removeItem('siloe'); else localStorage.siloe = JSON.stringify({em:Date.now(), r}); } catch {} };
-const guardado = () => { try { const g = JSON.parse(localStorage.siloe), q = {...vazio(), ...g.r}; return Date.now() - g.em < 864e5 && BICHOS[q.bicho] && CORES[q.cor] && q.passo <= FIM && q.junto.every(i => JUNTO[i]) ? q : null; } catch { return null; } };
+/* guarda as respostas no aparelho por 1 dia, para quem recarrega ou vai na Shopee e volta. Abriu outro link, começa do zero */
+const guarda = () => { try { if (r.bicho < 0) localStorage.removeItem('siloe'); else localStorage.siloe = JSON.stringify({em:Date.now(), p:Rastro.loja, r}); } catch {} };
+const guardado = () => { try { const g = JSON.parse(localStorage.siloe), q = {...vazio(), ...g.r}; return (g.p || '') === Rastro.loja && Date.now() - g.em < 864e5 && BICHOS[q.bicho] && CORES[q.cor] && q.passo <= FIM && q.junto.every(i => JUNTO[i]) ? q : null; } catch { return null; } };
 const lista = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a.at(-1);
 
 /* esqueleto sai quando a imagem chega */
@@ -284,8 +287,10 @@ const mensagem = () => {   // *negrito* é a marca do WhatsApp
     r.presente && '🎁 É presente' + (quando ? `, para *${quando}*.` : '.'),
     junto.length && ['💛 Tenho interesse também em:', ...junto.map(n => '• ' + n)].join('\n'),
     '📸 Vou mandar as fotos por aqui. Pode me mostrar como fica?'
-  ].filter(Boolean).join('\n\n');
+  ].filter(Boolean).join('\n\n') + Rastro.cod;
 };
+/* o que a pessoa já confirmou, para saber até onde ela foi */
+const anotar = (d, ja) => Rastro.anota({passo:r.passo, pet:r.bicho < 0 ? '' : r.qual || BICHOS[r.bicho][0], nome:r.nome, estilo:r.estilo < 0 ? '' : ESTILOS[r.estilo][0] + ' ' + CORES[r.cor][0].toLowerCase(), itens:itens().join(', '), ...(r.pessoa && {pessoa:r.pessoa}), ...(r.fone && {fone:r.fone}), cidade:r.cidade, presente:r.presente ? r.quando || 'sim' : '', ...d}, ja);
 const falar = () => {
   const m = mensagem(), junto = itens(); guarda();
   const ativo = edita >= 0 ? edita : r.passo, fim = ativo === FIM, corpo = document.body.classList;
@@ -369,7 +374,7 @@ window.visualViewport?.addEventListener('resize', teclado);
 const fechar = i => { const e = $('papo').querySelector(`[data-i="${i}"]`); e.querySelectorAll('.op').forEach(x => x.remove());
   e.insertAdjacentHTML('beforeend', `<p class="b eu novo">${esc(ET[i].eu())}</p><button class="troca" data-troca="${i}">Trocar</button>`); };
 $('segue').addEventListener('click', () => { if (!foco) { entrar(); montar(); mostrar(r.passo); return; } const i = edita >= 0 ? edita : r.passo; if (i === 2) r.estilo = Math.max(r.estilo, 0); seguir(i); });
-$('zap').addEventListener('click', () => { const z = $('zapt'); z.textContent = 'Abrindo o WhatsApp…'; setTimeout(falar, 2500); });
+$('zap').addEventListener('click', () => { anotar({enviou:true}, true); const z = $('zapt'); z.textContent = 'Abrindo o WhatsApp…'; setTimeout(falar, 2500); });
 const montar = () => { $('papo').classList.add('quieto'); $('papo').replaceChildren(); for (let i = 0; i <= r.passo; i++) { abrir(i); if (i < r.passo && i !== edita) fechar(i); } falar(); };
 /* entra na conversa (o voltar do celular sai dela) e mostra a etapa atual */
 const lado = $('lado'), larga = matchMedia('(min-width:900px)');
@@ -384,14 +389,15 @@ $('sair').onclick = () => history.state?.papo ? history.back() : sairPapo();
 addEventListener('popstate', () => { if (foco) sairPapo(); });
 const seguir = i => { entrar(); edita = -1;
   r.aviso = i === 0 && r.junto.length > 0 && r.passo > 3 && r.junto.some(j => !doPet().includes(JUNTO[j])); if (i === 0) { adianta(); vestir(); }
-  if (i < r.passo) { montar(); mostrar(r.passo); return; }
+  if (i < r.passo) { anotar(); montar(); mostrar(r.passo); return; }
   if ($('papo').querySelector('[data-manter]')) montar();
-  $('papo').classList.remove('quieto'); fechar(r.passo); r.passo++; abrir(r.passo, true); };
+  $('papo').classList.remove('quieto'); fechar(r.passo); r.passo++; anotar(); abrir(r.passo, true); };
 let antes;
 const zerar = () => $('refaz').showModal();
 $('refaz').onclick = e => { if (e.target === $('refaz') || e.target.closest('button')) $('refaz').close(); };
 $('refazsim').onclick = () => { edita = -1; r = vazio(); vestir(); entrar(); montar(); mostrar(0); };
 $('zera').onclick = zerar;
+$('guarda').hidden = !Rastro.liga;
 $('so').onclick = () => { r.junto = r.junto.filter(j => !doPet().includes(JUNTO[j])); r.algo = false; seguir(3); };
 $('papo').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset, i = +b.closest('.et').dataset.i;
@@ -403,16 +409,26 @@ $('papo').addEventListener('click', ev => {
   else if (d.junto) { const j = +d.junto, on = !r.junto.includes(j); r.junto = on ? [...r.junto, j].sort() : r.junto.filter(x => x !== j); b.setAttribute('aria-pressed', on); falar(); }
   else if (d.algo) { r.algo = !r.algo; b.setAttribute('aria-pressed', r.algo); falar(); }
   else if (d.presente) { r.presente = !r.presente; b.setAttribute('aria-pressed', r.presente); b.nextElementSibling.hidden = !r.presente; if (!r.presente) r.quando = b.nextElementSibling.querySelector('input').value = ''; falar(); }
+  else if (d.semcontato) seguir(i);
   else if (d.novo) zerar();
   else if (d.troca) { antes = JSON.stringify(r); entrar(); edita = +d.troca; montar(); mostrar(edita); }
   else if (d.manter) { r = JSON.parse(antes); vestir(); edita = -1; montar(); mostrar(r.passo); }
 });
-$('papo').addEventListener('input', ev => { if (ev.target.name) { r[ev.target.name] = ev.target.name === 'quando' ? ev.target.value.trim() : arruma(ev.target.value); falar(); return; }
+$('papo').addEventListener('input', ev => { if (ev.target.name === 'fone') return; if (ev.target.name) { r[ev.target.name] = ev.target.name === 'quando' ? ev.target.value.trim() : arruma(ev.target.value); falar(); return; }
   const f = ev.target.closest('[data-campo]'); if (!f) return; const c = f.dataset.campo, [d, bom] = dica(c, ev.target.value);
   r[c] = arruma(ev.target.value); f.querySelector('.ok').textContent = bom ? 'Enviar' : 'Pular'; const p = $('d-' + c); p.textContent = d; p.classList.toggle('bom', !!bom); falar(); });
 /* Enter passa para o próximo campo; no último, segue */
 $('papo').addEventListener('keydown', ev => { if (ev.key !== 'Enter' || !ev.target.name) return; const n = [...ev.target.form.querySelectorAll('input')].filter(c => c.offsetParent), p = n[n.indexOf(ev.target) + 1]; if (p) { ev.preventDefault(); p.focus(); } });
-$('papo').addEventListener('submit', ev => { ev.preventDefault(); const c = document.activeElement; if (ev.target.dataset.campo) r[ev.target.dataset.campo] = arruma(ev.target.querySelector('input').value); c.blur(); seguir(+ev.target.closest('.et').dataset.i); });
+/* contato logo no começo, sempre opcional: se a conversa parar no meio, dá para chamar a pessoa */
+const contato = f => { f.closest('.et').querySelector('.cena')?.remove(); f.nextElementSibling.remove(); f.outerHTML = `<p class="b eu op">${esc(r.nome || 'Depois eu conto')}</p><p class="b per op">E você, como se chama?</p><form class="ficha op" data-contato="1" novalidate>
+    <label>Seu nome<input name="pessoa" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(r.pessoa)}"></label>
+    <label>Seu WhatsApp, com DDD<input name="fone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" enterkeyhint="send" placeholder="47 99999-9999" aria-describedby="d-fone"></label>
+    <p class="dica" id="d-fone" aria-live="polite">Se a conversa parar no meio, a gente chama você por esse número para continuar. Só para isso.</p>
+    <button class="ok cheio">Continuar</button><button type="button" class="pular" data-semcontato="1">Prefiro não informar</button></form>`; mostrar(1); };
+$('papo').addEventListener('submit', ev => { ev.preventDefault(); const c = document.activeElement;
+  if (ev.target.dataset.contato) { const n = ev.target.fone.value.replace(/\D/g, '').replace(/^0+/, '').replace(/^55(?=\d{10,11}$)/, '');
+    if (n && !/^[1-9]{2}\d{8,9}$/.test(n)) { $('d-fone').textContent = 'Confira o número: DDD e mais 8 ou 9 números.'; ev.target.fone.focus(); return; } r.fone = n; r.pessoa = arruma(ev.target.pessoa.value); anotar({}, true); }
+  if (Rastro.liga && ev.target.dataset.campo === 'nome' && edita < 0 && !r.fone) { r.nome = arruma(ev.target.querySelector('input').value); anotar(); contato(ev.target); return; } if (ev.target.dataset.campo) r[ev.target.dataset.campo] = arruma(ev.target.querySelector('input').value); c.blur(); seguir(+ev.target.closest('.et').dataset.i); });
 
 /* fotos reais */
 const quadro = (f, l) => f ? `<span class="esq" style="display:block;height:100%"><img src="${f}" alt="${l}" loading="lazy"></span>` : '<span class="semfoto">Falta a foto real</span>';
