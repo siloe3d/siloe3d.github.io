@@ -255,7 +255,7 @@ const vazio = () => ({passo:0, bicho:-1, qual:'', nome:'', estilo:-1, cor:0, jun
 let r = vazio(), foco = false;   // foco: só a conversa na tela
 const FIM = 5;
 /* onde pedir o nome e o WhatsApp da pessoa: logo depois do nome do pet (T1) ou por último, antes da mensagem (T2). Sem registro, não pede */
-const CEDO = Rastro.loja === 'T1', TARDE = Rastro.liga && !CEDO, pula = i => i === 4 && !TARDE, TOTAL = TARDE ? 5 : 4;
+const CEDO = Rastro.loja !== 'T2', TARDE = Rastro.liga && !CEDO, pula = i => i === 4 && !TARDE, TOTAL = TARDE ? 5 : 4;
 const bichoDe = () => r.qual ? BICHOS.find(b => b[2] === emojiDe(r.qual)) || BICHOS[5] : BICHOS[r.bicho] || BICHOS[0];
 // cada pet tem os seus itens. Quem não tem ("Outro") pode pedir "um item com o nome" (r.algo)
 const doPet = () => JUNTO.filter(o => BICHOS[o.pet || 0] === bichoDe());
