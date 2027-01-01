@@ -109,13 +109,12 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 /* conversa: só ela na tela, até a mensagem ficar pronta */
 .abas{display:flex;margin-left:auto;padding:3px;border-radius:22px;background:var(--papo)}.abas a{display:grid;place-items:center;min-height:38px;padding:0 14px;border-radius:19px;font-size:16px;text-decoration:none}.abas [aria-current]{background:var(--verde);color:#fff}:is(.foco,.fim) .abas{display:none}
 .sair{margin-left:auto;min-height:44px;padding:0 14px;border:2px solid #3f241a2e;border-radius:22px;background:#fff;font-size:16px;font-weight:600}
-.lado{display:none}.foco :is(.topo,.prova,.como,.duv,.mais,footer),.fim .topo{display:none}
-.foco .barra:not(.segue){display:none}.foco .papo,.fim .papo{padding-block:0}.faixa{margin-top:0;padding-block:9px 7px}
+.lado{display:none}.foco :is(.topo,.prova,.como,.duv,.mais,footer){display:none}
+.foco:not(.fim) .barra:not(.segue){display:none}.foco .papo,.fim .papo{padding-block:0}.faixa{margin-top:0;padding-block:9px 7px}
 .et{scroll-margin-top:122px}.foco .et:last-child,.fim .et:last-child{min-height:calc(100dvh - 122px);padding-bottom:calc(var(--barra,0px) + 14px)}
 .barra.segue .zap{display:none}.barra .ok{width:100%;min-height:50px;font-size:clamp(17px,4.9vw,20px)}.barra:not(.segue) #segue{display:none}
 .vai{align-self:stretch;display:flex;align-items:center;gap:14px;margin-left:44px;padding:8px 16px 8px 8px;border-radius:5px 20px 20px 20px;background:#fff}.vai .palco{flex:0 0 92px;width:92px;border-radius:14px;overflow:hidden}.vai h3{font-size:23px;line-height:1.05}.vai p{margin-top:4px;font-size:16px;line-height:1.25}
 .zap span small{display:block;font-size:15px;font-weight:600}.zap.pronto{min-height:56px;animation:pulsa 1.25s infinite}@keyframes pulsa{0%{box-shadow:0 0 0 0 #25d366b3;transform:scale(1)}45%{transform:scale(1.03)}75%,100%{box-shadow:0 0 0 16px #25d36600;transform:scale(1)}}
-.mais-abaixo{align-self:center;margin-top:auto;padding-top:8px;font-size:16px;color:#5d4030}
 /* barra mais baixa, recusa sempre à mostra, itens e ficha */
 .barra{padding:6px 12px calc(6px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}.zap{min-height:50px}.barra.segue{display:flex;gap:8px}
 .so{flex:0 0 auto;min-height:50px;padding:0 14px;border:2px solid var(--verde);border-radius:16px;background:#fff;color:var(--mata);font-weight:600;font-size:17px;margin:0!important}.barra .so+.ok:not([hidden]){padding-inline:10px}
@@ -143,6 +142,9 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 .como .passos{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px}.passos li,.passos li+li{margin:0;padding:44px 26px 48px;clip-path:polygon(0 0,100% 22px,100% 100%,0 calc(100% - 22px))}.passos li:nth-child(even){clip-path:polygon(0 22px,100% 0,100% calc(100% - 22px),0 100%)}
 .como h2,.duv h2,.gente h2,footer h2{font-size:52px}.duv .lar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0 60px}.duv h2{grid-row:1/20;align-self:start;position:sticky;top:100px}.duv details{grid-column:2}
 .mais h2{font-size:34px}blockquote{font-size:24px}}
+/* tela final cabe inteira: a mensagem rola dentro da caixa dela e a página termina no botão verde */
+.fim .et:last-child{height:calc(100vh - 122px);height:calc(100dvh - 122px);min-height:0;justify-content:flex-start}.fim .et:last-child>*{flex-shrink:0}.fim .et:last-child .zapmsg{flex:0 1 auto;min-height:96px;overflow-y:auto}
+@media(max-height:700px){.fim .vai p{display:none}}
 </style></head><body>
 <div class="marca"><svg viewBox="0 0 400 388" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M380.5 388L360 387.5 359 385.5 358 365.5 357 364.5 357 354.5 356 353.5 356 343.5 355 342.5 354 324.5 353 323.5 352 318.5 348.5 314 347.5 314 326.5 294 325.5 294 318.5 287 317.5 287 306.5 276 301.5 273 188.5 273 186.5 274 183 278.5 183 283.5 182 284.5 182 288.5 181 289.5 180 300.5 179 301.5 179 305.5 178 306.5 178 311.5 177 312.5 177 317.5 176 318.5 176 322.5 175 323.5 175 328.5 174 329.5 174 334.5 173 335.5 173 340.5 172 341.5 172 346.5 171 347.5 171 352.5 170 353.5 170 358.5 169 359.5 169 364.5 168 365.5 168 370.5 167 371.5 167 376.5 166 377.5 165 384.5 161.5 388 142 387.5 141 385.5 141 363.5 140 362.5 140 343.5 139 342.5 139 322.5 138 321.5 138 303.5 137 302.5 137 293.5 131.5 287 130.5 287 90 248.5 67 225.5 65 221.5 65 218.5 64 217.5 64 146.5 65 145.5 65 110.5 63.5 108 61.5 108 60.5 107 58.5 107 57.5 108 56.5 107 54.5 108 19.5 108 18.5 107 15.5 107 8.5 103 4 98.5 2 95.5 2 93.5 0 89.5 0 79.5 4 71.5 35 37.5 35 36.5 42 29.5 42 28.5 49 21.5 49 20.5 56 13.5 56 12.5 65.5 3 73.5 0 111.5 0 119.5 4 129.5 17 131.5 18 158.5 19 159.5 20 162.5 20 168.5 23 192 41.5 192 42.5 187.5 46 169.5 56 140 56.5 140 58.5 143 62.5 169 114.5 173.5 119 326.5 119 331.5 121 334.5 124 335.5 124 350.5 137 351.5 137 390.5 169 391.5 169 398 175.5 399 180.5 400 181.5 400 215.5 397.5 217 385.5 217 385 213.5 384 212.5 384 207.5 383 206.5 382 201.5 370.5 191 369.5 191 366.5 188 364 187.5 364 262.5 368 270.5 384 289.5 388 297.5 387 374.5 386 375.5 386 382.5 385 384.5 380.5 388ZM115.5 388L94.5 388 91 383.5 90 356.5 89 355.5 89 339.5 88 338.5 87 309.5 86 308.5 86 293.5 85 292.5 85 277.5 84 276.5 84.5 271 115 300.5 115 302.5 116 303.5 116 306.5 115 307.5 115 326.5 116 327.5 115.5 388ZM320.5 388L296.5 388 295 386.5 295 384.5 294 383.5 294 369.5 293 368.5 293 353.5 292 352.5 292 335.5 291 334.5 291 325.5 290 324.5 290 322.5 286.5 318 285.5 318 275.5 308 274.5 308 262.5 296 261.5 296 260 294.5 260.5 294 296.5 294 324 320.5 325 322.5 325 381.5 324 382.5 324 384.5 320.5 388Z"/></svg> Siloé 3D<nav class="abas" aria-label="Escolha"><a href="./" aria-current="page">Pet</a><a href="catalogo/">Catálogo</a></nav><button class="sair" id="sair" hidden>‹ Ver o site</button></div>
 <header class="topo"><div class="filme" data-prov="Vídeo provisório: entra o da peça branca"><div class="trilho" id="trilho" tabindex="0" role="region" aria-label="Vídeos da miniatura, arraste para o lado">
@@ -168,8 +170,8 @@ button,.zap,.redes a{transition:transform .16s,filter .16s,box-shadow .16s}butto
 <details><summary>As imagens do site são de peças reais?</summary><p>Imagens ilustrativas, feitas com inteligência artificial. A prévia mostra como fica a sua.</p></details>
 <details><summary>Quais fotos ajudam mais?</summary><p>De frente e de lado, com luz boa e o corpo inteiro. Foto de celular serve.</p></details>
 <details><summary>Quanto tempo leva?</summary><p>O prazo a gente confirma na conversa, depois que você aprovar a prévia — assim ninguém promete data que não cumpre.</p></details>
-<details><summary>É presente e tem data. Dá tempo?</summary><p>Marque que é presente e diga a data ali na conversa do site. Ela já vai na mensagem, e a gente só confirma se der.</p></details>
-<details><summary>Vocês entregam na minha cidade?</summary><p>Sim. Em Gaspar, a gente entrega. Para outras cidades e estados, a gente envia pelos Correios. É só dizer a sua cidade na conversa.</p></details>
+<details><summary>É presente e tem data. Dá tempo?</summary><p>Conte a data na conversa do WhatsApp. A gente só confirma se der.</p></details>
+<details><summary>Vocês entregam na minha cidade?</summary><p>Sim. Em Gaspar, a gente entrega. Para outras cidades e estados, a gente envia pelos Correios. É só dizer a sua cidade na conversa do WhatsApp.</p></details>
 <details><summary>Qual é o tamanho exato?</summary><p>Cerca de 14 cm. A medida exata muda com a pose e o formato do pet, e a gente te diz na conversa.</p></details>
 <details><summary>De que material é? Como cuidar?</summary><p>É impressa em 3D, em plástico, com acabamento brilhoso. É peça de decoração: deixe longe do calor e do sol forte. Outras dúvidas de cuidado, é só perguntar na conversa.</p></details>
 <details><summary>Tenho dois pets. Dá para fazer juntos?</summary><p>Conte na conversa e mande as fotos dos dois. A gente te diz o que dá para fazer.</p></details>
@@ -249,9 +251,11 @@ document.body.classList.toggle('previa', PREVIA);
 const $ = i => document.getElementById(i);
 const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const vazio = () => ({passo:0, bicho:-1, qual:'', nome:'', estilo:-1, cor:0, junto:[], algo:false, aviso:false, pessoa:'', fone:'', cidade:'', presente:false, quando:''});
+const vazio = () => ({passo:0, bicho:-1, qual:'', nome:'', estilo:-1, cor:0, junto:[], algo:false, aviso:false, pessoa:'', fone:''});
 let r = vazio(), foco = false;   // foco: só a conversa na tela
 const FIM = 5;
+/* onde pedir o nome e o WhatsApp da pessoa: logo depois do nome do pet (T1) ou por último, antes da mensagem (T2). Sem registro, não pede */
+const CEDO = Rastro.loja === 'T1', TARDE = Rastro.liga && !CEDO, pula = i => i === 4 && !TARDE, TOTAL = TARDE ? 5 : 4;
 const bichoDe = () => r.qual ? BICHOS.find(b => b[2] === emojiDe(r.qual)) || BICHOS[5] : BICHOS[r.bicho] || BICHOS[0];
 // cada pet tem os seus itens. Quem não tem ("Outro") pode pedir "um item com o nome" (r.algo)
 const doPet = () => JUNTO.filter(o => BICHOS[o.pet || 0] === bichoDe());
@@ -278,23 +282,22 @@ addEventListener('load', () => setTimeout(adianta, 600));
 
 /* a mensagem se escreve com as respostas */
 const mensagem = () => {   // *negrito* é a marca do WhatsApp
-  const limpo = v => v.replace(/\*/g, ''), qual = limpo(r.qual).toLocaleLowerCase('pt-BR'), nome = limpo(r.nome), pessoa = limpo(r.pessoa), cidade = limpo(r.cidade), quando = limpo(r.quando), junto = itens();
-  const dono = r.presente ? (BICHOS[r.bicho]?.[1] || 'do meu pet').replace('do meu', 'de um').replace('da minha', 'de uma') : BICHOS[r.bicho]?.[1] || 'do meu pet';
+  const limpo = v => v.replace(/\*/g, ''), qual = limpo(r.qual).toLocaleLowerCase('pt-BR'), nome = limpo(r.nome), pessoa = limpo(r.pessoa), junto = itens();
+  const dono = BICHOS[r.bicho]?.[1] || 'do meu pet';
   const pedido = [nome && `🏷️ Nome: *${nome}*`, r.estilo >= 0 && `✨ Estilo: *${ESTILOS[r.estilo][0]}*`, r.estilo >= 0 && `🎨 Cor: *${CORES[r.cor][0]}*`].filter(Boolean);
   return [
-    ['Oi, Siloé 3D! 👋', pessoa && `Meu nome é *${pessoa}*.`, cidade && `📍 Sou de *${cidade}*.`].filter(Boolean).join('\n'),
+    ['Oi, Siloé 3D! 👋', pessoa && `Meu nome é *${pessoa}*.`].filter(Boolean).join('\n'),
     [`${qual ? emojiDe(qual) : BICHOS[r.bicho]?.[2] || '🐾'} Quero a miniatura ${dono}${qual && ` (${qual})`}` + (pedido.length ? ':' : '.'), ...pedido].join('\n'),
-    r.presente && '🎁 É presente' + (quando ? `, para *${quando}*.` : '.'),
     junto.length && ['💛 Tenho interesse também em:', ...junto.map(n => '• ' + n)].join('\n'),
     '📸 Vou mandar as fotos por aqui. Pode me mostrar como fica?'
   ].filter(Boolean).join('\n\n') + Rastro.cod;
 };
 /* o que a pessoa já confirmou, para saber até onde ela foi */
-const anotar = (d, ja) => Rastro.anota({passo:r.passo, pet:r.bicho < 0 ? '' : r.qual || BICHOS[r.bicho][0], nome:r.nome, estilo:r.estilo < 0 ? '' : ESTILOS[r.estilo][0] + ' ' + CORES[r.cor][0].toLowerCase(), itens:itens().join(', '), ...(r.pessoa && {pessoa:r.pessoa}), ...(r.fone && {fone:r.fone}), cidade:r.cidade, presente:r.presente ? r.quando || 'sim' : '', ...d}, ja);
+const anotar = (d, ja) => Rastro.anota({passo:r.passo, pet:r.bicho < 0 ? '' : r.qual || BICHOS[r.bicho][0], nome:r.nome, estilo:r.estilo < 0 ? '' : ESTILOS[r.estilo][0] + ' ' + CORES[r.cor][0].toLowerCase(), itens:itens().join(', '), ...(r.pessoa && {pessoa:r.pessoa}), ...(r.fone && {fone:r.fone}), ...d}, ja);
 const falar = () => {
   const m = mensagem(), junto = itens(); guarda();
   const ativo = edita >= 0 ? edita : r.passo, fim = ativo === FIM, corpo = document.body.classList;
-  corpo.toggle('fim', fim && foco); corpo.toggle('foco', !fim && foco); $('sair').hidden = !foco;
+  corpo.toggle('fim', fim && foco); corpo.toggle('foco', foco); $('sair').hidden = !foco;
   $('zapt').innerHTML = fim ? 'Clique aqui para enviar<small>Sua mensagem já está pronta</small>' : 'Clique aqui e fale no WhatsApp';
   document.querySelectorAll('.zapmsg').forEach(e => e.innerHTML = esc(m).replace(/\*([^*\n]+)\*/g, '<b>$1</b>'));
   $('zap').href = 'https://wa.me/' + LINKS.whatsapp + '?text=' + encodeURIComponent(m);
@@ -303,7 +306,7 @@ const falar = () => {
   $('barra').classList.toggle('segue', segue); $('segue').hidden = !segue; $('so').hidden = !(foco && ativo === 3 && junto.length); $('zera').hidden = r.bicho < 0;
   $('segue').textContent = foco ? (ativo === 2 ? 'Seguir com ' + ESTILOS[Math.max(r.estilo, 0)][1] + ' ' + CORES[r.cor][0].toLowerCase() : !junto.length ? 'Seguir só com a escultura' : junto.length === 1 ? 'Seguir com 1 item' : 'Seguir com ' + junto.length + ' itens') : 'Continuar com ' + (r.nome || 'a conversa');
   const p = Math.min(r.passo, FIM), ok = [r.bicho >= 0 && p > 0 && (r.qual || BICHOS[r.bicho][0]), p > 1 && r.nome, p > 2 && ESTILOS[r.estilo][0] + ' ' + CORES[r.cor][0].toLowerCase(), p > 3 && junto.length && 'Mais ' + junto.length].filter(Boolean);
-  $('onde').textContent = p < FIM ? 'Passo ' + (p + 1) + ' de ' + FIM : 'Mensagem pronta'; $('feito').textContent = ok.map(x => x.replace(/ /g, '\u00a0') + '\u00a0✓').join(' · '); $('anda').style.width = Math.min(p + 1, FIM) / FIM * 100 + '%';
+  $('onde').textContent = p < FIM ? 'Passo ' + (p + 1) + ' de ' + TOTAL : 'Mensagem pronta'; $('feito').textContent = ok.map(x => x.replace(/ /g, '\u00a0') + '\u00a0✓').join(' · '); $('anda').style.width = Math.min(p + 1, TOTAL) / TOTAL * 100 + '%';
   document.querySelectorAll('.foto text').forEach(t => { t.textContent = (r.nome || 'Nome do seu pet').toUpperCase(); t.setAttribute('font-size', t.dataset.t); const w = t.getComputedTextLength(); if (w > t.dataset.l) t.setAttribute('font-size', t.dataset.t * t.dataset.l / w); });
   document.body.style.setProperty('--barra', $('barra').offsetHeight + 'px');
 };
@@ -334,21 +337,20 @@ const ET = [
     op:() => { if (semExtras()) return `<button class="item op" data-algo="1" aria-pressed="${r.algo}"><b>Quero um item com o nome</b>Ainda não temos itens prontos para esse bicho. A gente vê na conversa o que dá para fazer.</button>`;
       return `<div class="par op">${doPet().map(extra).join('')}</div><p class="dica op">Cores de exemplo. A gente combina na conversa.</p>`; },
     eu:() => semExtras() ? r.algo ? 'Quero um item com o nome' : 'Só a escultura' : escolhidos().length ? 'Quero ' + lista(escolhidos().map(o => o.msg)) : 'Só a escultura'},
-  {fala:() => ['A gente vai cuidar de cada detalhe.', '?Agora conte um pouco de você.'], op:() => `<form class="ficha op" data-ficha="1" novalidate>
-    <label>Seu nome<input name="pessoa" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(r.pessoa)}"></label>
-    <label>Sua cidade<input name="cidade" maxlength="40" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next" value="${esc(r.cidade)}"></label>
-    <button type="button" class="item" data-presente="1" aria-pressed="${r.presente}"><b>É presente</b></button>
-    <label ${r.presente ? '' : 'hidden'}>Para quando?<input name="quando" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="Ex.: 14 de fevereiro" value="${esc(r.quando)}"></label>
-    <p class="dica">Tudo aqui é opcional.</p><button class="ok cheio">Ver minha mensagem</button></form>`,
-    eu:() => [r.pessoa, r.cidade, r.presente && 'É presente' + (r.quando && ', para ' + r.quando)].filter(Boolean).join(' · ') || 'Falo lá no WhatsApp'},
-  {fala:() => [(r.pessoa ? 'Prazer, <strong>' + esc(r.pessoa) + '</strong>! ' : 'Combinado! ') + 'Sua mensagem está pronta:', '%', '=', 'São dois pets, ou só tem foto antiga? Conte na conversa e mande o que você tem, no seu tempo.', 'O valor vem na conversa, depois da prévia. Mandar a mensagem não é compromisso de compra.', '?Falta só enviar. Clique no botão verde.'], op:() => '<button class="pular op" data-novo="1">Começar de novo</button><p class="mais-abaixo op">Role para baixo para ver como funciona ↓</p>'}
+  {fala:() => ['Falta pouco para eternizar ' + (r.nome ? nomeOu() : (seuPet()[2] === 'a' ? 'a ' : 'o ') + seuPet()) + '.', '?Com quem a gente fala?'], op:() => ficha('Ver minha mensagem'), eu:() => [r.pessoa, r.fone && 'WhatsApp ' + r.fone].filter(Boolean).join(' · ') || 'Prefiro não informar'},
+  {fala:() => [(r.pessoa ? 'Pronto, <strong>' + esc(r.pessoa.split(' ')[0]) + '</strong>! ' : 'Pronto! ') + 'Falta só enviar. Toque no botão verde.', '%', '='], op:() => ''}
 ];
+const ficha = bt => `<form class="ficha op" data-contato="1" novalidate>
+    <label>Seu nome<input name="pessoa" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(r.pessoa)}"></label>
+    <label>Seu WhatsApp, com DDD<input name="fone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" enterkeyhint="send" placeholder="47 99999-9999" aria-describedby="d-fone" value="${esc(r.fone)}"></label>
+    <p class="dica" id="d-fone" aria-live="polite">Se a mensagem não chegar, a gente chama você por esse número. Só para isso.</p>
+    <button class="ok cheio">${bt}</button><button type="button" class="pular" data-semcontato="1">Continuar sem deixar o número</button></form>`;
 const cores = () => `<div class="cores op" role="group" aria-label="Cor da escultura">${CORES.map((c, i) => `<button data-cor="${i}" aria-pressed="${i === r.cor}"><i style="background:${c[2]}"></i>${c[0]}</button>`).join('')}</div>`;
 const foto = o => `<span class="foto esq"><img src="${o.img}" alt="">${o.letra ? `<svg viewBox="0 0 900 675" aria-hidden="true"><g transform="${o.letra.giro}"><text fill="${o.letra.cor}" data-l="${o.letra.larg}" data-t="${o.letra.tam}" text-anchor="middle"></text></g></svg>` : ''}</span>`;
 const marca = (q, f) => document.querySelectorAll(q).forEach(f);
 const pintar = () => { marca('img[data-est]', e => { e.src = peca(+e.dataset.est); }); marca('[data-cor]', e => e.setAttribute('aria-pressed', +e.dataset.cor === r.cor)); marca('[data-estilo]', e => e.setAttribute('aria-pressed', +e.dataset.estilo === Math.max(r.estilo, 0))); falar(); };
 const oferta = () => `<div class="vai novo"><span class="palco esq"><img src="${peca(r.estilo)}" alt=""></span><div><h3>Vamos eternizar ${r.nome ? esc(r.nome) : (seuPet()[2] === 'a' ? 'a ' : 'o ') + seuPet()}</h3><p>Você vê a prévia e aprova antes de a gente imprimir.</p></div></div>`;
-const bolha = (t, i) => t === '%' ? oferta() : t === '@' ? `<span class="cena novo"><img src="${cena()}" alt="Escultura branca ao lado de um pet de verdade"></span>` : t === '=' ? '<p class="zapmsg novo"></p>' : `<p class="b novo${i ? '' : ' com'}${t[0] === '?' ? ' per' : ''}">${t[0] === '?' ? t.slice(1) : t}</p>`;
+const bolha = (t, i) => t === '%' ? oferta() : t === '@' ? `<span class="cena novo"><img src="${cena()}" alt="Escultura branca ao lado de um pet de verdade"></span>` : t === '=' ? '<p class="zapmsg novo" tabindex="0" aria-label="Sua mensagem"></p>' : `<p class="b novo${i ? '' : ' com'}${t[0] === '?' ? ' per' : ''}">${t[0] === '?' ? t.slice(1) : t}</p>`;
 let edita = -1;   // etapa já respondida que está sendo trocada
 const abrir = (i, ver) => {
   const e = document.createElement('section'); e.className = 'et'; e.dataset.i = i;
@@ -375,7 +377,7 @@ const fechar = i => { const e = $('papo').querySelector(`[data-i="${i}"]`); e.qu
   e.insertAdjacentHTML('beforeend', `<p class="b eu novo">${esc(ET[i].eu())}</p><button class="troca" data-troca="${i}">Trocar</button>`); };
 $('segue').addEventListener('click', () => { if (!foco) { entrar(); montar(); mostrar(r.passo); return; } const i = edita >= 0 ? edita : r.passo; if (i === 2) r.estilo = Math.max(r.estilo, 0); seguir(i); });
 $('zap').addEventListener('click', () => { anotar({enviou:true}, true); const z = $('zapt'); z.textContent = 'Abrindo o WhatsApp…'; setTimeout(falar, 2500); });
-const montar = () => { $('papo').classList.add('quieto'); $('papo').replaceChildren(); for (let i = 0; i <= r.passo; i++) { abrir(i); if (i < r.passo && i !== edita) fechar(i); } falar(); };
+const montar = () => { if (pula(r.passo)) r.passo++; $('papo').classList.add('quieto'); $('papo').replaceChildren(); for (let i = 0; i <= r.passo; i++) { if (pula(i)) continue; abrir(i); if (i < r.passo && i !== edita) fechar(i); } falar(); };
 /* entra na conversa (o voltar do celular sai dela) e mostra a etapa atual */
 const lado = $('lado'), larga = matchMedia('(min-width:900px)');
 /* o site veste o pet escolhido: foto do topo, foto do lado (computador) e o texto. Cachorro fica com os vídeos */
@@ -391,7 +393,7 @@ const seguir = i => { entrar(); edita = -1;
   r.aviso = i === 0 && r.junto.length > 0 && r.passo > 3 && r.junto.some(j => !doPet().includes(JUNTO[j])); if (i === 0) { adianta(); vestir(); }
   if (i < r.passo) { anotar(); montar(); mostrar(r.passo); return; }
   if ($('papo').querySelector('[data-manter]')) montar();
-  $('papo').classList.remove('quieto'); fechar(r.passo); r.passo++; anotar(); abrir(r.passo, true); };
+  $('papo').classList.remove('quieto'); fechar(r.passo); r.passo++; if (pula(r.passo)) r.passo++; anotar(); abrir(r.passo, true); };
 let antes;
 const zerar = () => $('refaz').showModal();
 $('refaz').onclick = e => { if (e.target === $('refaz') || e.target.closest('button')) $('refaz').close(); };
@@ -408,27 +410,21 @@ $('papo').addEventListener('click', ev => {
   else if (d.cor) { r.cor = +d.cor; pintar(); }
   else if (d.junto) { const j = +d.junto, on = !r.junto.includes(j); r.junto = on ? [...r.junto, j].sort() : r.junto.filter(x => x !== j); b.setAttribute('aria-pressed', on); falar(); }
   else if (d.algo) { r.algo = !r.algo; b.setAttribute('aria-pressed', r.algo); falar(); }
-  else if (d.presente) { r.presente = !r.presente; b.setAttribute('aria-pressed', r.presente); b.nextElementSibling.hidden = !r.presente; if (!r.presente) r.quando = b.nextElementSibling.querySelector('input').value = ''; falar(); }
-  else if (d.semcontato) seguir(i);
-  else if (d.novo) zerar();
+  else if (d.semcontato) { r.fone = ''; anotar({fone:''}); seguir(i); }
   else if (d.troca) { antes = JSON.stringify(r); entrar(); edita = +d.troca; montar(); mostrar(edita); }
   else if (d.manter) { r = JSON.parse(antes); vestir(); edita = -1; montar(); mostrar(r.passo); }
 });
-$('papo').addEventListener('input', ev => { if (ev.target.name === 'fone') return; if (ev.target.name) { r[ev.target.name] = ev.target.name === 'quando' ? ev.target.value.trim() : arruma(ev.target.value); falar(); return; }
+$('papo').addEventListener('input', ev => { if (ev.target.name === 'fone') return; if (ev.target.name) { r[ev.target.name] = arruma(ev.target.value); falar(); return; }
   const f = ev.target.closest('[data-campo]'); if (!f) return; const c = f.dataset.campo, [d, bom] = dica(c, ev.target.value);
   r[c] = arruma(ev.target.value); f.querySelector('.ok').textContent = bom ? 'Enviar' : 'Pular'; const p = $('d-' + c); p.textContent = d; p.classList.toggle('bom', !!bom); falar(); });
 /* Enter passa para o próximo campo; no último, segue */
 $('papo').addEventListener('keydown', ev => { if (ev.key !== 'Enter' || !ev.target.name) return; const n = [...ev.target.form.querySelectorAll('input')].filter(c => c.offsetParent), p = n[n.indexOf(ev.target) + 1]; if (p) { ev.preventDefault(); p.focus(); } });
-/* contato logo no começo, sempre opcional: se a conversa parar no meio, dá para chamar a pessoa */
-const contato = f => { f.closest('.et').querySelector('.cena')?.remove(); f.nextElementSibling.remove(); f.outerHTML = `<p class="b eu op">${esc(r.nome || 'Depois eu conto')}</p><p class="b per op">E você, como se chama?</p><form class="ficha op" data-contato="1" novalidate>
-    <label>Seu nome<input name="pessoa" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(r.pessoa)}"></label>
-    <label>Seu WhatsApp, com DDD<input name="fone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" enterkeyhint="send" placeholder="47 99999-9999" aria-describedby="d-fone"></label>
-    <p class="dica" id="d-fone" aria-live="polite">Se a conversa parar no meio, a gente chama você por esse número para continuar. Só para isso.</p>
-    <button class="ok cheio">Continuar</button><button type="button" class="pular" data-semcontato="1">Prefiro não informar</button></form>`; mostrar(1); };
+/* nome e WhatsApp, pedidos uma vez só e sempre com saída: se a pessoa parar no meio, dá para chamar */
+const contato = f => { f.closest('.et').querySelector('.cena')?.remove(); f.nextElementSibling.remove(); f.outerHTML = `<p class="b eu op">${esc(r.nome || 'Depois eu conto')}</p><p class="b per op">Com quem a gente fala?</p>` + ficha('Continuar'); mostrar(1); };
 $('papo').addEventListener('submit', ev => { ev.preventDefault(); const c = document.activeElement;
   if (ev.target.dataset.contato) { const n = ev.target.fone.value.replace(/\D/g, '').replace(/^0+/, '').replace(/^55(?=\d{10,11}$)/, '');
-    if (n && !/^[1-9]{2}\d{8,9}$/.test(n)) { $('d-fone').textContent = 'Confira o número: DDD e mais 8 ou 9 números.'; ev.target.fone.focus(); return; } r.fone = n; r.pessoa = arruma(ev.target.pessoa.value); anotar({}, true); }
-  if (Rastro.liga && ev.target.dataset.campo === 'nome' && edita < 0 && !r.fone) { r.nome = arruma(ev.target.querySelector('input').value); anotar(); contato(ev.target); return; } if (ev.target.dataset.campo) r[ev.target.dataset.campo] = arruma(ev.target.querySelector('input').value); c.blur(); seguir(+ev.target.closest('.et').dataset.i); });
+    if (n && !/^[1-9]{2}\d{8,9}$/.test(n)) { $('d-fone').textContent = 'Confira o número: DDD e mais 8 ou 9 números.'; ev.target.fone.focus(); return; } r.fone = n; r.pessoa = arruma(ev.target.pessoa.value); anotar({pessoa:r.pessoa, fone:r.fone}, true); }
+  if (CEDO && Rastro.liga && ev.target.dataset.campo === 'nome' && !r.fone) { r.nome = arruma(ev.target.querySelector('input').value); anotar(); contato(ev.target); return; } if (ev.target.dataset.campo) r[ev.target.dataset.campo] = arruma(ev.target.querySelector('input').value); c.blur(); seguir(+ev.target.closest('.et').dataset.i); });
 
 /* fotos reais */
 const quadro = (f, l) => f ? `<span class="esq" style="display:block;height:100%"><img src="${f}" alt="${l}" loading="lazy"></span>` : '<span class="semfoto">Falta a foto real</span>';
