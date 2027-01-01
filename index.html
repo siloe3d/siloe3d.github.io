@@ -424,7 +424,7 @@ const contato = f => { f.closest('.et').querySelector('.cena')?.remove(); f.next
 $('papo').addEventListener('submit', ev => { ev.preventDefault(); const c = document.activeElement;
   if (ev.target.dataset.contato) { const n = ev.target.fone.value.replace(/\D/g, '').replace(/^0+/, '').replace(/^55(?=\d{10,11}$)/, '');
     if (n && !/^[1-9]{2}\d{8,9}$/.test(n)) { $('d-fone').textContent = 'Confira o número: DDD e mais 8 ou 9 números.'; ev.target.fone.focus(); return; } r.fone = n; r.pessoa = arruma(ev.target.pessoa.value); anotar({pessoa:r.pessoa, fone:r.fone}, true); }
-  if (CEDO && Rastro.liga && ev.target.dataset.campo === 'nome' && !r.fone) { r.nome = arruma(ev.target.querySelector('input').value); anotar(); contato(ev.target); return; } if (ev.target.dataset.campo) r[ev.target.dataset.campo] = arruma(ev.target.querySelector('input').value); c.blur(); seguir(+ev.target.closest('.et').dataset.i); });
+  if (CEDO && Rastro.liga && ev.target.dataset.campo === 'nome' && !r.fone) { r.nome = arruma(ev.target.querySelector('input').value); anotar({ficha:1}); contato(ev.target); return; } if (ev.target.dataset.campo) r[ev.target.dataset.campo] = arruma(ev.target.querySelector('input').value); c.blur(); seguir(+ev.target.closest('.et').dataset.i); });
 
 /* fotos reais */
 const quadro = (f, l) => f ? `<span class="esq" style="display:block;height:100%"><img src="${f}" alt="${l}" loading="lazy"></span>` : '<span class="semfoto">Falta a foto real</span>';
